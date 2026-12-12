@@ -11,13 +11,13 @@ const schema = {
 ---
 <SiteLayout structuredData={schema} title="NetDiag | Go Network Diagnostics | Pradip Dhungana" description="NetDiag is a Go command-line diagnostic project for inspecting DNS answers, TCP connectivity, TLS certificates and HTTP responses with structured reports.">
   <header class="case-hero frame">
-    <p class="eyebrow"><span>CASE FILE / 02</span> GO TOOL / NETWORK DIAGNOSTICS</p>
+    <p class="eyebrow"><span>PROJECT NOTES</span> GO TOOL / NETWORK DIAGNOSTICS</p>
     <h1>NetDiag.<br /><span>Inspect the path before blaming the endpoint.</span></h1>
     <p class="case-summary">A Go command-line diagnostic tool organised around the request path. It checks DNS A, AAAA and CNAME records, TCP connectivity, TLS negotiation and HTTP behaviour, then provides structured output with sensitive values redacted.</p>
     <div class="case-meta"><span>ENGINEERING TOOL</span><span>GO</span><span>NETWORKING</span><span>CLI</span></div>
   </header>
   <article class="case-content frame">
-    <section class="case-overview"><span class="case-aside">01 / WHY THIS TOOL</span><div><h2>“The API is down” is not a diagnosis.</h2><p>An HTTP status code only exists after a connection has been established and an HTTP exchange has taken place. A DNS lookup failure, a refused TCP connection, a TLS certificate error and an application-level 401 are different failure classes.</p><p>NetDiag is a focused first pass for turning a vague connectivity report into observations that can be reproduced and shared. It is not a replacement for packet analysis or a full observability platform.</p></div></section>
+    <section class="case-overview"><span class="case-aside">WHY THIS TOOL</span><div><h2>“The API is down” is not a diagnosis.</h2><p>An HTTP status code only exists after a connection has been established and an HTTP exchange has taken place. A DNS lookup failure, a refused TCP connection, a TLS certificate error and an application-level 401 are different failure classes.</p><p>NetDiag is a focused first pass for turning a vague connectivity report into observations that can be reproduced and shared. It is not a replacement for packet analysis or a full observability platform.</p></div></section>
     
     <section class="case-section"><span>02 / CHECKS</span><div><h2>Keep the layers separate.</h2><div class="case-list">
       <article><small>01 / DNS</small><h3>Resolution</h3><p>Inspect A, AAAA and CNAME answers so an unexpected hostname mapping remains visible.</p></article>
