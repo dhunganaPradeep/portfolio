@@ -95,7 +95,7 @@ const activePath = Astro.url.pathname;
       {nav.map(item => (
         <a href={item.href} aria-current={activePath === item.href || (item.href !== "/" && activePath.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>
       ))}
-      <a class="nav-contact" href="/contact/">Contact <span>↗</span></a>
+      <a class="nav-contact" href="/contact/" aria-current={activePath.startsWith("/contact/") ? "page" : undefined}>Contact <span>↗</span></a>
     </nav>
   </header>
 
@@ -157,6 +157,29 @@ const activePath = Astro.url.pathname;
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeMenu();
     });
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      const revealTargets = document.querySelectorAll<HTMLElement>(
+        ".home-section, .home-project, .work-card, .writing-card, .article-row, .inner-section, .experience-row, .case-overview, .case-section, .layer-row, .teaching-role-grid, .teaching-methods article, .teaching-reading-links a, .systems-bottom"
+      );
+      if (revealTargets.length) {
+        document.documentElement.classList.add("has-reveal");
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+        revealTargets.forEach(target => {
+          target.classList.add("reveal-item");
+          revealObserver.observe(target);
+        });
+      }
+    }
 
     const loader = document.querySelector<HTMLElement>("#site-loader");
     if (loader) {
