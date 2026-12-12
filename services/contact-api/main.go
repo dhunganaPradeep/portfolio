@@ -9,8 +9,8 @@ func reply(w http.ResponseWriter,n int,v any){w.Header().Set("Content-Type","app
 func valid(s string,min,max int)bool{s=strings.TrimSpace(s);return len(s)>=min&&len(s)<=max&&!strings.ContainsRune(s,'\x00')}
 func verify(ctx context.Context,secret,token,ip,expectedHost string)error{f:=url.Values{"secret":{secret},"response":{token}};if ip!=""{f.Set("remoteip",ip)};req,e:=http.NewRequestWithContext(ctx,"POST","https://challenges.cloudflare.com/turnstile/v0/siteverify",strings.NewReader(f.Encode()));if e!=nil{return e};req.Header.Set("Content-Type","application/x-www-form-urlencoded");client:=http.Client{Timeout:5*time.Second};res,e:=client.Do(req);if e!=nil{return e};defer res.Body.Close();var v struct{Success bool `json:"success"`;Hostname string `json:"hostname"`;Action string `json:"action"`};if e=json.NewDecoder(io.LimitReader(res.Body,16384)).Decode(&v);e!=nil{return e};if !v.Success||v.Hostname!=expectedHost||v.Action!="contact"{return errors.New("verification failed")};return nil}
 func send(c config,p payload)error{
- subject:=strings.NewReplacer("\\r"," ","\\n"," ").Replace(p.Subject)
- body:=fmt.Sprintf("From: %s\\r\\nTo: %s\\r\\nReply-To: %s\\r\\nSubject: [Portfolio] %s\\r\\nMIME-Version: 1.0\\r\\nContent-Type: text/plain; charset=UTF-8\\r\\n\\r\\nName: %s\\nEmail: %s\\n\\n%s\\n",c.from,c.to,p.Email,subject,p.Name,p.Email,p.Message)
+ subject:=strings.NewReplacer("\r"," ","\n"," ").Replace(p.Subject)
+ body:=fmt.Sprintf("From: %s\r\nTo: %s\r\nReply-To: %s\r\nSubject: [Portfolio] %s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\nName: %s\nEmail: %s\n\n%s\n",c.from,c.to,p.Email,subject,p.Name,p.Email,p.Message)
  conn,err:=net.DialTimeout("tcp",net.JoinHostPort(c.host,c.port),5*time.Second);if err!=nil{return err}
  defer conn.Close()
  _=conn.SetDeadline(time.Now().Add(10*time.Second))
