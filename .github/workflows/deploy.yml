@@ -38,6 +38,8 @@ jobs:
       - name: Vet Go contact service
         working-directory: services/contact-api
         run: go vet ./...
+      - name: Build Go contact API container
+        run: docker build -t portfolio-contact-api ./services/contact-api
       - name: Audit frontend dependencies
         run: npm audit --audit-level=moderate
       - name: Report resolved framework versions
