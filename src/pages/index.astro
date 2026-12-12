@@ -1,47 +1,17 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 
-const featured = [
-  {
-    name: "Nexus402",
-    type: "Independent venture · MCP infrastructure",
-    summary: "Exploring accountable, pay-per-call access to tools: identity, policy, metering and settlement.",
-    stack: "MCP · API gateway · metering",
-    status: "Venture concept",
-    visual: "gateway",
-    flow: ["Agent", "MCP", "Gateway", "Ledger"],
-    href: "/work/nexus402/"
-  },
-  {
-    name: "NetDiag",
-    type: "Systems tool · Network diagnostics",
-    summary: "A command-line diagnostic brief that follows a connection from DNS lookup through HTTP response.",
-    stack: "Go · DNS · TCP · TLS · HTTP",
-    status: "Engineering brief",
-    visual: "network",
-    flow: ["DNS", "TCP", "TLS", "HTTP"],
-    href: "/work/netdiag/"
-  },
-  {
-    name: "MediFlow",
-    type: "Data engineering · Healthcare operations",
-    summary: "A synthetic-data pipeline for exploring hospital capacity signals, forecasting and operational reporting.",
-    stack: "Python · PostgreSQL · Airflow · dbt",
-    status: "Prototype",
-    visual: "data",
-    flow: ["Ingest", "Validate", "Model", "Forecast"],
-    href: "/work/mediflow/"
-  },
-  {
-    name: "PulsePath",
-    type: "Collaborative build · Emergency response",
-    summary: "An ambulance coordination concept covering driver access, route adjustment and emergency location sharing.",
-    stack: "PHP · MySQL · JavaScript · Leaflet",
-    status: "Hackfest project",
-    visual: "response",
-    flow: ["Driver", "Dispatch", "Route", "Hospital"],
-    href: "/work/pulsepath/"
-  }
+const roles = [
+  { dates: "NOV 2026 — PRESENT", role: "BCA Instructor", place: "Ritz College of Engineering and Management", note: "Mathematical Foundations of Computer Applications." },
+  { dates: "JUL 2025 — MAR 2026", role: "Backend Developer", place: "Data Construct", note: "Java Spring Boot, Python Flask, React and PostgreSQL." },
+  { dates: "APR 2025 — AUG 2026", role: "Computer Science Instructor", place: "Pathshala Nepal Foundation", note: "Programming logic, algorithms and Python; built and deployed a school captain voting system." },
+  { dates: "JAN 2024 — FEB 2025", role: "Backend Developer", place: "SERA Digital Hub", note: "Astro and PHP websites, MySQL and REST APIs." }
+];
+
+const projects = [
+  { name: "Nexus402", note: "My independent venture exploring accountable, pay-per-call access to tools.", stack: "MCP · APIs · metering", link: "https://nexus402.dev", label: "Live site ↗" },
+  { name: "School Captain Voting System", note: "A voting system I built and deployed while teaching at Pathshala Nepal Foundation.", stack: "Web application · deployment", link: "/about/", label: "Experience ↗" },
+  { name: "PulsePath", note: "A collaborative emergency-response project recognised as second runner-up at NCIT Hackfest.", stack: "PHP · MySQL · JavaScript · Leaflet", link: "/work/pulsepath/", label: "Project notes ↗" }
 ];
 
 const schema = {
@@ -59,131 +29,66 @@ const schema = {
   }
 };
 ---
-<SiteLayout
-  structuredData={schema}
-  title="Pradip Dhungana | Software Engineer and Computer Science Educator"
-  description="I'm Pradip Dhungana, a software engineer and computer science educator in Kathmandu, Nepal. I build backend systems, APIs and developer tools, and teach computer science."
->
-  <div class="home-wrap">
-    <section class="home-intro" aria-labelledby="home-title">
-      <div class="intro-content">
-        <p class="hello-line">Namaste <span class="hello-nepali">नमस्ते</span></p>
-        <h1 id="home-title">Pradip<br />Dhungana<span class="title-period">.</span></h1>
-        <p class="intro-nepali" lang="ne">प्रदिप ढुंगाना</p>
-        <p class="intro-role">Software Engineer <span>·</span> Computer Science Educator</p>
-        <p class="intro-copy">I build backend systems, APIs and developer tools. I also teach computer science, with a focus on making difficult ideas clear, testable and practical.</p>
-        <div class="intro-capabilities" aria-label="Areas of work">
-          <span>Backend systems</span>
-          <span>APIs and integrations</span>
-          <span>Networking</span>
-          <span>Data engineering</span>
-          <span>Computer science education</span>
-        </div>
-        <div class="intro-meta">
-          <span>Kathmandu, Nepal</span>
-          <span>UTC +05:45</span>
-          <a href="/about/">More about me ↗</a>
-        </div>
-        <div class="intro-socials">
-          <a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
-          <a href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
-          <a href="mailto:dhungana.pradip188@gmail.com">Email <span>↗</span></a>
-        </div>
+<SiteLayout structuredData={schema} title="Pradip Dhungana" description="Hello, I’m Pradip Dhungana, a software engineer and computer science educator from Kathmandu, Nepal. A little about my work, experience and interests.">
+  <div class="personal-home">
+    <section class="personal-hero" aria-labelledby="home-title">
+      <p class="personal-greeting">Namaste <span lang="ne">नमस्ते</span></p>
+      <h1 id="home-title">Hello, I’m<br class="hero-break" /> Pradip Dhungana<span class="hero-dot">.</span></h1>
+      <p class="personal-name-ne" lang="ne">प्रदिप ढुंगाना</p>
+      <div class="personal-intro">
+        <p>I’m a software engineer and computer science educator based in Kathmandu, Nepal. I’ve worked on backend applications, APIs and data-driven systems, and I’ve taught programming to students at school and college level.</p>
+        <p>I’m curious about how things work, I like solving problems carefully, and I enjoy helping other people understand technical ideas. This is my personal site: a place to keep a record of what I’ve done, what I’m learning and what I care about.</p>
       </div>
-      <figure class="intro-portrait">
-        <img src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="Pradip Dhungana" width="640" height="800" fetchpriority="high" decoding="async" />
-        <figcaption class="portrait-caption"><span>PRADIP DHUNGANA</span><span>KATHMANDU, NEPAL</span></figcaption>
+      <div class="personal-links">
+        <a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:dhungana.pradip188@gmail.com">Email ↗</a>
+        <span>Kathmandu, Nepal</span>
+      </div>
+      <figure class="personal-photo">
+        <img src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="Pradip Dhungana" width="480" height="480" fetchpriority="high" decoding="async" />
       </figure>
     </section>
 
-    <section class="home-section home-work" id="work" aria-labelledby="featured-work-title">
-      <div class="home-section-heading">
-        <div>
-          <p class="eyebrow">Selected engineering work</p>
-          <h2 id="featured-work-title">Things I build and investigate.</h2>
-        </div>
-        <a href="/work/">All projects <span>↗</span></a>
-      </div>
-      <div class="home-project-list">
-        {featured.map(project => (
-          <a class="home-project" href={project.href}>
-            <div class="project-visual" data-visual={project.visual} aria-hidden="true">
-              <span class="project-visual-label">{project.type}</span>
-              <div class="project-flow">{project.flow.map(step => <span>{step}</span>)}</div>
-            </div>
-            <div class="project-copy">
-              <span>{project.type}</span>
-              <h3>{project.name}</h3>
-              <p>{project.summary}</p>
-            </div>
-            <div class="project-card-bottom">
-              <span class="project-stack">{project.stack}</span>
-              <span class="project-status">{project.status}</span>
-            </div>
-          </a>
+    <section class="personal-section" aria-labelledby="experience-title">
+      <div class="personal-section-title"><p>01 / A little about my path</p><h2 id="experience-title">Where I’ve spent my time.</h2></div>
+      <div class="personal-experience">
+        {roles.map(item => (
+          <article class="personal-experience-row">
+            <time>{item.dates}</time>
+            <div><h3>{item.role}</h3><p class="experience-place">{item.place}</p><p>{item.note}</p></div>
+          </article>
         ))}
       </div>
+      <a class="quiet-link" href="/about/">More about my experience and education ↗</a>
     </section>
 
-    <section class="home-section home-now" aria-labelledby="current-focus-title">
-      <div class="home-section-heading">
-        <div>
-          <p class="eyebrow">What I am doing now</p>
-          <h2 id="current-focus-title">Two connected practices.</h2>
-        </div>
-      </div>
-      <div class="home-now-grid">
-        <article>
-          <span class="mono-label">TEACHING · NOV 2026 — PRESENT</span>
-          <h3>Helping students reason about computer science.</h3>
-          <p>I teach Mathematical Foundations of Computer Applications at Ritz College of Engineering and Management in Lalitpur.</p>
-          <a href="/teaching/">Teaching practice and classroom notes ↗</a>
-        </article>
-        <article>
-          <span class="mono-label">BUILDING · NEXUS402</span>
-          <h3>Thinking about systems around tool calls.</h3>
-          <p>I am exploring how identity, policy, metering and settlement fit together when software agents call external tools.</p>
-          <a href="https://nexus402.dev" target="_blank" rel="noopener noreferrer">Nexus402 ↗</a>
-        </article>
+    <section class="personal-section personal-about" aria-labelledby="interests-title">
+      <div class="personal-section-title"><p>02 / What I’m interested in</p><h2 id="interests-title">A few things that keep me curious.</h2></div>
+      <div class="interest-columns">
+        <article><h3>Building software</h3><p>Backend development, API design, databases, integrations and the details that make a system dependable.</p></article>
+        <article><h3>Understanding systems</h3><p>Linux, networking, protocols, processes and what happens between a request leaving a client and a response coming back.</p></article>
+        <article><h3>Teaching and learning</h3><p>Breaking a difficult idea into something understandable, and thinking about what students need to learn beyond passing an exam.</p></article>
       </div>
     </section>
 
-    <section class="home-section home-teaching" aria-labelledby="teaching-writing-title">
-      <div class="home-section-heading">
-        <div>
-          <p class="eyebrow">Teaching · Nepal</p>
-          <h2 id="teaching-writing-title">Computer science education, as it happens in real classrooms.</h2>
-        </div>
-        <a href="/teaching/">About my teaching <span>↗</span></a>
+    <section class="personal-section" aria-labelledby="work-title">
+      <div class="personal-section-title"><p>03 / Some things I’ve worked on</p><h2 id="work-title">A few pieces of work.</h2></div>
+      <div class="personal-project-list">
+        {projects.map(project => (
+          <article class="personal-project-row">
+            <div><h3>{project.name}</h3><p>{project.note}</p><small>{project.stack}</small></div>
+            <a href={project.link} target={project.link.startsWith("http") ? "_blank" : undefined} rel={project.link.startsWith("http") ? "noopener noreferrer" : undefined}>{project.label}</a>
+          </article>
+        ))}
       </div>
-      <p class="home-teaching-copy">I write about the practical problems teachers face: shared or unavailable computers, unreliable lab access, curriculum expectations, assessment, and the support needed to teach computing well. These are classroom and system questions, not marketing topics.</p>
-      <div class="teaching-note-list">
-        <a href="/writing/computer-science-without-a-computer-lab/">
-          <small>CLASSROOM ACCESS · FIELD NOTE 01</small>
-          <strong>A computer science lesson should not depend on every student owning a computer.</strong>
-          <span>Read the article ↗</span>
-        </a>
-        <a href="/writing/nepal-computer-science-curriculum/">
-          <small>CURRICULUM DELIVERY · FIELD NOTE 02</small>
-          <strong>Nepal’s school computer science curriculum already expects practical work. The challenge is delivery.</strong>
-          <span>Read the article ↗</span>
-        </a>
-      </div>
+      <a class="quiet-link" href="/work/">More projects and notes ↗</a>
     </section>
 
-    <section class="home-section home-writing" aria-labelledby="engineering-writing-title">
-      <div class="home-section-heading">
-        <div>
-          <p class="eyebrow">Engineering notes</p>
-          <h2 id="engineering-writing-title">Questions I keep returning to.</h2>
-        </div>
-        <a href="/writing/">All writing <span>↗</span></a>
-      </div>
-      <div class="home-writing-list">
-        <a href="/writing/retries-timeouts-idempotency/"><span>API reliability</span><strong>Retries, timeouts, backoff and idempotency</strong><b>↗</b></a>
-        <a href="/writing/debugging-api-integrations/"><span>Debugging</span><strong>Follow the request, not just the status code</strong><b>↗</b></a>
-        <a href="/writing/api-contracts-are-product-design/"><span>API design</span><strong>The API contract is part of the product</strong><b>↗</b></a>
-      </div>
+    <section class="personal-section personal-writing" aria-labelledby="writing-title">
+      <div class="personal-section-title"><p>04 / Notes from the things I do</p><h2 id="writing-title">Writing, when I have something to say.</h2></div>
+      <p>I write about software engineering, but also about the realities of teaching computer science in Nepal: what happens when students have little prior computer experience, when a whole class shares a handful of machines, and when teachers have more to teach than the timetable allows.</p>
+      <a class="quiet-link" href="/writing/">Read my writing ↗</a>
     </section>
   </div>
 </SiteLayout>
