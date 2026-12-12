@@ -2,7 +2,7 @@
 
 Separate Go service for the static portfolio form.
 
-Required server environment: TURNSTILE_SECRET_KEY, SMTP_HOST, SMTP_FROM. Optional: SMTP_USERNAME, SMTP_PASSWORD, SMTP_PORT (587), ALLOWED_ORIGIN (exact origin; defaults to https://dhunganapradip.com.np), CONTACT_TO, LISTEN_ADDR.
+Required server environment: TURNSTILE_SECRET_KEY, TURNSTILE_EXPECTED_HOSTNAME (defaults to dhunganapradip.com.np), SMTP_HOST, SMTP_FROM. The SMTP server must support STARTTLS. Optional: SMTP_USERNAME, SMTP_PASSWORD, SMTP_PORT (587), ALLOWED_ORIGIN (exact origin; defaults to https://dhunganapradip.com.np), CONTACT_TO, LISTEN_ADDR.
 
 Static build variables: PUBLIC_TURNSTILE_SITE_KEY and PUBLIC_CONTACT_API_URL. Only the Turnstile site key is public. Never expose TURNSTILE_SECRET_KEY or SMTP credentials in browser code or PUBLIC_ variables.
 
