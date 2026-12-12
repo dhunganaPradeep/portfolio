@@ -3663,3 +3663,28 @@ main {
     transition-duration: .01ms !important;
   }
 }
+
+.loader-track,
+.loader-name,
+.loader-caption,
+.loader-symbol {
+  display: none !important;
+}
+.loader-inner {
+  display: grid;
+  place-items: center;
+  gap: 0;
+}
+.site-loader {
+  z-index: 9999;
+}
+.personal-hero .personal-photo {
+  border: 0;
+  background: transparent;
+}
+.personal-hero .personal-photo img {
+  box-shadow: none;
+}
+@media (max-width: 620px) {
+  .personal-photo { order: -1; }
+}
