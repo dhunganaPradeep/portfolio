@@ -53,13 +53,11 @@ These two values are safe as build variables. Do not create a PUBLIC_TURNSTILE_S
 
 After setting the variables, run the workflow or push a commit to rebuild the static page with the contact widget and Worker URL.
 
-## Local test
+## Local behaviour
 
-Run the Worker locally with:
+The production Worker accepts requests only from the canonical website origins. A local Wrangler session can be used to inspect the Worker and its health route, but the production CORS allowlist intentionally rejects localhost contact-form submissions. Do not loosen the production origin allowlist to make a local browser test work.
 
-    wrangler dev --config workers/contact/wrangler.toml
-
-The production Turnstile widget must be configured for the expected hostname. For local work, create a separate Turnstile test widget and configure its hostname and secret in a local .dev.vars file. Never commit .dev.vars.
+The production Turnstile widget must be configured for the expected hostname. Never commit a .dev.vars file or a Turnstile secret.
 
 ## Runtime configuration
 
