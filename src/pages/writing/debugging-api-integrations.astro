@@ -1,7 +1,18 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Debugging an API integration by following the request, not the status code",
+  description: "A systematic method for diagnosing API integration failures across DNS, TLS, HTTP semantics, authentication, payloads and dependencies.",
+  author: { "@type": "Person", name: "Pradip Dhungana", url: "https://dhunganapradip.com.np/about/" },
+  publisher: { "@type": "Person", name: "Pradip Dhungana" },
+  datePublished: "2026-12-12",
+  dateModified: "2026-12-12",
+  mainEntityOfPage: { "@type": "WebPage", "@id": "https://dhunganapradip.com.np/writing/debugging-api-integrations/" }
+};
 ---
-<SiteLayout title="Debugging an API integration by following the request, not the status code | Pradip Dhungana" description="A systematic method for diagnosing API integration failures across DNS, TLS, HTTP semantics, authentication, payloads and dependencies.">
+<SiteLayout structuredData={articleSchema} title="Debugging an API integration by following the request, not the status code | Pradip Dhungana" description="A systematic method for diagnosing API integration failures across DNS, TLS, HTTP semantics, authentication, payloads and dependencies.">
 <header class="article-hero wrap"><p class="kicker">API ENGINEERING · FIELD NOTE 04</p><h1>Debugging an API integration by following the request, not the status code</h1><p class="dek">A systematic method for diagnosing API integration failures across DNS, TLS, HTTP semantics, authentication, payloads and dependencies.</p><div class="article-meta"><span>Pradip Dhungana</span><span>Research and field notes</span><span>Kathmandu, Nepal</span></div></header>
 <article class="article-body wrap"><div class="prose">
 <p>API integration failures often look deceptively simple. A request worked yesterday. A partner says their endpoint is healthy. The client reports a timeout. A retry sometimes succeeds. The temptation is to change the token, increase the timeout or retry more aggressively. Those actions can hide the symptom without locating the fault.</p>
