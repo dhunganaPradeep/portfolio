@@ -10,14 +10,34 @@ import SiteLayout from "../layouts/SiteLayout.astro";
       <div class="hero-actions"><a class="button" href="/work/">Selected work <span class="arrow">↗</span></a><a class="underlink" href="/about/">A little about how I think</a></div>
       <p class="hero-note">My first question is usually not “which tool should I use?” It is “what is the system doing, and what evidence do I have?”</p>
     </div>
-    <div class="hero-art" data-reveal aria-label="Abstract map connecting software engineering disciplines">
-      <div class="orbit-sheet">
-        <div class="orbit-core">PD<span>/</span></div>
-        <span class="orbit-label l1">BACKEND</span><span class="orbit-label l2">API SYSTEMS</span><span class="orbit-label l3">TEACHING</span><span class="orbit-label l4">NETWORKS</span>
-        <svg class="orbit-path" viewBox="0 0 520 520" aria-hidden="true"><path d="M62 255 C80 65 300 30 420 155 S430 430 235 448 S30 350 62 255"/></svg>
+    <div class="hero-art" data-reveal>
+      <div class="flow-panel">
+        <div class="flow-topline"><span>REQUEST TRACE / 01</span><span>CLIENT → DATA</span></div>
+        <svg class="flow-diagram" viewBox="0 0 640 330" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">A request through seven system boundaries</title>
+          <desc id="flow-desc">A client request passes through DNS resolution, TCP connection, TLS negotiation, HTTP semantics, application logic and data persistence. The diagram is an explanatory model, not a live trace.</desc>
+          <defs>
+            <pattern id="flow-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="#c9c7bd"/></pattern>
+            <marker id="flow-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#c64c32" stroke-width="1.2"/></marker>
+          </defs>
+          <rect width="640" height="330" fill="url(#flow-grid)"/>
+          <text x="20" y="35" class="flow-overline">FOLLOW THE REQUEST</text>
+          <text x="620" y="35" text-anchor="end" class="flow-overline">SEVEN CHECKPOINTS</text>
+          <path class="flow-line" d="M84 148 H108 M172 148 H196 M260 148 H284 M348 148 H372 M436 148 H460 M524 148 H548" marker-end="url(#flow-arrow)"/>
+          <g class="flow-node" transform="translate(18 104)"><rect width="66" height="88" rx="3" fill="#20272b"/><text x="10" y="18" class="flow-number light">00</text><text x="33" y="48" text-anchor="middle" class="flow-name light">CLIENT</text><text x="33" y="68" text-anchor="middle" class="flow-sub light">request</text></g>
+          <g class="flow-node" transform="translate(106 104)"><rect width="66" height="88" rx="3" fill="#e9e5d9" stroke="#a9a69a"/><text x="10" y="18" class="flow-number">01</text><text x="33" y="48" text-anchor="middle" class="flow-name">DNS</text><text x="33" y="68" text-anchor="middle" class="flow-sub">resolve</text></g>
+          <g class="flow-node" transform="translate(194 104)"><rect width="66" height="88" rx="3" fill="#e9e5d9" stroke="#a9a69a"/><text x="10" y="18" class="flow-number">02</text><text x="33" y="48" text-anchor="middle" class="flow-name">TCP</text><text x="33" y="68" text-anchor="middle" class="flow-sub">connect</text></g>
+          <g class="flow-node" transform="translate(282 104)"><rect width="66" height="88" rx="3" fill="#f0cf69" stroke="#20272b"/><text x="10" y="18" class="flow-number">03</text><text x="33" y="48" text-anchor="middle" class="flow-name">TLS</text><text x="33" y="68" text-anchor="middle" class="flow-sub">negotiate</text></g>
+          <g class="flow-node" transform="translate(370 104)"><rect width="66" height="88" rx="3" fill="#e9e5d9" stroke="#a9a69a"/><text x="10" y="18" class="flow-number">04</text><text x="33" y="48" text-anchor="middle" class="flow-name">HTTP</text><text x="33" y="68" text-anchor="middle" class="flow-sub">interpret</text></g>
+          <g class="flow-node" transform="translate(458 104)"><rect width="66" height="88" rx="3" fill="#e9e5d9" stroke="#a9a69a"/><text x="10" y="18" class="flow-number">05</text><text x="33" y="48" text-anchor="middle" class="flow-name">APP</text><text x="33" y="68" text-anchor="middle" class="flow-sub">execute</text></g>
+          <g class="flow-node" transform="translate(546 104)"><rect width="66" height="88" rx="3" fill="#2949c7"/><text x="10" y="18" class="flow-number light">06</text><text x="33" y="48" text-anchor="middle" class="flow-name light">DATA</text><text x="33" y="68" text-anchor="middle" class="flow-sub light">persist</text></g>
+          <path d="M315 196 V232 H491" fill="none" stroke="#c64c32" stroke-width="1.3" stroke-dasharray="4 5"/>
+          <text x="315" y="251" class="flow-note">VERIFY THE CERTIFICATE AND TRUST CHAIN</text>
+          <text x="20" y="293" class="flow-caption">A useful diagnosis finds the first boundary where evidence diverges.</text>
+          <text x="620" y="313" text-anchor="end" class="flow-foot">EXPLANATORY MODEL · NOT LIVE TELEMETRY</text>
+        </svg>
       </div>
-    </div>
-  </section>
+    </div>  </section>
 
   <section class="section wrap" data-reveal>
     <div class="section-head"><p class="kicker">01 / WORK</p><h2>Projects with a reason to exist.</h2><p>Some are tools, some are prototypes, and some are systems built around a real-world workflow. Each one has a different engineering question behind it.</p></div>
