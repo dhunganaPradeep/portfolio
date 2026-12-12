@@ -1,14 +1,112 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const posts=[
-{type:"Teaching · Nepal",title:"A computer science lesson should not depend on every student owning a computer",href:"/writing/computer-science-without-a-computer-lab/"},
-{type:"Curriculum · Nepal",title:"Nepal’s school computer science curriculum already expects practical work. The challenge is delivery.",href:"/writing/nepal-computer-science-curriculum/"},
-{type:"API reliability",title:"Retries are part of API design: timeouts, backoff and idempotency",href:"/writing/retries-timeouts-idempotency/"},
-{type:"API engineering",title:"Debugging an API integration by following the request, not the status code",href:"/writing/debugging-api-integrations/"},
-{type:"API design",title:"The API contract is part of the product",href:"/writing/api-contracts-are-product-design/"}
+
+const teachingPosts = [
+  {
+    type: "Classroom access · Field note 01",
+    title: "A computer science lesson should not depend on every student owning a computer",
+    summary: "Shared devices, unavailable labs and unreliable connectivity change what a teacher can reasonably ask students to do. This note looks at practical learning that can still be designed and assessed fairly.",
+    href: "/writing/computer-science-without-a-computer-lab/"
+  },
+  {
+    type: "Curriculum delivery · Field note 02",
+    title: "Nepal’s school computer science curriculum already expects practical work. The challenge is delivery.",
+    summary: "A closer reading of curriculum expectations alongside infrastructure, teacher capacity, practical assessment and the conditions that shape what happens in a classroom.",
+    href: "/writing/nepal-computer-science-curriculum/"
+  }
 ];
-const schema={"@context":"https://schema.org","@type":"Blog",name:"Writing by Pradip Dhungana",description:"Notes on software engineering, API reliability and computer science education.",url:"https://dhunganapradip.com.np/writing/",author:{"@type":"Person",name:"Pradip Dhungana"},blogPost:posts.map(p=>({"@type":"BlogPosting",headline:p.title,url:new URL(p.href,"https://dhunganapradip.com.np").href,author:{"@type":"Person",name:"Pradip Dhungana"}}))};
+
+const engineeringPosts = [
+  {
+    type: "API reliability",
+    title: "Retries are part of API design: timeouts, backoff and idempotency",
+    summary: "A timeout does not tell you whether a side effect happened. Design retry behaviour around operation semantics, budgets and observable outcomes.",
+    href: "/writing/retries-timeouts-idempotency/"
+  },
+  {
+    type: "Debugging",
+    title: "Debugging an API integration by following the request, not the status code",
+    summary: "Trace the request across DNS, transport, TLS, HTTP, application logic and downstream dependencies before changing configuration.",
+    href: "/writing/debugging-api-integrations/"
+  },
+  {
+    type: "API design",
+    title: "The API contract is part of the product",
+    summary: "Errors, pagination, idempotency, versioning and observability are part of the interface that another developer has to depend on.",
+    href: "/writing/api-contracts-are-product-design/"
+  }
+];
+
+const allPosts = [...teachingPosts, ...engineeringPosts];
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Writing by Pradip Dhungana",
+  description: "Writing about computer science education in Nepal, backend engineering, API reliability and systems.",
+  url: "https://dhunganapradip.com.np/writing/",
+  author: { "@type": "Person", name: "Pradip Dhungana" },
+  blogPost: allPosts.map(post => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    url: new URL(post.href, "https://dhunganapradip.com.np").href,
+    author: { "@type": "Person", name: "Pradip Dhungana" }
+  }))
+};
 ---
-<SiteLayout structuredData={schema} title="Writing | Pradip Dhungana" description="Notes on API engineering, reliability and teaching computer science in Nepal by Pradip Dhungana.">
-<div class="inner-page"><header class="simple-page-head"><p class="eyebrow">Writing</p><h1>Notes and ideas.</h1><p class="simple-lede">Things I've learned, questioned or wanted to explain more carefully.</p></header>
-<section class="writing-list-page">{posts.map(post=><a class="article-row" href={post.href}><div><span>{post.type}</span><h2>{post.title}</h2></div><b>↗</b></a>)}</section></div></SiteLayout>
+<SiteLayout
+  structuredData={schema}
+  title="Writing | Pradip Dhungana"
+  description="Notes from Pradip Dhungana on the realities of teaching computer science in Nepal and on backend systems, API design and reliability."
+>
+  <div class="inner-page">
+    <header class="simple-page-head">
+      <p class="eyebrow">Writing · Research · Field notes</p>
+      <h1>Things I’m learning,<br />questioning and explaining.</h1>
+      <p class="simple-lede">I write from two parts of my work: building software and teaching computer science. Some notes look at engineering decisions; others address the conditions teachers and students actually work with in Nepal.</p>
+    </header>
+
+    <section class="writing-category" aria-labelledby="teaching-posts-title">
+      <div class="writing-category-head">
+        <div>
+          <p class="eyebrow">01 / Teaching in Nepal</p>
+          <h2 id="teaching-posts-title">The classroom behind the curriculum.</h2>
+          <p>Device access, practical lessons, assessment and the support teachers need to make computer science teachable.</p>
+        </div>
+      </div>
+      <div class="writing-list-page">
+        {teachingPosts.map(post => (
+          <a class="writing-card" href={post.href}>
+            <div>
+              <span class="writing-type">{post.type}</span>
+              <h3>{post.title}</h3>
+              <p>{post.summary}</p>
+            </div>
+            <b aria-hidden="true">↗</b>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="writing-category" aria-labelledby="engineering-posts-title">
+      <div class="writing-category-head">
+        <div>
+          <p class="eyebrow">02 / Software engineering</p>
+          <h2 id="engineering-posts-title">Interfaces, failures and reliability.</h2>
+          <p>Practical notes on diagnosing systems, making API behaviour explicit and designing for uncertain networks.</p>
+        </div>
+      </div>
+      <div class="writing-list-page">
+        {engineeringPosts.map(post => (
+          <a class="writing-card" href={post.href}>
+            <div>
+              <span class="writing-type">{post.type}</span>
+              <h3>{post.title}</h3>
+              <p>{post.summary}</p>
+            </div>
+            <b aria-hidden="true">↗</b>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</SiteLayout>
