@@ -1,0 +1,48 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Nexus402",
+  applicationCategory: "DeveloperApplication",
+  description: "A pay-per-call MCP gateway venture concept focused on metering, prepaid usage and signed execution.",
+  url: "https://nexus402.dev",
+  creator: { "@type": "Person", name: "Pradip Dhungana" }
+};
+---
+<SiteLayout structuredData={schema} title="Nexus402 | Pay-per-call MCP Gateway | Pradip Dhungana" description="Nexus402 explores a pay-per-call MCP gateway with usage metering, prepaid wallets, spend limits, signed requests and ledger-based settlement.">
+  <header class="case-hero frame">
+    <p class="eyebrow"><span>CASE FILE / 01</span> INDEPENDENT VENTURE / MCP INFRASTRUCTURE</p>
+    <h1>Nexus402.<br /><span>Make every call accountable.</span></h1>
+    <p class="case-summary">A pay-per-call gateway concept for AI agents and tool providers. The central problem is not simply routing a request. It is making the caller, policy, cost and outcome traceable across a paid execution.</p>
+    <div class="case-meta"><span>VENTURE</span><span>MCP</span><span>API GATEWAY</span><span>USAGE METERING</span></div>
+  </header>
+  <article class="case-content frame">
+    <section class="case-overview"><span class="case-aside">01 / PROBLEM</span><div><h2>Tool access needs a control plane.</h2><p>When an agent can call external tools, the integration layer needs to answer practical questions: which caller made the request, what was it permitted to spend, how is usage measured, and what happens when a balance or policy limit is reached?</p><p>Nexus402 explores these requirements as a payment-aware execution gateway rather than treating billing as a report generated after the fact.</p></div></section>
+    <figure class="case-figure"><figcaption class="case-figure-label"><span>CONCEPTUAL REQUEST PATH</span><span>ARCHITECTURE MODEL / NOT PRODUCTION TELEMETRY</span></figcaption>
+      <svg viewBox="0 0 1100 350" role="img" aria-labelledby="nx-title nx-desc">
+        <title id="nx-title">Nexus402 conceptual request and settlement path</title><desc id="nx-desc">An agent makes a tool call through an MCP gateway, which verifies a signed request, checks policy and prepaid spending limits, forwards the call to a provider, then records usage and settles the ledger.</desc>
+        <defs><pattern id="nx-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#273542" fill="none"/></pattern><marker id="nx-arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" stroke="#ff744f" fill="none"/></marker></defs>
+        <rect width="1100" height="350" fill="url(#nx-grid)"/>
+        <path d="M160 145H206M390 145H438M622 145H670M854 145H900" stroke="#ff744f" stroke-width="2" fill="none" marker-end="url(#nx-arr)"/>
+        <g transform="translate(16 94)"><rect width="144" height="102" fill="#1d2935" stroke="#526579"/><text x="14" y="23" fill="#ff9b7c" font-size="11" font-family="monospace">01 / CALLER</text><text x="72" y="59" fill="#f1f4f7" text-anchor="middle" font-size="17" font-weight="700">AGENT</text><text x="72" y="81" fill="#a2afbb" text-anchor="middle" font-size="10">MCP client</text></g>
+        <g transform="translate(206 94)"><rect width="184" height="102" fill="#1d2935" stroke="#526579"/><text x="14" y="23" fill="#ff9b7c" font-size="11" font-family="monospace">02 / GATEWAY</text><text x="92" y="57" fill="#f1f4f7" text-anchor="middle" font-size="16" font-weight="700">VERIFY</text><text x="92" y="80" fill="#a2afbb" text-anchor="middle" font-size="10">signature + identity</text></g>
+        <g transform="translate(438 94)"><rect width="184" height="102" fill="#f1a34a" stroke="#f1a34a"/><text x="14" y="23" fill="#202833" font-size="11" font-family="monospace">03 / POLICY</text><text x="92" y="57" fill="#10161d" text-anchor="middle" font-size="16" font-weight="700">AUTHORISE</text><text x="92" y="80" fill="#202833" text-anchor="middle" font-size="10">wallet + spend limit</text></g>
+        <g transform="translate(670 94)"><rect width="184" height="102" fill="#1d2935" stroke="#526579"/><text x="14" y="23" fill="#ff9b7c" font-size="11" font-family="monospace">04 / EXECUTION</text><text x="92" y="57" fill="#f1f4f7" text-anchor="middle" font-size="16" font-weight="700">PROVIDER</text><text x="92" y="80" fill="#a2afbb" text-anchor="middle" font-size="10">tool invocation</text></g>
+        <g transform="translate(900 94)"><rect width="184" height="102" fill="#244c9b" stroke="#729dff"/><text x="14" y="23" fill="#c8d8ff" font-size="11" font-family="monospace">05 / SETTLEMENT</text><text x="92" y="57" fill="#fff" text-anchor="middle" font-size="16" font-weight="700">LEDGER</text><text x="92" y="80" fill="#c8d8ff" text-anchor="middle" font-size="10">meter + settle</text></g>
+        <path d="M992 196V248H300V196" stroke="#729dff" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+        <text x="646" y="274" fill="#a2afbb" font-size="11" font-family="monospace" text-anchor="middle">USAGE RECORD / RESULT / ACCOUNT BALANCE</text>
+        <text x="18" y="326" fill="#718191" font-size="10" font-family="monospace">CONCEPTUAL FLOW ONLY · FINAL CHARGING SEMANTICS DEPEND ON THE PROVIDER CONTRACT</text>
+      </svg>
+    </figure>
+    <section class="case-section"><span>02 / DESIGN FOCUS</span><div><h2>Controls around the call</h2><div class="case-list">
+      <article><small>01 / IDENTITY</small><h3>Signed requests</h3><p>Establish who is making a call and ensure the request has not been altered between the caller and gateway.</p></article>
+      <article><small>02 / PREPAID USAGE</small><h3>Wallet and limits</h3><p>Represent available spending, apply per-call or account-level limits and reject calls that exceed policy before forwarding them.</p></article>
+      <article><small>03 / MEASUREMENT</small><h3>Usage metering</h3><p>Record the usage unit and execution outcome so that the price calculation can be explained rather than guessed after the event.</p></article>
+      <article><small>04 / ACCOUNTING</small><h3>Ledger settlement</h3><p>Keep financial movements auditable and reconcile the charge with the result returned by the provider.</p></article>
+    </div></div></section>
+    <section class="case-section"><span>03 / ENGINEERING QUESTIONS</span><div><h2>The hard parts are in the edge cases.</h2><p>A paid tool call can time out after the provider has completed work. A retry can duplicate an action. A response can arrive after the caller disconnects. A reservation can be created but not settled. A balance check can race with another request. These cases require explicit idempotency, state transitions and reconciliation rules.</p><p>The design therefore treats the ledger and execution lifecycle as core parts of the system, not as optional analytics added later.</p><div class="case-stack"><span>MCP</span><span>HTTP APIs</span><span>Request signing</span><span>Prepaid wallet</span><span>Spend policies</span><span>Ledger accounting</span></div><a class="case-source" href="https://nexus402.dev" target="_blank" rel="noopener noreferrer">Visit Nexus402 ↗</a></div></section>
+    <div class="case-note">Nexus402 is presented here as an independent venture and product concept. The diagram describes the intended control flow, not a claim that every stage is deployed in a production payment system.</div>
+    <div class="case-next"><span class="mono-label">NEXT CASE FILE</span><a href="/work/netdiag/">NetDiag / network diagnostics ↗</a></div>
+  </article>
+</SiteLayout>

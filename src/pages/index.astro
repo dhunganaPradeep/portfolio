@@ -1,69 +1,118 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+const featured = [
+  { n: "01", name: "Nexus402", type: "MCP infrastructure", summary: "A pay-per-call gateway concept built around metering, prepaid usage and accountable execution.", href: "/work/nexus402/" },
+  { n: "02", name: "NetDiag", type: "Network diagnostics", summary: "A Go CLI that follows a request through DNS, TCP, TLS and HTTP, and reports what it can prove.", href: "/work/netdiag/" },
+  { n: "03", name: "MediFlow", type: "Data engineering", summary: "A synthetic-data healthcare platform for forecasting operational demand and validating data pipelines.", href: "/work/mediflow/" }
+];
+const homepageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: "Pradip Dhungana",
+  url: "https://dhunganapradip.com.np/",
+  mainEntity: {
+    "@type": "Person",
+    name: "Pradip Dhungana",
+    jobTitle: "Software Engineer and Computer Science Educator",
+    url: "https://dhunganapradip.com.np/about/",
+    sameAs: ["https://github.com/dhunganaPradeep", "https://linkedin.com/thatguypradip"]
+  }
+};
 ---
-<SiteLayout title="Pradip Dhungana | Software Engineer, Kathmandu" description="I work on backend systems, API integrations and networking, and teach computer science. Notes from an engineer based in Kathmandu, Nepal.">
-  <section class="hero wrap">
-    <div class="hero-copy" data-reveal>
-      <p class="eyebrow">SOFTWARE ENGINEER · KATHMANDU, NEPAL</p>
-      <h1>Backend systems, APIs, and the <span>work between them.</span></h1>
-      <p class="hero-intro">I’m Pradip Dhungana, a software engineer working across backend development, API integrations and systems troubleshooting. I also teach computer science, which keeps me honest about how well I understand the things I build.</p>
-      <div class="hero-actions"><a class="button" href="/work/">Selected work <span class="arrow">↗</span></a><a class="underlink" href="/about/">A little about how I think</a></div>
-      <p class="hero-note">My first question is usually not “which tool should I use?” It is “what is the system doing, and what evidence do I have?”</p>
-    </div>
-    <div class="hero-art" data-reveal>
-      <div class="flow-panel">
-        <div class="flow-topline"><span>REQUEST TRACE / 01</span><span>CLIENT → DATA</span></div>
-        <svg class="flow-diagram" viewBox="0 0 640 330" role="img" aria-labelledby="flow-title flow-desc">
-          <title id="flow-title">A request through seven system boundaries</title>
-          <desc id="flow-desc">A client request passes through DNS resolution, TCP connection, TLS negotiation, HTTP semantics, application logic and data persistence. The diagram is an explanatory model, not a live trace.</desc>
-          <defs>
-            <pattern id="flow-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="#c9c7bd"/></pattern>
-            <marker id="flow-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#c64c32" stroke-width="1.2"/></marker>
-          </defs>
-          <rect width="640" height="330" fill="url(#flow-grid)"/>
-          <text x="20" y="35" class="flow-overline">FOLLOW THE REQUEST</text>
-          <text x="620" y="35" text-anchor="end" class="flow-overline">SEVEN CHECKPOINTS</text>
-          <path class="flow-line" d="M84 148 H108 M172 148 H196 M260 148 H284 M348 148 H372 M436 148 H460 M524 148 H548" marker-end="url(#flow-arrow)"/>
-          <g class="flow-node" transform="translate(18 104)"><rect width="66" height="88" rx="3" fill="#20272b"/><text x="10" y="18" class="flow-number light">00</text><text x="33" y="48" text-anchor="middle" class="flow-name light">CLIENT</text><text x="33" y="68" text-anchor="middle" class="flow-sub light">request</text></g>
-          <g class="flow-node" transform="translate(106 104)"><rect width="66" height="88" rx="3" fill="#e9e5d9" stroke="#a9a69a"/><text x="10" y="18" class="flow-number">01</text><text x="33" y="48" text-anchor="middle" class="flow-name">DNS</text><text x="33" y="68" text-anchor="middle" class="flow-sub">resolve</text></g>
-          <g class="flow-node" transform="translate(194 104)"><rect width="66" height="88" rx="3" fill="#e9e5d9" stroke="#a9a69a"/><text x="10" y="18" class="flow-number">02</text><text x="33" y="48" text-anchor="middle" class="flow-name">TCP</text><text x="33" y="68" text-anchor="middle" class="flow-sub">connect</text></g>
-          <g class="flow-node" transform="translate(282 104)"><rect width="66" height="88" rx="3" fill="#f0cf69" stroke="#20272b"/><text x="10" y="18" class="flow-number">03</text><text x="33" y="48" text-anchor="middle" class="flow-name">TLS</text><text x="33" y="68" text-anchor="middle" class="flow-sub">negotiate</text></g>
-          <g class="flow-node" transform="translate(370 104)"><rect width="66" height="88" rx="3" fill="#e9e5d9" stroke="#a9a69a"/><text x="10" y="18" class="flow-number">04</text><text x="33" y="48" text-anchor="middle" class="flow-name">HTTP</text><text x="33" y="68" text-anchor="middle" class="flow-sub">interpret</text></g>
-          <g class="flow-node" transform="translate(458 104)"><rect width="66" height="88" rx="3" fill="#e9e5d9" stroke="#a9a69a"/><text x="10" y="18" class="flow-number">05</text><text x="33" y="48" text-anchor="middle" class="flow-name">APP</text><text x="33" y="68" text-anchor="middle" class="flow-sub">execute</text></g>
-          <g class="flow-node" transform="translate(546 104)"><rect width="66" height="88" rx="3" fill="#2949c7"/><text x="10" y="18" class="flow-number light">06</text><text x="33" y="48" text-anchor="middle" class="flow-name light">DATA</text><text x="33" y="68" text-anchor="middle" class="flow-sub light">persist</text></g>
-          <path d="M315 196 V232 H491" fill="none" stroke="#c64c32" stroke-width="1.3" stroke-dasharray="4 5"/>
-          <text x="315" y="251" class="flow-note">VERIFY THE CERTIFICATE AND TRUST CHAIN</text>
-          <text x="20" y="293" class="flow-caption">A useful diagnosis finds the first boundary where evidence diverges.</text>
-          <text x="620" y="313" text-anchor="end" class="flow-foot">EXPLANATORY MODEL · NOT LIVE TELEMETRY</text>
-        </svg>
+<SiteLayout structuredData={homepageSchema} title="Pradip Dhungana | Software Engineer, Backend Systems and APIs" description="Pradip Dhungana is a software engineer and computer science educator in Kathmandu, Nepal. Explore backend engineering, API systems, networking, projects and teaching.">
+  <section class="home-hero frame">
+    <div class="hero-copy">
+      <p class="eyebrow"><span>PD / 000</span> KATHMANDU, NEPAL <i></i> SOFTWARE ENGINEER</p>
+      <h1>I build software.<br /><span>I investigate systems.</span></h1>
+      <p class="hero-summary">I’m Pradip Dhungana. I work on backend systems, APIs and the infrastructure around them. I also teach computer science, where explaining a concept clearly matters as much as implementing it.</p>
+      <div class="hero-actions">
+        <a class="action-primary" href="/work/">Explore engineering work <span>↗</span></a>
+        <a class="action-secondary" href="/about/">About me <span>↗</span></a>
       </div>
-    </div>  </section>
-
-  <section class="section wrap" data-reveal>
-    <div class="section-head"><p class="kicker">01 / WORK</p><h2>Projects with a reason to exist.</h2><p>Some are tools, some are prototypes, and some are systems built around a real-world workflow. Each one has a different engineering question behind it.</p></div>
-    <div class="work-list">
-      <article class="work-item"><span class="work-index">01</span><div class="work-copy"><h3>Nexus402</h3><p>A pay-per-call MCP gateway concept for AI agents. The engineering focus is metering, prepaid wallets, spending controls, signed requests and a ledger that makes usage accountable.</p><div class="work-tags"><span>MCP</span><span>API gateway</span><span>Usage metering</span><span>Payments</span></div></div><div class="work-side">INDEPENDENT VENTURE<br/><a href="https://nexus402.dev" target="_blank" rel="noopener noreferrer">Visit nexus402.dev ↗</a></div></article>
-      <article class="work-item"><span class="work-index">02</span><div class="work-copy"><h3>NetDiag</h3><p>A Go command-line diagnostic tool for inspecting the path from DNS resolution through TCP, TLS and HTTP. It is about collecting useful evidence when a service is unreachable or behaving unexpectedly.</p><div class="work-tags"><span>Go</span><span>DNS</span><span>TCP</span><span>TLS</span><span>HTTP</span></div></div><div class="work-side">ENGINEERING TOOL<br/><a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div></article>
-      <article class="work-item"><span class="work-index">03</span><div class="work-copy"><h3>MediFlow</h3><p>A healthcare operations data-platform prototype using synthetic data to explore bed occupancy, emergency wait-time and ambulance-demand forecasting. The repository brings together data pipelines, a warehouse, model evaluation and operational dashboards.</p><div class="work-tags"><span>Python</span><span>PostgreSQL</span><span>Airflow</span><span>dbt</span><span>Forecasting</span></div></div><div class="work-side">DATA PLATFORM PROTOTYPE<br/><a href="https://github.com/dhunganaPradeep/MediFlow" target="_blank" rel="noopener noreferrer">Source repository ↗</a></div></article>
-      <article class="work-item"><span class="work-index">04</span><div class="work-copy"><h3>CarbonPulse</h3><p>An emissions-intelligence prototype exploring Scope 1, 2 and 3 reporting, forecasting, scenario analysis and regulatory-risk signals. The project combines an API backend with a TypeScript dashboard and synthetic datasets.</p><div class="work-tags"><span>FastAPI</span><span>Python</span><span>React</span><span>PostgreSQL</span><span>Forecasting</span></div></div><div class="work-side">FULL-STACK PROTOTYPE<br/><a href="https://github.com/dhunganaPradeep/carbonpulse" target="_blank" rel="noopener noreferrer">Source repository ↗</a></div></article>
-      <article class="work-item"><span class="work-index">05</span><div class="work-copy"><h3>PulsePath</h3><p>An ambulance navigation and emergency-alert application concept with driver access, route adjustment and location sharing for coordination with traffic control and hospitals. Recognized as second runner-up at NCIT Hackfest.</p><div class="work-tags"><span>PHP</span><span>Mapping</span><span>Emergency response</span></div></div><div class="work-side">NCIT HACKFEST · 2ND RUNNER-UP<br/><a href="https://github.com/dhunganaPradeep/PulsePath" target="_blank" rel="noopener noreferrer">Source repository ↗</a></div></article>
+      <div class="hero-specialties">
+        <span>BACKEND ENGINEERING</span><span>API DESIGN</span><span>NETWORKING</span><span>COMPUTER SCIENCE EDUCATION</span>
+      </div>
     </div>
-  </section>
-
-  <section class="method" data-reveal>
-    <div class="wrap">
-      <div class="section-head"><p class="kicker">02 / INVESTIGATION</p><h2>How I approach a system that is not behaving.</h2><p>A useful diagnosis narrows uncertainty. It does not begin by changing five things at once.</p></div>
-      <div class="method-grid">
-        <article class="method-step"><span>01 / OBSERVE</span><h3>Reproduce</h3><p>Record the request, environment, inputs and exact failure. Separate what is known from what is assumed.</p></article>
-        <article class="method-step"><span>02 / ISOLATE</span><h3>Boundaries</h3><p>Check the handoffs: DNS, network, TLS, HTTP, application logic, dependencies and persistence.</p></article>
-        <article class="method-step"><span>03 / TEST</span><h3>Hypotheses</h3><p>Change one variable at a time. Use logs, traces, packet-level evidence and small experiments.</p></article>
-        <article class="method-step"><span>04 / EXPLAIN</span><h3>Trade-offs</h3><p>Fix the cause, document the decision and make the result understandable to the next person.</p></article>
+    <div class="hero-visual">
+      <div class="portrait-console">
+        <div class="console-head"><span>IDENTITY / 001</span><span>NP · 27°43′N</span></div>
+        <div class="portrait-window">
+          <img src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="Pradip Dhungana" width="500" height="500" fetchpriority="high" decoding="async" />
+          <span class="portrait-stamp">PRADIP<br />DHUNGANA</span>
+        </div>
+        <div class="console-foot"><span>SOFTWARE / SYSTEMS / TEACHING</span><span>PROFILE IMAGE: GITHUB</span></div>
+      </div>
+      <div class="trace-card" aria-label="Request path overview">
+        <div class="trace-heading"><span>REQUEST PATH</span><span>MODEL / 01</span></div>
+        <div class="trace-track">
+          <span>DNS</span><b></b><span>TCP</span><b></b><span>TLS</span><b></b><span>HTTP</span><b></b><span>APP</span><b></b><span>DB</span>
+        </div>
+        <p>Find the first boundary where observed behaviour diverges from expected behaviour.</p>
       </div>
     </div>
   </section>
 
-  <section class="teaching-strip wrap" data-reveal>
-    <div><p class="kicker">03 / TEACHING</p><h2>Good teaching is an engineering problem too.</h2></div>
-    <div><p>I teach computer science to school students and mathematical foundations to BCA students. In Nepal, the distance between a curriculum that expects practical work and a classroom with limited devices can be significant. I write about that gap from the perspective of someone who teaches in it.</p><a class="text-arrow" href="/writing/">Read the teaching and engineering notes ↗</a></div>
+  <section class="spec-strip frame" aria-label="Technical focus">
+    <div><span class="spec-label">PRIMARY LAYERS</span><strong>Backend / API / Network</strong></div>
+    <div><span class="spec-label">LANGUAGES</span><strong>Python / Go / Java / TypeScript</strong></div>
+    <div><span class="spec-label">ALSO</span><strong>Computer science educator</strong></div>
+    <div><span class="spec-label">BASE</span><strong>Kathmandu, Nepal</strong></div>
+  </section>
+
+  <section class="section-block frame" id="work">
+    <div class="section-marker"><span>01</span><p>SELECTED WORK</p><span class="marker-rule"></span><a href="/work/">ALL PROJECTS ↗</a></div>
+    <div class="work-intro">
+      <h2>Different problems.<br /><span>Different constraints.</span></h2>
+      <p>These projects span backend infrastructure, network troubleshooting, data systems and emergency response. I describe what each project does, what is established by its repository, and where it remains a prototype or concept.</p>
+    </div>
+    <div class="featured-work">
+      {featured.map((project) => (
+        <a class="featured-row" href={project.href}>
+          <span class="featured-number">{project.n}</span>
+          <div><small>{project.type}</small><h3>{project.name}</h3><p>{project.summary}</p></div>
+          <span class="featured-arrow">↗</span>
+        </a>
+      ))}
+    </div>
+    <div class="more-work-line"><span>ALSO IN THE PROJECT INDEX</span><p>CarbonPulse / emissions intelligence · PulsePath / ambulance coordination</p></div>
+  </section>
+
+  <section class="systems-band">
+    <div class="frame systems-band-inner">
+      <div class="section-marker"><span>02</span><p>SYSTEMS THINKING</p><span class="marker-rule"></span><a href="/systems/">OPEN SYSTEM NOTES ↗</a></div>
+      <div class="systems-intro"><h2>Follow the request.<br /><span>Do not guess the failure.</span></h2><p>DNS resolution, transport, TLS, protocol semantics, application behaviour and persistence are separate boundaries. I prefer to inspect them in order, preserve evidence and change one variable at a time.</p></div>
+      <div class="layer-map">
+        <div class="layer-map-label">A REQUEST CROSSES THESE BOUNDARIES</div>
+        <div class="layer-sequence">
+          <div><small>00</small><strong>CLIENT</strong><span>intent</span></div><div><small>01</small><strong>DNS</strong><span>name</span></div><div><small>02</small><strong>TCP</strong><span>transport</span></div><div><small>03</small><strong>TLS</strong><span>trust</span></div><div><small>04</small><strong>HTTP</strong><span>contract</span></div><div><small>05</small><strong>APP</strong><span>logic</span></div><div><small>06</small><strong>DATA</strong><span>state</span></div>
+        </div>
+        <p class="diagram-note">EXPLANATORY MODEL / NOT LIVE TELEMETRY</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block frame teaching-preview">
+    <div class="section-marker"><span>03</span><p>TEACHING</p><span class="marker-rule"></span><a href="/teaching/">TEACHING NOTES ↗</a></div>
+    <div class="teaching-grid">
+      <h2>Engineering is also<br /><span>the ability to explain.</span></h2>
+      <div><p>I teach computer science to school students and mathematical foundations to BCA students. In Nepal, a curriculum can expect practical work while classrooms operate with shared devices and limited lab access. That gap is part of the work, not a footnote.</p><a class="text-link" href="/teaching/">How I approach teaching ↗</a></div>
+    </div>
+  </section>
+
+  <section class="writing-preview frame">
+    <div class="section-marker"><span>04</span><p>FIELD NOTES</p><span class="marker-rule"></span><a href="/writing/">ALL FIVE ARTICLES ↗</a></div>
+    <div class="writing-preview-grid">
+      <h2>Things worth<br /><span>writing down.</span></h2>
+      <div class="note-links">
+        <a href="/writing/computer-science-without-a-computer-lab/"><small>EDUCATION / NEPAL</small><strong>A computer science lesson should not depend on every student owning a computer.</strong><span>↗</span></a>
+        <a href="/writing/retries-timeouts-idempotency/"><small>API RELIABILITY</small><strong>Retries are part of API design: timeouts, backoff and idempotency.</strong><span>↗</span></a>
+        <a href="/writing/debugging-api-integrations/"><small>API ENGINEERING</small><strong>Debugging an API integration by following the request, not the status code.</strong><span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-band frame">
+    <div><p class="eyebrow"><span>PD / CONTACT</span> COLLABORATION / QUESTIONS / DISCUSSION</p><h2>Have a system to build<br />or a problem to untangle?</h2></div>
+    <a class="action-primary" href="/contact/">Get in touch <span>↗</span></a>
   </section>
 </SiteLayout>

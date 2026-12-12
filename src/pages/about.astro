@@ -1,30 +1,63 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const thoughts = [{"title":"Start with the boundary","detail":"When something fails, I try to locate the first boundary where the observed behaviour differs from the expected behaviour. That keeps debugging from becoming random configuration changes."},{"title":"Make the invisible observable","detail":"Logs, traces, packet captures, query plans and small reproducible tests turn assumptions into evidence. The right instrument depends on the layer being investigated."},{"title":"Explain the trade-off","detail":"A solution is not just code that works once. I want to understand its operational cost, failure modes, security implications and what the next person will need to maintain it."},{"title":"Teach to test understanding","detail":"If I cannot explain a concept without hiding behind terminology, I probably need to understand it better. Teaching makes me expose gaps in my own reasoning."}];
+const roles = [
+  { dates: "NOV 2026 → PRESENT", place: "Ritz College of Engineering and Management", role: "BCA Instructor · Lalitpur", detail: "Teaching Mathematical Foundations of Computer Applications." },
+  { dates: "APR 2025 → AUG 2026", place: "Pathshala Nepal Foundation", role: "Computer Science Instructor", detail: "Taught programming logic, algorithms and Python. Built and deployed a school captain voting system." },
+  { dates: "JUL 2025 → MAR 2026", place: "Data Construct", role: "Backend Developer", detail: "Worked with Java Spring Boot and Python Flask, including a Flask, React and PostgreSQL application." },
+  { dates: "JAN 2024 → FEB 2025", place: "SERA Digital Hub", role: "Backend Developer", detail: "Built websites and REST APIs using Astro, PHP and MySQL." }
+];
+const skills = [
+  { group: "LANGUAGES", values: "Python / Go / Java / TypeScript / SQL / Bash" },
+  { group: "BACKEND", values: "Spring Boot / Flask / FastAPI / REST APIs / API integration" },
+  { group: "DATA", values: "PostgreSQL / MySQL / Airflow / dbt / DuckDB" },
+  { group: "WEB", values: "React / Astro / HTML / CSS" },
+  { group: "SYSTEMS", values: "Linux / TCP sockets / POSIX threads / Git / HTTP / networking" }
+];
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About Pradip Dhungana",
+  url: "https://dhunganapradip.com.np/about/",
+  mainEntity: { "@type": "Person", name: "Pradip Dhungana", jobTitle: "Software Engineer and Computer Science Educator" }
+};
 ---
-<SiteLayout title="About Pradip Dhungana | Engineer and Computer Science Educator" description="About Pradip Dhungana, a Kathmandu-based software engineer working with backend systems, APIs and networking, and teaching computer science.">
- <section class="page-intro wrap"><p class="kicker">ABOUT / BACKGROUND AND APPROACH</p><h1 class="page-title">I like understanding what happens between the input and the outcome.</h1><p class="lead">Software engineering, for me, is a mix of implementation, investigation and communication. The work is not finished when the code compiles. It is finished when the system behaves for the people who depend on it.</p></section>
- <section class="content-section wrap"><div class="about-layout">
-  <aside class="portrait-panel"><div class="portrait-frame"><img class="portrait-image" src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="Pradip Dhungana" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="portrait-index">KTM / NP</span></div><p class="portrait-caption">PRADIP DHUNGANA · प्रदिप ढुंगाना</p></aside>
-  <div class="about-copy prose"><h2>Engineering across layers, and learning to explain them.</h2>
-   <p>I work across backend development, API integrations and technical problem-solving. My experience includes Java and Spring Boot, Python services, relational databases, REST APIs and web applications. More recently, I have been spending time with Go and the mechanics of networking.</p>
-   <p>Alongside software development, I teach computer science to school students and mathematical foundations to BCA students. Teaching in Nepal has made the gap between a syllabus and the resources available in a classroom impossible to ignore. A practical exercise that assumes every student has a computer is not practical for a class that shares a handful of machines.</p>
-   <p>I studied Software Engineering at NCIT under Pokhara University on a full scholarship. I have also contributed to student and open-source communities through Nepal Open Source Klub and TEDx events.</p>
-   <h2>How I tend to work</h2><p>These are working habits, not claims about being right every time. Hover, focus or select a principle to see what it means in practice.</p>
-   <div class="thinking-map"><div class="thinking-list" role="group" aria-label="Engineering principles">{thoughts.map((item,i)=><button class="thinking-item" type="button" data-thought={i} aria-pressed={i===0?"true":"false"}><strong>{item.title}</strong><span>0{i+1} ↗</span></button>)}</div><div class="thinking-detail" aria-live="polite"><h3 id="thought-title">{thoughts[0].title}</h3><p id="thought-detail">{thoughts[0].detail}</p></div></div>
-  </div>
- </div></section>
- <section class="section wrap"><div class="section-head"><p class="kicker">EXPERIENCE</p><h2>Work, teaching and education.</h2><p>Dates below are shown as provided. Teaching and development roles overlap.</p></div><div class="timeline">
-  <article class="timeline-row"><time>Nov 2026 to present</time><div><h3>Ritz College of Engineering and Management</h3><p class="role">BCA Instructor · Lalitpur</p><p>Teaching Mathematical Foundations of Computer Applications.</p></div></article>
-  <article class="timeline-row"><time>Jul 2025 to Mar 2026</time><div><h3>Data Construct</h3><p class="role">Backend Developer</p><p>Worked with Java Spring Boot and Python Flask, including a Flask, React and PostgreSQL application.</p></div></article>
-  <article class="timeline-row"><time>Apr 2025 to Aug 2026</time><div><h3>Pathshala Nepal Foundation</h3><p class="role">Computer Science Instructor</p><p>Taught programming logic, algorithms and Python, and built and deployed an online school captain voting system.</p></div></article>
-  <article class="timeline-row"><time>Jan 2024 to Feb 2025</time><div><h3>SERA Digital Hub</h3><p class="role">Backend Developer</p><p>Built websites and backend functionality with Astro, PHP, MySQL and REST APIs.</p></div></article>
-  <article class="timeline-row"><time>Mar 2021 to Aug 2025</time><div><h3>NCIT · Pokhara University</h3><p class="role">Bachelor’s in Software Engineering · Full scholarship</p><p>Undergraduate study in software engineering.</p></div></article>
- </div></section>
- <script>
- const principles=[{"title":"Start with the boundary","detail":"When something fails, I try to locate the first boundary where the observed behaviour differs from the expected behaviour. That keeps debugging from becoming random configuration changes."},{"title":"Make the invisible observable","detail":"Logs, traces, packet captures, query plans and small reproducible tests turn assumptions into evidence. The right instrument depends on the layer being investigated."},{"title":"Explain the trade-off","detail":"A solution is not just code that works once. I want to understand its operational cost, failure modes, security implications and what the next person will need to maintain it."},{"title":"Teach to test understanding","detail":"If I cannot explain a concept without hiding behind terminology, I probably need to understand it better. Teaching makes me expose gaps in my own reasoning."}];
- const buttons=document.querySelectorAll<HTMLButtonElement>("[data-thought]");
- const title=document.querySelector("#thought-title"), detail=document.querySelector("#thought-detail");
- buttons.forEach(button=>{const activate=()=>{const item=principles[Number(button.dataset.thought)];if(!item||!title||!detail)return;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));title.textContent=item.title;detail.textContent=item.detail;};button.addEventListener("mouseenter",activate);button.addEventListener("focus",activate);button.addEventListener("click",activate);});
- </script>
+<SiteLayout structuredData={schema} title="About Pradip Dhungana | Software Engineer and Educator" description="Background, experience, education and technical skills of Pradip Dhungana, a software engineer and computer science educator in Kathmandu, Nepal.">
+  <section class="page-heading frame">
+    <p class="eyebrow"><span>05 / PROFILE</span> BACKGROUND / EXPERIENCE / SKILLS</p>
+    <h1>Engineer by work.<br /><span>Teacher by practice.</span></h1>
+    <p class="page-lede">I work across backend development, API integration and systems troubleshooting. Teaching keeps me attentive to a different question: can I explain the underlying idea clearly enough for someone else to use it?</p>
+  </section>
+  <section class="about-main frame">
+    <div class="about-photo-block">
+      <div class="about-photo"><img src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="Pradip Dhungana" width="500" height="500" loading="lazy" decoding="async" /></div>
+      <div class="photo-caption"><span>PRADIP DHUNGANA</span><span>प्रदिप ढुंगाना</span></div>
+      <div class="photo-location">KATHMANDU / NEPAL</div>
+    </div>
+    <div class="about-biography">
+      <p class="mono-label">A SHORT INTRODUCTION</p>
+      <h2>I want to understand why a system behaves the way it does.</h2>
+      <p>My work has moved between backend development, database-backed applications, API integration and teaching. I enjoy the parts of engineering where the boundaries matter: how a client talks to a service, what an API promises, where data changes shape, how a failure propagates and what evidence makes a diagnosis reliable.</p>
+      <p>I completed a Bachelor’s degree in Software Engineering at NCIT under Pokhara University between March 2021 and August 2025 on a full scholarship. I have contributed to student and open-source communities through Nepal Open Source Klub and TEDx events.</p>
+      <p>Outside implementation, I teach computer science. The classroom is a useful test of whether an explanation is actually understandable or only sounds convincing to someone who already knows the answer.</p>
+      <div class="principle-quote"><span>WORKING PRINCIPLE</span><strong>Make the behaviour observable before changing the system.</strong></div>
+    </div>
+  </section>
+  <section class="section-block frame">
+    <div class="section-marker"><span>01</span><p>EXPERIENCE</p><span class="marker-rule"></span></div>
+    <div class="experience-list">
+      {roles.map((item, i) => <article class="experience-row"><span class="experience-index">0{i + 1}</span><div class="experience-date">{item.dates}</div><div><h2>{item.place}</h2><p class="experience-role">{item.role}</p><p>{item.detail}</p></div></article>)}
+    </div>
+    <p class="fine-print">The dates above are shown as provided. Teaching and development roles overlap.</p>
+  </section>
+  <section class="section-block frame">
+    <div class="section-marker"><span>02</span><p>EDUCATION</p><span class="marker-rule"></span></div>
+    <div class="education-entry"><div><p class="mono-label">MAR 2021 → AUG 2025</p><h2>Bachelor of Software Engineering</h2><p>NCIT · Pokhara University</p></div><strong>FULL SCHOLARSHIP</strong></div>
+  </section>
+  <section class="skills-block">
+    <div class="frame">
+      <div class="section-marker"><span>03</span><p>TECHNICAL TOOLKIT</p><span class="marker-rule"></span></div>
+      <div class="skills-list">{skills.map(item => <div class="skill-row"><span>{item.group}</span><p>{item.values}</p></div>)}</div>
+      <p class="fine-print">This is a map of tools and areas I have worked with, not a proficiency ranking.</p>
+    </div>
+  </section>
 </SiteLayout>
