@@ -1,0 +1,53 @@
+---
+import "../styles/site.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "Pradip Dhungana — Software Engineer",
+  description = "I build backend systems, work with APIs and networks, and enjoy tracing complicated problems back to their cause.",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Pradip Dhungana",
+  alternateName: "प्रदिप ढुंगाना",
+  jobTitle: "Software Engineer",
+  url: "https://dhunganapradip.com.np",
+  email: "mailto:dhungana.pradip188@gmail.com",
+  sameAs: [
+    "https://github.com/dhunganaPradeep",
+    "https://linkedin.com/thatguypradip"
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kathmandu",
+    addressCountry: "NP"
+  }
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1efe7" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Pradip Dhungana" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,94 +1,44 @@
-<h1 align="center">
-  Pradip Dhungana's Portfolio
-</h1>
+# Pradip Dhungana — Personal Site
 
-<p align="center">
-  My personal portfolio website, showcasing my skills, projects, and contact information in a unique and interactive way. Built with <a href="https://nuxt.com/" target="_blank">Nuxt.js 3.0</a>, this portfolio includes a custom terminal interface on the home page for an engaging user experience.
-</p>
+A personal engineering site built with **Astro 7** and TypeScript. It is statically generated and intentionally ships without a client-side application framework. Small interactions are progressive enhancements; the content remains readable without JavaScript.
 
-<p align="center">
-  <a href="" target="_blank">
-    <img src="./public/images/demo-share.png" />
-  </a>
-</p>
+## Stack
 
-## ✨ Features
+- Astro 7 + TypeScript
+- Plain CSS with a small amount of browser JavaScript
+- Static output for fast delivery and simple hosting
+- No backend or database: contact uses an email link
 
-- **Interactive Terminal Interface**: A fully functional terminal on the home page where users can type commands like `whoami`, `tech`, `projects`, and `contact` to explore my portfolio dynamically.
-- **Customizable Content**: Easily update project details, skills, and contact information via a single `developer.json` file.
-- **Responsive Design**: Optimized for both desktop and mobile devices, ensuring a seamless experience across platforms.
-- **PWA Support**: Configurable as a Progressive Web App for offline access and enhanced performance.
+A backend is deliberately not included yet. If a contact workflow or another server-side feature becomes necessary, implement that service in Go rather than adding a Node server.
 
-## 🚀 Getting Started
+## Development
 
-### Installation
-
-1. Clone the repository to your local machine:
+Requires Node.js 22.23.4 or newer (Node 24 is pinned in `.nvmrc`).
 
 ```sh
-git clone https://github.com/dhunganaPradeep/portfolio.git
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
 
-2. Navigate to the project directory:
+The production site is generated into `dist/`.
+
+## Content and design notes
+
+- The homepage presents engineering work, an interactive request-path explainer, current investigations, experience and teaching.
+- NetDiag is described as in progress; it is not presented as a finished product.
+- Nexus402 is linked as a separate venture.
+- The 404 page uses a route-tracing illustration and always offers a clear path home.
+- Contact details are limited to email, GitHub and LinkedIn. No phone field or phone number is part of this project.
+
+## Deployment
+
+GitHub Actions builds the static site and deploys the `dist/` artifact to GitHub Pages. Set the repository's Pages source to **GitHub Actions**. The custom domain is written to `public/CNAME` and copied into the build output.
+
+## Quality checks
 
 ```sh
-cd portfolio
+npm run check
+npm run build
 ```
-
-3. Install the required dependencies:
-
-```sh
-yarn
-```
-
-4. Start the development server:
-
-```sh
-yarn dev
-```
-
-5. Open your browser and visit <a href="http://localhost:3000/">http://localhost:3000/</a>.
-
-## ✒️ Customization
-
-To personalize the portfolio:
-
-- **Update Content**: Modify the `developer.json` file to update your personal information, projects, skills, and contact details.
-- **Meta Tags**: Edit `nuxt.config.ts` to customize SEO and website metadata.
-- **PWA Settings**: Configure the Progressive Web App in `public/pwa/manifest.json`.
-- **Styling**: Adjust the CSS in components and pages to match your personal brand.
-
-### Terminal Interface
-The home page features a custom terminal built with Vue.js, allowing users to interact with commands like:
-
-- `help`: List available commands.
-- `whoami`: Display your name and role.
-- `tech`: Show your technical skills.
-- `projects`: List your recent projects.
-- `contact`: Share your contact information.
-- `goto [section]`: Navigate to sections like `about-me`, `projects`, or `contact`.
-
-The terminal supports command history, tab completion, and smooth scrolling for an immersive experience.
-
-## 🛠 Building for Production
-
-1. Generate a static production build:
-
-```sh
-yarn build
-```
-
-2. Preview the production site:
-
-```sh
-yarn preview
-```
-
-
-
-## 🙏 Credits
-
-This portfolio was heavily modified and customized by me, but it was inspired by the open-source <a href="https://github.com/alexdeploy/developer-portfolio-v2">developer-portfolio-v2</a>, designed by <a href="https://www.behance.net/darelova" target="_blank">@darelova</a> and developed by <a href="https://github.com/alexdeploy">@alexdeploy</a>. Their original concept provided a solid foundation, and I’m grateful for their work. Please give them credit if you use their original repository.
-
-Thanks for visiting my portfolio! 🚀
-
