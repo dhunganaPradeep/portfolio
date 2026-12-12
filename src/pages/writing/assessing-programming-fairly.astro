@@ -1,7 +1,18 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "When the lab is shared: assessing programming without rewarding access",
+  description: "A practical assessment design for school computer science classes with limited devices, shared computer labs and unequal access.",
+  author: { "@type": "Person", name: "Pradip Dhungana", url: "https://dhunganapradip.com.np/about/" },
+  publisher: { "@type": "Person", name: "Pradip Dhungana" },
+  datePublished: "2026-12-12",
+  dateModified: "2026-12-12",
+  mainEntityOfPage: { "@type": "WebPage", "@id": "https://dhunganapradip.com.np/writing/assessing-programming-fairly/" }
+};
 ---
-<SiteLayout title="When the lab is shared: assessing programming without rewarding access | Pradip Dhungana" description="A practical assessment design for school computer science classes with limited devices, shared computer labs and unequal access.">
+<SiteLayout structuredData={articleSchema} title="When the lab is shared: assessing programming without rewarding access | Pradip Dhungana" description="A practical assessment design for school computer science classes with limited devices, shared computer labs and unequal access.">
 <header class="article-hero wrap"><p class="kicker">TEACHING PRACTICE · FIELD NOTE 03</p><h1>When the lab is shared: assessing programming without rewarding access</h1><p class="dek">A practical assessment design for school computer science classes with limited devices, shared computer labs and unequal access.</p><div class="article-meta"><span>Pradip Dhungana</span><span>Research and field notes</span><span>Kathmandu, Nepal</span></div></header>
 <article class="article-body wrap"><div class="prose">
 <p>Imagine two students learning loops. One has a computer at home and can practise after school. The other uses a shared lab during a short weekly period. If the assessment is a timed task that assumes prior keyboard fluency and repeated IDE access, the score may measure opportunity as much as understanding.</p>
