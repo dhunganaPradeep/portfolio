@@ -6,8 +6,30 @@ const projects=[
 {name:"MediFlow",kind:"Healthcare data-platform prototype",desc:"A synthetic-data healthcare resource forecasting and BI platform covering bed occupancy, emergency wait times and ambulance demand. Its repository describes a PostgreSQL warehouse, validated Airflow and dbt pipelines, model-specific forecasts and role-based Superset dashboards. No real patient data is used.",stack:"Python · PostgreSQL · Airflow · dbt · Prophet · SARIMA · LSTM · Superset",url:"https://github.com/dhunganaPradeep/MediFlow",label:"Source repository"},
 {name:"CarbonPulse",kind:"Emissions intelligence prototype",desc:"An emissions-intelligence MVP for Scope 1, 2 and 3 tracking, 12-month forecasting, what-if simulation and regulatory-risk scoring. The repository describes a FastAPI backend, React and TypeScript frontend, PostgreSQL and Redis, with generated demo data.",stack:"FastAPI · React · TypeScript · PostgreSQL · Redis · Prophet",url:"https://github.com/dhunganaPradeep/carbonpulse",label:"Source repository"},
 {name:"PulsePath",kind:"NCIT Hackfest · second runner-up",desc:"An ambulance operations web application with authorised driver access, live navigation, dynamic route adjustment and emergency alerts that share driver location with traffic control and hospitals. Recognised as second runner-up at NCIT Hackfest.",stack:"PHP · Mapping · Live location · Emergency response",url:"https://github.com/dhunganaPradeep/PulsePath",label:"Source repository"}];
+const workSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Selected software engineering work by Pradip Dhungana",
+  description: "Projects across API infrastructure, Go network diagnostics, healthcare data systems, emissions intelligence and emergency response.",
+  url: "https://dhunganapradip.com.np/work/",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    numberOfItems: projects.length,
+    itemListElement: projects.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: project.name,
+        description: project.desc,
+        url: project.url.startsWith("/") ? new URL(project.url, "https://dhunganapradip.com.np").href : project.url
+      }
+    }))
+  }
+};
 ---
-<SiteLayout title="Selected Work | Pradip Dhungana" description="Nexus402, NetDiag, MediFlow, CarbonPulse and PulsePath: software projects by Pradip Dhungana.">
+<SiteLayout structuredData={workSchema} title="Selected Work | Pradip Dhungana" description="Nexus402, NetDiag, MediFlow, CarbonPulse and PulsePath: software projects by Pradip Dhungana.">
 <section class="page-intro wrap"><p class="kicker">WORK / SELECTED PROJECTS</p><h1 class="page-title">Different problems need different engineering decisions.</h1><p class="lead">A selection across API infrastructure, network diagnostics, data systems, climate reporting and emergency response. Descriptions reflect available repositories and project notes, not unverified production claims.</p></section>
 <section class="content-section wrap"><div class="work-list">{projects.map((p,i)=><article class="work-item" data-reveal><span class="work-index">0{i+1}</span><div class="work-copy"><p class="project-meta">{p.kind}</p><h3>{p.name}</h3><p>{p.desc}</p><div class="work-tags">{p.stack.split(" · ").map(t=><span>{t}</span>)}</div></div><div class="work-side">{p.kind.toUpperCase()}<br/>{p.url.startsWith("/") ? <a href={p.url}>{p.label} ↗</a> : <a href={p.url} target="_blank" rel="noopener noreferrer">{p.label} ↗</a>}</div></article>)}</div></section>
 </SiteLayout>
