@@ -1,15 +1,8 @@
 ---
 import "../styles/site.css";
-
-interface Props {
-  title?: string;
-  description?: string;
-}
-const {
-  title = "Pradip Dhungana — Software Engineer",
-  description = "I build backend systems, work with APIs and networks, and enjoy tracing complicated problems back to their cause.",
-} = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+interface Props { title?: string; description?: string; canonicalPath?: string; }
+const { title = "Pradip Dhungana | Software Engineer", description = "Software engineer in Kathmandu working across backend systems, API integrations, networking and computer science education.", canonicalPath = Astro.url.pathname } = Astro.props;
+const canonical = new URL(canonicalPath, "https://dhunganapradip.com.np");
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -18,36 +11,83 @@ const person = {
   jobTitle: "Software Engineer",
   url: "https://dhunganapradip.com.np",
   email: "mailto:dhungana.pradip188@gmail.com",
-  sameAs: [
-    "https://github.com/dhunganaPradeep",
-    "https://linkedin.com/thatguypradip"
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kathmandu",
-    addressCountry: "NP"
-  }
+  sameAs: ["https://github.com/dhunganaPradeep", "https://linkedin.com/thatguypradip"],
+  address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" }
 };
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/about/", label: "About" },
+  { href: "/work/", label: "Work" },
+  { href: "/writing/", label: "Writing" },
+  { href: "/contact/", label: "Contact" }
+];
+const activePath = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f1efe7" />
+    <meta name="theme-color" content="#f4f1e8" />
     <meta name="description" content={description} />
+    <meta name="author" content="Pradip Dhungana" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Pradip Dhungana" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Pradip Dhungana home">
+        <span class="brand-mark">PD<span>/</span></span>
+        <span class="brand-name">Pradip Dhungana<small>प्रदिप ढुंगाना</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <span aria-hidden="true">+</span></button>
+      <nav id="primary-nav" aria-label="Main navigation">
+        {nav.map((item) => <a href={item.href} aria-current={activePath === item.href || (item.href !== "/" && activePath.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div><span class="footer-mark">PD/</span><p>Pradip Dhungana · Kathmandu, Nepal</p></div>
+      <div class="footer-links">
+        <a href="mailto:dhungana.pradip188@gmail.com">Email</a>
+        <a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <small>© {new Date().getFullYear()} Pradip Dhungana</small>
+    </footer>
+    <script>
+      const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const navElement = document.querySelector<HTMLElement>("#primary-nav");
+      menuButton?.addEventListener("click", () => {
+        const open = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!open));
+        navElement?.classList.toggle("is-open", !open);
+      });
+      const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+    </script>
   </body>
 </html>
