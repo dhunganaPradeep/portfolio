@@ -1,7 +1,7 @@
 ---
 import "../styles/site.css";
-interface Props { title?: string; description?: string; canonicalPath?: string; }
-const { title = "Pradip Dhungana | Software Engineer", description = "Software engineer in Kathmandu working across backend systems, API integrations, networking and computer science education.", canonicalPath = Astro.url.pathname } = Astro.props;
+interface Props { title?: string; description?: string; canonicalPath?: string; structuredData?: Record<string, unknown>; }
+const { title = "Pradip Dhungana | Software Engineer", description = "Software engineer in Kathmandu working across backend systems, API integrations, networking and computer science education.", canonicalPath = Astro.url.pathname, structuredData } = Astro.props;
 const canonical = new URL(canonicalPath, "https://dhunganapradip.com.np");
 const person = {
   "@context": "https://schema.org",
@@ -42,7 +42,7 @@ const activePath = Astro.url.pathname;
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData ?? person)} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
