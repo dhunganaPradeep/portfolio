@@ -70,7 +70,7 @@ Never expose the Turnstile secret or SMTP credentials as frontend variables. The
 
 ## Deployment
 
-GitHub Actions builds and deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be set to GitHub Actions and the custom domain must be configured in repository Pages settings. Deploy the Go contact API separately.
+GitHub Actions builds and deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be set to GitHub Actions and the custom domain must be configured in repository Pages settings. Deploy the Go contact API separately. GitHub Pages does not let this repository set arbitrary HTTP response headers. The page includes a CSP and referrer meta policy, but production HSTS, X-Frame-Options, X-Content-Type-Options and Permissions-Policy should be added at the Cloudflare edge or another reverse proxy. Configure that edge only after the custom domain is correctly verified and proxied.
 
 ## Quality checks
 
