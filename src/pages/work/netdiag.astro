@@ -18,23 +18,7 @@ const schema = {
   </header>
   <article class="case-content frame">
     <section class="case-overview"><span class="case-aside">01 / WHY THIS TOOL</span><div><h2>“The API is down” is not a diagnosis.</h2><p>An HTTP status code only exists after a connection has been established and an HTTP exchange has taken place. A DNS lookup failure, a refused TCP connection, a TLS certificate error and an application-level 401 are different failure classes.</p><p>NetDiag is a focused first pass for turning a vague connectivity report into observations that can be reproduced and shared. It is not a replacement for packet analysis or a full observability platform.</p></div></section>
-    <figure class="case-figure"><figcaption class="case-figure-label"><span>DIAGNOSTIC PIPELINE</span><span>EXPLANATORY MODEL / NOT LIVE TRACE</span></figcaption>
-      <svg viewBox="0 0 1120 260" role="img" aria-labelledby="nd-title nd-desc">
-        <title id="nd-title">NetDiag diagnostic sequence</title><desc id="nd-desc">A target hostname passes through DNS lookup, TCP connection, TLS handshake, HTTP response handling and structured reporting.</desc>
-        <defs><pattern id="nd-grid2" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#273542"/></pattern><marker id="nd-arr2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#ff744f"/></marker></defs>
-        <rect width="1120" height="260" fill="url(#nd-grid2)"/>
-        <path d="M150 126H184M340 126H374M530 126H564M720 126H754M910 126H944" stroke="#ff744f" stroke-width="2" fill="none" marker-end="url(#nd-arr2)"/>
-        <g font-family="monospace">
-          <g transform="translate(10 76)"><rect width="140" height="100" fill="#1d2935" stroke="#526579"/><text x="14" y="22" fill="#ff9b7c" font-size="10">INPUT</text><text x="70" y="58" fill="#f1f4f7" font-size="15" font-weight="700" text-anchor="middle">TARGET</text><text x="70" y="78" fill="#a2afbb" font-size="9" text-anchor="middle">host / port</text></g>
-          <g transform="translate(184 76)"><rect width="156" height="100" fill="#1d2935" stroke="#526579"/><text x="14" y="22" fill="#ff9b7c" font-size="10">01</text><text x="78" y="58" fill="#f1f4f7" font-size="15" font-weight="700" text-anchor="middle">DNS</text><text x="78" y="78" fill="#a2afbb" font-size="9" text-anchor="middle">A / AAAA / CNAME</text></g>
-          <g transform="translate(374 76)"><rect width="156" height="100" fill="#1d2935" stroke="#526579"/><text x="14" y="22" fill="#ff9b7c" font-size="10">02</text><text x="78" y="58" fill="#f1f4f7" font-size="15" font-weight="700" text-anchor="middle">TCP</text><text x="78" y="78" fill="#a2afbb" font-size="9" text-anchor="middle">connect / timeout</text></g>
-          <g transform="translate(564 76)"><rect width="156" height="100" fill="#f1a34a" stroke="#f1a34a"/><text x="14" y="22" fill="#202833" font-size="10">03</text><text x="78" y="58" fill="#10161d" font-size="15" font-weight="700" text-anchor="middle">TLS</text><text x="78" y="78" fill="#202833" font-size="9" text-anchor="middle">certificate / trust</text></g>
-          <g transform="translate(754 76)"><rect width="156" height="100" fill="#1d2935" stroke="#526579"/><text x="14" y="22" fill="#ff9b7c" font-size="10">04</text><text x="78" y="58" fill="#f1f4f7" font-size="15" font-weight="700" text-anchor="middle">HTTP</text><text x="78" y="78" fill="#a2afbb" font-size="9" text-anchor="middle">status / redirect</text></g>
-          <g transform="translate(944 76)"><rect width="166" height="100" fill="#244c9b" stroke="#729dff"/><text x="14" y="22" fill="#c8d8ff" font-size="10">05</text><text x="83" y="58" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">REPORT</text><text x="83" y="78" fill="#c8d8ff" font-size="9" text-anchor="middle">JSON / redacted</text></g>
-        </g>
-        <text x="10" y="225" fill="#718191" font-size="10" font-family="monospace">PRESERVE THE FIRST FAILURE BOUNDARY, NOT JUST THE FINAL ERROR STRING.</text>
-      </svg>
-    </figure>
+    
     <section class="case-section"><span>02 / CHECKS</span><div><h2>Keep the layers separate.</h2><div class="case-list">
       <article><small>01 / DNS</small><h3>Resolution</h3><p>Inspect A, AAAA and CNAME answers so an unexpected hostname mapping remains visible.</p></article>
       <article><small>02 / TCP</small><h3>Connectivity</h3><p>Distinguish a connection refusal from a timeout and record the target address and port.</p></article>
