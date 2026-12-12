@@ -1,0 +1,58 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Retries are part of API design: timeouts, backoff and idempotency",
+  description: "How to design API clients that handle transient failures without duplicating side effects or amplifying an outage.",
+  author: { "@type": "Person", name: "Pradip Dhungana", url: "https://dhunganapradip.com.np/about/" },
+  publisher: { "@type": "Person", name: "Pradip Dhungana" },
+  datePublished: "2026-12-12",
+  dateModified: "2026-12-12",
+  mainEntityOfPage: { "@type": "WebPage", "@id": "https://dhunganapradip.com.np/writing/retries-timeouts-idempotency/" }
+};
+---
+<SiteLayout structuredData={articleSchema} title="Retries are part of API design: timeouts, backoff and idempotency | Pradip Dhungana" description="How to design API clients that handle transient failures without duplicating side effects or amplifying an outage.">
+<header class="article-hero wrap"><p class="kicker">API RELIABILITY · FIELD NOTE 03</p><h1>Retries are part of API design: timeouts, backoff and idempotency.</h1><p class="dek">A timeout tells a client that it did not receive a response in time. It does not prove that the server did not perform the operation. That difference is where duplicate orders, repeated writes and retry storms begin.</p><div class="article-meta"><span>Pradip Dhungana</span><span>11 min read</span><span>HTTP · Distributed systems</span></div></header>
+<article class="article-body wrap"><div class="prose">
+<p>Retries are often added after an integration has a few intermittent failures. The first implementation is usually simple: if the request fails, try again. That can improve success rates when a dependency has a brief network problem. It can also turn a slow dependency into an overloaded one, or execute a side effect twice when the original response was lost.</p>
+<p>A reliable retry policy is not a loop around an HTTP call. It is a contract between the client, the server and the operation being performed.</p>
+<h2>What a timeout actually tells you</h2>
+<p>Consider a client sending a request to create an order. The server receives it, writes the order to the database and begins sending a response. The connection drops before the client receives that response. From the client’s perspective, the operation timed out. From the server’s perspective, the order may already exist.</p>
+<p>Repeating the request without additional safeguards can create a second order. The client cannot infer the server’s commit state from the absence of a response. A timeout is an observation about communication, not a transaction rollback signal.</p>
+<h2>Choose a timeout budget, not an arbitrary large number</h2>
+<p>Every remote call should have a bounded wait. A useful policy distinguishes connection establishment, TLS negotiation, response headers and the total request deadline. The total deadline should include time spent waiting, retry delays and subsequent attempts. Otherwise a client with a 10-second timeout per attempt and several retries can occupy a worker for much longer than the caller intended.</p>
+<p>Choose timeouts using observed downstream latency and the user-facing latency budget. A timeout that is too short creates false failures and unnecessary retries. A timeout that is too long ties up connections, memory and worker capacity while a dependency is already unhealthy.</p>
+<h2>Decide whether the operation is safe to retry</h2>
+<p>HTTP defines safe methods and idempotent methods for a reason. GET, HEAD and other safe methods do not request a state change. PUT and DELETE are defined as idempotent in terms of their intended effect. POST is not inherently idempotent. The method alone is not the whole story, but it is an important signal.</p>
+<p>For a non-idempotent operation, retry only when the API provides a way to recognise the same logical operation or the client can establish that the original request was never applied. A connection failure before any request bytes were sent is different from a read timeout after the server may have committed the change.</p>
+<h2>Use idempotency keys for operations with side effects</h2>
+<p>An idempotency key identifies one logical operation across multiple transport attempts. The client generates a high-entropy key and sends the same key with each retry. The server stores the key with the operation result. If it receives the same key again, it returns the recorded result rather than repeating the side effect.</p>
+<p>The server-side contract needs to answer several questions:</p>
+<ul>
+<li>What is the key’s scope: account, endpoint, resource or whole API?</li>
+<li>How long is the key retained, and what happens after expiry?</li>
+<li>What happens if the same key arrives with a different request body?</li>
+<li>How are concurrent requests with the same key serialised?</li>
+<li>Is the original status and response body replayed, including failures?</li>
+<li>How is the key associated atomically with the business operation?</li>
+</ul>
+<p>That last point is essential. If the server performs the side effect and crashes before recording the idempotency result, a retry can still duplicate the operation. The key record and business write need a transactional design or a recovery mechanism that closes that gap.</p>
+<h2>Backoff reduces pressure. Jitter prevents synchronised retries.</h2>
+<p>Immediate retries can increase load exactly when a service is struggling. Exponential backoff increases the delay after each failed attempt. Jitter adds randomness to those delays so thousands of clients do not wake up and retry at the same instant. Use a maximum delay and a small, explicit retry count. A retry policy should stop when the caller’s deadline is exhausted.</p>
+<p>When a server returns 429 Too Many Requests or a 503 Service Unavailable with a Retry-After header, the client should respect the server’s guidance within its own deadline. Retry-After can express either a delay in seconds or an HTTP date. It is not a reason to ignore an application’s total timeout budget.</p>
+<h2>Do not retry every error</h2>
+<p>Validation failures, unsupported operations and most authorization failures will not become successful because the same request is sent again. A 400, 401, 403 or 404 usually needs a request or permission change, not a retry loop. A 429 may be retryable after the indicated delay. A 5xx response may be transient, but the API contract and operation semantics still matter. Some services use a 500 response after a side effect has already occurred.</p>
+<p>Retry policy should classify failures by evidence and contract, not by a blanket rule such as “retry all errors above 499”. It should also avoid retrying at multiple layers without coordination. If a browser, API gateway, service and database client each retry independently, one user action can multiply into many downstream attempts.</p>
+<h2>Make retries observable</h2>
+<p>Record the logical operation ID, attempt number, retry reason, elapsed time, upstream status and whether the attempt was delayed. Keep credentials and sensitive payloads out of logs. Measure both the final success rate and the number of attempts required to achieve it. A service that reports 99.9% successful calls after generating four times the request volume may be hiding a reliability problem rather than solving one.</p>
+<h2>A practical policy checklist</h2>
+<ul><li>Set connect and total request deadlines from a latency budget.</li><li>Classify the operation as safe, idempotent or side-effecting.</li><li>Use idempotency keys for retryable side effects, with atomic server-side handling.</li><li>Retry only transient failures supported by the API contract.</li><li>Use capped exponential backoff with jitter and a bounded attempt count.</li><li>Respect Retry-After without exceeding the caller’s deadline.</li><li>Avoid nested retry policies that multiply downstream load.</li><li>Log attempt metadata and monitor retry amplification.</li></ul>
+<p>Retries improve resilience only when the system can distinguish a failed communication attempt from a failed business operation. Design that distinction into the API before a production incident forces you to discover it through duplicate data.</p>
+<div class="sources"><h2>References and further reading</h2><ol>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">IETF RFC 9110: HTTP Semantics</a>, sections 9.2.2 (Idempotent Methods) and 10.2.3 (Retry-After).</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6585" target="_blank" rel="noopener noreferrer">IETF RFC 6585: Additional HTTP Status Codes</a>, section 4 (429 Too Many Requests).</li>
+<li><a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter" target="_blank" rel="noopener noreferrer">Amazon Builders’ Library: Timeouts, retries, and backoff with jitter</a>.</li>
+</ol></div>
+</div></article>
+</SiteLayout>
