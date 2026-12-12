@@ -5,11 +5,13 @@ const apiUrl = import.meta.env.PUBLIC_CONTACT_API_URL ?? "";
 const contactEnabled = Boolean(siteKey && apiUrl);
 ---
 <SiteLayout title="Contact Pradip Dhungana | Software Engineer" description="Contact Pradip Dhungana about backend engineering, API integrations, networking, teaching and technical collaboration.">
-  <section class="page-heading frame">
-    <p class="eyebrow"><span>06 / CONTACT</span> EMAIL / COLLABORATION / DISCUSSION</p>
-    <h1>Send the context.<br /><span>We can start there.</span></h1>
-    <p class="page-lede">A project, an engineering question, a teaching discussion or an opportunity to collaborate. A few useful details make it easier to respond.</p>
-  </section>
+  <div class="inner-page">
+    <header class="simple-page-head">
+      <p class="eyebrow">Contact</p>
+      <h1>Say hello.</h1>
+      <p class="simple-lede">Have a question, an idea, or something worth building? Send me a note.</p>
+    </header>
+  </div>
   <section class="contact-layout frame">
     <aside class="contact-aside">
       <span class="mono-label">DIRECT CHANNELS</span>
@@ -17,12 +19,12 @@ const contactEnabled = Boolean(siteKey && apiUrl);
       <a class="contact-channel" href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer"><small>LINKEDIN</small><strong>Professional profile</strong><span>↗</span></a>
       <a class="contact-channel" href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer"><small>GITHUB</small><strong>Code and repositories</strong><span>↗</span></a>
       <div class="contact-note"><span>LOCATION</span><p>Kathmandu, Nepal<br />UTC +05:45</p></div>
-      <div class="contact-note"><span>GOOD CONTEXT TO INCLUDE</span><p>What you are building, what you have tried, what happened and what kind of help you are looking for.</p></div>
+       
     </aside>
     <div class="contact-form-side">
       {contactEnabled ? (
         <form class="contact-form" id="contact-form" data-api={apiUrl}>
-          <div class="form-topline"><span>MESSAGE / NEW REQUEST</span><span>01—04</span></div>
+          <div class="form-topline"><span>A note to Pradip</span></div>
           <div class="form-fields">
             <label class="field"><span>YOUR NAME</span><input name="name" autocomplete="name" maxlength="100" required placeholder="Name" /></label>
             <label class="field"><span>EMAIL ADDRESS</span><input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" /></label>

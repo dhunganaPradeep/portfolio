@@ -1,118 +1,30 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 const featured = [
-  { n: "01", name: "Nexus402", type: "MCP infrastructure", summary: "A pay-per-call gateway concept built around metering, prepaid usage and accountable execution.", href: "/work/nexus402/" },
-  { n: "02", name: "NetDiag", type: "Network diagnostics", summary: "A Go CLI that follows a request through DNS, TCP, TLS and HTTP, and reports what it can prove.", href: "/work/netdiag/" },
-  { n: "03", name: "MediFlow", type: "Data engineering", summary: "A synthetic-data healthcare platform for forecasting operational demand and validating data pipelines.", href: "/work/mediflow/" }
+ { name: "Nexus402", kind: "MCP infrastructure", note: "A gateway for metered, paid tool calls.", href: "/work/nexus402/" },
+ { name: "NetDiag", kind: "Go · network diagnostics", note: "Tracing a request across DNS, TCP, TLS and HTTP.", href: "/work/netdiag/" },
+ { name: "MediFlow", kind: "Data engineering", note: "A forecasting pipeline built around synthetic healthcare data.", href: "/work/mediflow/" },
+ { name: "PulsePath", kind: "Emergency response", note: "A collaborative ambulance coordination project.", href: "/work/pulsepath/" }
 ];
-const homepageSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  name: "Pradip Dhungana",
-  url: "https://dhunganapradip.com.np/",
-  mainEntity: {
-    "@type": "Person",
-    name: "Pradip Dhungana",
-    jobTitle: "Software Engineer and Computer Science Educator",
-    url: "https://dhunganapradip.com.np/about/",
-    sameAs: ["https://github.com/dhunganaPradeep", "https://linkedin.com/thatguypradip"]
-  }
-};
+const schema = { "@context":"https://schema.org","@type":"ProfilePage",name:"Pradip Dhungana",url:"https://dhunganapradip.com.np/",mainEntity:{"@type":"Person",name:"Pradip Dhungana",jobTitle:"Software Engineer and Computer Science Educator",url:"https://dhunganapradip.com.np/about/",sameAs:["https://github.com/dhunganaPradeep","https://linkedin.com/thatguypradip"]} };
 ---
-<SiteLayout structuredData={homepageSchema} title="Pradip Dhungana | Software Engineer, Backend Systems and APIs" description="Pradip Dhungana is a software engineer and computer science educator in Kathmandu, Nepal. Explore backend engineering, API systems, networking, projects and teaching.">
-  <section class="home-hero frame">
-    <div class="hero-copy">
-      <p class="eyebrow"><span>PD / 000</span> KATHMANDU, NEPAL <i></i> SOFTWARE ENGINEER</p>
-      <h1>I build software.<br /><span>I investigate systems.</span></h1>
-      <p class="hero-summary">I’m Pradip Dhungana. I work on backend systems, APIs and the infrastructure around them. I also teach computer science, where explaining a concept clearly matters as much as implementing it.</p>
-      <div class="hero-actions">
-        <a class="action-primary" href="/work/">Explore engineering work <span>↗</span></a>
-        <a class="action-secondary" href="/about/">About me <span>↗</span></a>
-      </div>
-      <div class="hero-specialties">
-        <span>BACKEND ENGINEERING</span><span>API DESIGN</span><span>NETWORKING</span><span>COMPUTER SCIENCE EDUCATION</span>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="portrait-console">
-        <div class="console-head"><span>IDENTITY / 001</span><span>NP · 27°43′N</span></div>
-        <div class="portrait-window">
-          <img src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="Pradip Dhungana" width="500" height="500" fetchpriority="high" decoding="async" />
-          <span class="portrait-stamp">PRADIP<br />DHUNGANA</span>
-        </div>
-        <div class="console-foot"><span>SOFTWARE / SYSTEMS / TEACHING</span><span>PROFILE IMAGE: GITHUB</span></div>
-      </div>
-      <div class="trace-card" aria-label="Request path overview">
-        <div class="trace-heading"><span>REQUEST PATH</span><span>MODEL / 01</span></div>
-        <div class="trace-track">
-          <span>DNS</span><b></b><span>TCP</span><b></b><span>TLS</span><b></b><span>HTTP</span><b></b><span>APP</span><b></b><span>DB</span>
-        </div>
-        <p>Find the first boundary where observed behaviour diverges from expected behaviour.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="spec-strip frame" aria-label="Technical focus">
-    <div><span class="spec-label">PRIMARY LAYERS</span><strong>Backend / API / Network</strong></div>
-    <div><span class="spec-label">LANGUAGES</span><strong>Python / Go / Java / TypeScript</strong></div>
-    <div><span class="spec-label">ALSO</span><strong>Computer science educator</strong></div>
-    <div><span class="spec-label">BASE</span><strong>Kathmandu, Nepal</strong></div>
-  </section>
-
-  <section class="section-block frame" id="work">
-    <div class="section-marker"><span>01</span><p>SELECTED WORK</p><span class="marker-rule"></span><a href="/work/">ALL PROJECTS ↗</a></div>
-    <div class="work-intro">
-      <h2>Different problems.<br /><span>Different constraints.</span></h2>
-      <p>These projects span backend infrastructure, network troubleshooting, data systems and emergency response. I describe what each project does, what is established by its repository, and where it remains a prototype or concept.</p>
-    </div>
-    <div class="featured-work">
-      {featured.map((project) => (
-        <a class="featured-row" href={project.href}>
-          <span class="featured-number">{project.n}</span>
-          <div><small>{project.type}</small><h3>{project.name}</h3><p>{project.summary}</p></div>
-          <span class="featured-arrow">↗</span>
-        </a>
-      ))}
-    </div>
-    <div class="more-work-line"><span>ALSO IN THE PROJECT INDEX</span><p>CarbonPulse / emissions intelligence · PulsePath / ambulance coordination</p></div>
-  </section>
-
-  <section class="systems-band">
-    <div class="frame systems-band-inner">
-      <div class="section-marker"><span>02</span><p>SYSTEMS THINKING</p><span class="marker-rule"></span><a href="/systems/">OPEN SYSTEM NOTES ↗</a></div>
-      <div class="systems-intro"><h2>Follow the request.<br /><span>Do not guess the failure.</span></h2><p>DNS resolution, transport, TLS, protocol semantics, application behaviour and persistence are separate boundaries. I prefer to inspect them in order, preserve evidence and change one variable at a time.</p></div>
-      <div class="layer-map">
-        <div class="layer-map-label">A REQUEST CROSSES THESE BOUNDARIES</div>
-        <div class="layer-sequence">
-          <div><small>00</small><strong>CLIENT</strong><span>intent</span></div><div><small>01</small><strong>DNS</strong><span>name</span></div><div><small>02</small><strong>TCP</strong><span>transport</span></div><div><small>03</small><strong>TLS</strong><span>trust</span></div><div><small>04</small><strong>HTTP</strong><span>contract</span></div><div><small>05</small><strong>APP</strong><span>logic</span></div><div><small>06</small><strong>DATA</strong><span>state</span></div>
-        </div>
-        <p class="diagram-note">EXPLANATORY MODEL / NOT LIVE TELEMETRY</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-block frame teaching-preview">
-    <div class="section-marker"><span>03</span><p>TEACHING</p><span class="marker-rule"></span><a href="/teaching/">TEACHING NOTES ↗</a></div>
-    <div class="teaching-grid">
-      <h2>Engineering is also<br /><span>the ability to explain.</span></h2>
-      <div><p>I teach computer science to school students and mathematical foundations to BCA students. In Nepal, a curriculum can expect practical work while classrooms operate with shared devices and limited lab access. That gap is part of the work, not a footnote.</p><a class="text-link" href="/teaching/">How I approach teaching ↗</a></div>
-    </div>
-  </section>
-
-  <section class="writing-preview frame">
-    <div class="section-marker"><span>04</span><p>FIELD NOTES</p><span class="marker-rule"></span><a href="/writing/">ALL FIVE ARTICLES ↗</a></div>
-    <div class="writing-preview-grid">
-      <h2>Things worth<br /><span>writing down.</span></h2>
-      <div class="note-links">
-        <a href="/writing/computer-science-without-a-computer-lab/"><small>EDUCATION / NEPAL</small><strong>A computer science lesson should not depend on every student owning a computer.</strong><span>↗</span></a>
-        <a href="/writing/retries-timeouts-idempotency/"><small>API RELIABILITY</small><strong>Retries are part of API design: timeouts, backoff and idempotency.</strong><span>↗</span></a>
-        <a href="/writing/debugging-api-integrations/"><small>API ENGINEERING</small><strong>Debugging an API integration by following the request, not the status code.</strong><span>↗</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing-band frame">
-    <div><p class="eyebrow"><span>PD / CONTACT</span> COLLABORATION / QUESTIONS / DISCUSSION</p><h2>Have a system to build<br />or a problem to untangle?</h2></div>
-    <a class="action-primary" href="/contact/">Get in touch <span>↗</span></a>
-  </section>
-</SiteLayout>
+<SiteLayout structuredData={schema} title="Pradip Dhungana | Software Engineer" description="I'm Pradip Dhungana, a software engineer and computer science educator in Kathmandu, Nepal. I build backend systems, APIs and tools, and write about engineering and teaching.">
+<div class="home-wrap">
+<section class="home-intro">
+<div class="intro-portrait"><img src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="Pradip Dhungana" width="160" height="160" fetchpriority="high" decoding="async" /></div>
+<p class="hello-line">Namaste, I'm Pradip <span>नमस्ते</span></p>
+<h1>Software engineer<br />& computer science educator.</h1>
+<p class="intro-copy">I build backend systems, APIs and the things that connect them. I also teach computer science, currently in Kathmandu, Nepal.</p>
+<div class="intro-meta"><span>Kathmandu, Nepal</span><span>UTC +05:45</span><a href="/about/">A little more about me ↗</a></div>
+<div class="intro-socials"><a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a href="mailto:dhungana.pradip188@gmail.com">Email <span>↗</span></a></div>
+</section>
+<section class="home-section home-work" id="work"><div class="home-section-heading"><h2>Things I've been building</h2><a href="/work/">All work <span>↗</span></a></div>
+<div class="home-project-list">{featured.map(project=><a class="home-project" href={project.href}><div class="project-hover-mark" aria-hidden="true">↗</div><div class="project-copy"><span>{project.kind}</span><h3>{project.name}</h3><p>{project.note}</p></div></a>)}</div></section>
+<section class="home-section home-now"><div class="home-section-heading"><h2>Currently</h2></div><p>Teaching Mathematical Foundations of Computer Applications at Ritz College of Engineering and Management, and continuing to explore backend infrastructure through <a href="https://nexus402.dev" target="_blank" rel="noopener noreferrer">Nexus402</a>.</p><a class="quiet-link" href="/teaching/">A little about my teaching ↗</a></section>
+<section class="home-section home-writing"><div class="home-section-heading"><h2>Notes from the work</h2><a href="/writing/">All writing <span>↗</span></a></div>
+<div class="home-writing-list">
+<a href="/writing/retries-timeouts-idempotency/"><span>Engineering</span><strong>Retries, timeouts and idempotency</strong><b>↗</b></a>
+<a href="/writing/debugging-api-integrations/"><span>Engineering</span><strong>Debugging an API integration by following the request</strong><b>↗</b></a>
+<a href="/writing/computer-science-without-a-computer-lab/"><span>Teaching</span><strong>Teaching computer science without a computer lab</strong><b>↗</b></a>
+</div></section>
+</div></SiteLayout>
