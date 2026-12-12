@@ -1,81 +1,80 @@
-# Pradip Dhungana — Personal Engineering Site
+# Pradip Dhungana | Engineering Site
 
-A fast, static, multipage portfolio built with Astro and TypeScript. The content is organised around software work, systems thinking, teaching and research-informed writing.
+A static, multipage engineering portfolio built with Astro and TypeScript. The site is organised around engineering work, systems thinking, teaching and a small set of researched field notes.
 
-## Stack
+## Site architecture
 
-- Astro 7 + TypeScript for static generation
-- Plain CSS and small progressive-enhancement scripts
-- Go contact API in `services/contact-api`
-- Cloudflare Turnstile with server-side token verification
-- GitHub Actions for Astro checks, Go tests and GitHub Pages deployment
+- Astro static site published to GitHub Pages.
+- CSS and small progressive-enhancement scripts. No frontend framework runtime.
+- Cloudflare Turnstile on the contact form.
+- A small Cloudflare Worker for server-side Turnstile verification and email delivery through Cloudflare Email Service.
+- GitHub Actions for type-checking, auditing, static build and Pages deployment.
 
-The public site has no database and does not store contact messages. The Go service sends validated submissions through SMTP.
+There is no Go service, database, container host or separately managed application server.
 
 ## Routes
 
-- `/` — engineering overview and selected work
-- `/about/` — background, experience and interactive engineering principles
-- `/work/` — Nexus402, NetDiag, MediFlow, CarbonPulse and PulsePath
-- `/writing/` — five essays on Nepal's computer science teaching context and API engineering
-- `/contact/` — Turnstile-protected contact form
-- Custom 404 page with a route-tracing interaction
+- /: engineering overview and selected work
+- /systems/: request lifecycle and systems troubleshooting notes
+- /work/: project index
+- /work/nexus402/: MCP gateway venture case file
+- /work/netdiag/: Go network diagnostics case file
+- /work/mediflow/: healthcare data platform case file
+- /work/carbonpulse/: emissions intelligence MVP case file
+- /work/pulsepath/: collaborative emergency response case file
+- /teaching/: teaching practice and the Nepal classroom context
+- /writing/: five researched articles
+- /about/: background, experience and technical toolkit
+- /contact/: Turnstile-protected contact form, once configured
+- /404.html: custom not-found page
 
 ## Local development
 
-Requires Node.js 24 and Go 1.24.
+Requires Node.js 24.
 
-```sh
-npm install
-npm run dev
-npm run check
-npm run build
-```
+    npm install
+    npm run dev
+    npm run check
+    npm run check:worker
+    npm run build
 
-Run the contact service separately:
+## Contact form and Cloudflare
 
-```sh
-cd services/contact-api
-go test ./...
-go run .
-```
+The Go contact API has been removed. The form is served by a Cloudflare Worker in workers/contact.
 
-See [services/contact-api/README.md](services/contact-api/README.md) for the server configuration.
+1. Create a Turnstile Managed widget and allow dhunganapradip.com.np and www.dhunganapradip.com.np.
+2. Onboard dhunganapradip.com.np in Cloudflare Email Service as a sending domain. Apply the DNS authentication records Cloudflare provides.
+3. Verify dhungana.pradip188@gmail.com as an Email Routing destination address.
+4. Store the Turnstile secret in the Worker using Wrangler, then deploy it.
 
-## Contact form configuration
+From the repository root:
 
-Set these GitHub repository Actions variables for the static build:
+    wrangler login
+    wrangler whoami
+    wrangler secret put TURNSTILE_SECRET_KEY --config workers/contact/wrangler.toml
+    wrangler deploy --config workers/contact/wrangler.toml
 
-- `PUBLIC_TURNSTILE_SITE_KEY`
-- `PUBLIC_CONTACT_API_URL`
+The Worker URL is printed after deployment. The contact endpoint is the Worker URL plus /api/contact.
 
-Deploy the Go service behind HTTPS. Set its server-side environment variables in the hosting provider's secret manager:
+Set the following as GitHub Actions repository variables under Settings, Secrets and variables, Actions, Variables:
 
-- `TURNSTILE_SECRET_KEY`
-- `TURNSTILE_EXPECTED_HOSTNAME`
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`
-- `SMTP_USERNAME`, `SMTP_PASSWORD` when required
-- `ALLOWED_ORIGIN`
-- `CONTACT_TO`
+- PUBLIC_TURNSTILE_SITE_KEY: the Turnstile public site key.
+- PUBLIC_CONTACT_API_URL: the full Cloudflare Worker endpoint ending in /api/contact.
 
-Never expose the Turnstile secret or SMTP credentials as frontend variables. The form remains disabled until both public build variables are configured. The server verifies the Turnstile token, expected hostname and action before sending mail.
+The Worker secret is not a GitHub frontend variable. Do not prefix it with PUBLIC_ or commit it. The EMAIL binding is limited to the verified destination inbox and the sender address configured in workers/contact/wrangler.toml.
 
-## Content and privacy
+Cloudflare Email Service documents free sending to verified destination addresses on all plans, including when only Email Routing is configured. The sender domain must still be onboarded and authenticated. See https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/ and https://developers.cloudflare.com/email-service/configuration/send-bindings/.
 
-- Project descriptions are grounded in the available project repositories and supplied context.
-- The education essays link to official Nepal curriculum and sector-plan documents, and UNESCO research.
-- The About page uses the public GitHub profile portrait. It can be replaced with a dedicated higher-resolution portrait later.
-- Contact channels are email, GitHub and LinkedIn only.
-- No phone number or phone field is included.
+See workers/contact/README.md for the exact setup and local Worker instructions.
+
+## Content and accuracy
+
+Project pages distinguish product concepts, prototypes and collaborative work. MediFlow uses synthetic patient and operational data only. PulsePath is described as collaborative. NetDiag is a technical brief because a matching public source repository was not confirmed.
+
+The About page uses the public GitHub profile image until a dedicated portrait is supplied. Contact channels are email, GitHub and LinkedIn only. No phone number or phone field is published.
 
 ## Deployment
 
-GitHub Actions builds and deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be set to GitHub Actions and the custom domain must be configured in repository Pages settings. Deploy the Go contact API separately. GitHub Pages does not let this repository set arbitrary HTTP response headers. The page includes a CSP and referrer meta policy, but production HSTS, X-Frame-Options, X-Content-Type-Options and Permissions-Policy should be added at the Cloudflare edge or another reverse proxy. Configure that edge only after the custom domain is correctly verified and proxied.
+GitHub Actions builds and deploys the Astro static artifact to GitHub Pages. The repository Pages source must be GitHub Actions, and the custom domain must remain configured in repository Pages settings. The Cloudflare Worker is deployed separately with Wrangler. No Go runtime or third-party application host is required.
 
-## Quality checks
-
-```sh
-npm run check
-npm run build
-cd services/contact-api && go test ./... && go vet ./...
-```
+GitHub Pages does not let this repository configure arbitrary HTTP response headers. The site includes a Content Security Policy meta policy and referrer policy; Cloudflare should provide edge security headers and HTTPS enforcement.

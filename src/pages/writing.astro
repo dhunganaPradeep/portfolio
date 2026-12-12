@@ -1,36 +1,42 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const posts=[
-{date:"FIELD NOTE 01",type:"Computer science education",title:"A computer science lesson should not depend on every student owning a computer",desc:"What a device-constrained classroom can still teach, and how to design practical work around shared access.",url:"/writing/computer-science-without-a-computer-lab/"},
-{date:"FIELD NOTE 02",type:"Curriculum and assessment",title:"Nepal’s school computer science curriculum already expects practical work. The challenge is delivery.",desc:"What Nepal’s Grade 9–10 and Grade 11–12 curricula require, how assessment works and why lab access shapes what students experience.",url:"/writing/nepal-computer-science-curriculum/"},
-{date:"FIELD NOTE 03",type:"API reliability",title:"Retries are part of API design: timeouts, backoff and idempotency",desc:"How to handle transient failures without duplicating side effects or amplifying an outage.",url:"/writing/retries-timeouts-idempotency/"},
-{date:"FIELD NOTE 04",type:"API engineering",title:"Debugging an API integration by following the request, not the status code",desc:"A repeatable investigation from DNS and TLS to authentication, payload semantics, retries and downstream dependencies.",url:"/writing/debugging-api-integrations/"},
-{date:"FIELD NOTE 05",type:"API design",title:"The API contract is part of the product",desc:"Why error semantics, idempotency, pagination, versioning and observability decide whether an integration is dependable.",url:"/writing/api-contracts-are-product-design/"}];
-const writingSchema = {
+const posts = [
+  { n: "01", type: "COMPUTER SCIENCE EDUCATION", title: "A computer science lesson should not depend on every student owning a computer", summary: "What a device-constrained classroom can still teach, and how to design practical work around shared access.", href: "/writing/computer-science-without-a-computer-lab/" },
+  { n: "02", type: "CURRICULUM / NEPAL", title: "Nepal’s school computer science curriculum already expects practical work. The challenge is delivery.", summary: "What Nepal’s curricula require, how assessment works and why lab access shapes what students experience.", href: "/writing/nepal-computer-science-curriculum/" },
+  { n: "03", type: "API RELIABILITY", title: "Retries are part of API design: timeouts, backoff and idempotency", summary: "How to handle transient failures without duplicating side effects or amplifying an outage.", href: "/writing/retries-timeouts-idempotency/" },
+  { n: "04", type: "API ENGINEERING", title: "Debugging an API integration by following the request, not the status code", summary: "A repeatable investigation from DNS and TLS to authentication, payload semantics, retries and downstream dependencies.", href: "/writing/debugging-api-integrations/" },
+  { n: "05", type: "API DESIGN", title: "The API contract is part of the product", summary: "Why error semantics, idempotency, pagination, versioning and observability decide whether an integration is dependable.", href: "/writing/api-contracts-are-product-design/" }
+];
+const schema = {
   "@context": "https://schema.org",
   "@type": "Blog",
   name: "Writing by Pradip Dhungana",
-  description: "Research-informed field notes on computer science education in Nepal, teaching practice, API engineering and reliability.",
+  description: "Field notes on computer science education in Nepal, API engineering and software reliability.",
   url: "https://dhunganapradip.com.np/writing/",
-  author: {
-    "@type": "Person",
-    name: "Pradip Dhungana",
-    url: "https://dhunganapradip.com.np/about/"
-  },
-  blogPost: posts.map((post) => ({
+  author: { "@type": "Person", name: "Pradip Dhungana" },
+  blogPost: posts.map(post => ({
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.desc,
-    url: new URL(post.url, "https://dhunganapradip.com.np").href,
-    author: {
-      "@type": "Person",
-      name: "Pradip Dhungana",
-      url: "https://dhunganapradip.com.np/about/"
-    }
+    description: post.summary,
+    url: new URL(post.href, "https://dhunganapradip.com.np").href,
+    author: { "@type": "Person", name: "Pradip Dhungana" }
   }))
 };
 ---
-<SiteLayout structuredData={writingSchema} title="Writing | Pradip Dhungana" description="Research-informed writing about computer science education in Nepal, API engineering and teaching practice.">
-<section class="page-intro wrap"><p class="kicker">WRITING / FIELD NOTES</p><h1 class="page-title">Notes from building software and teaching people to understand it.</h1><p class="lead">Education posts distinguish official curriculum requirements from classroom observations and proposals. Engineering posts draw on protocol specifications and operational guidance.</p></section>
-<section class="content-section wrap"><div class="writing-list">{posts.map(p=><a class="article-row" href={p.url} data-reveal><time>{p.date}</time><div><p class="article-meta">{p.type}</p><h2>{p.title}</h2><p>{p.desc}</p></div><span class="read-arrow">↗</span></a>)}</div></section>
+<SiteLayout structuredData={schema} title="Writing and Field Notes | Pradip Dhungana" description="Five researched field notes by Pradip Dhungana on computer science education in Nepal, API reliability, debugging and API contract design.">
+  <section class="page-heading frame">
+    <p class="eyebrow"><span>04 / FIELD NOTES</span> ENGINEERING / EDUCATION / RESEARCH</p>
+    <h1>Ideas are useful<br /><span>when they survive contact.</span></h1>
+    <p class="page-lede">A small collection of researched notes from software engineering and teaching practice. The education pieces distinguish official curriculum requirements from classroom observations. The engineering pieces focus on protocol behaviour and operational trade-offs.</p>
+  </section>
+  <section class="frame writing-list-page">
+    <div class="writing-list-head"><span>REF</span><span>SUBJECT / ARTICLE</span><span>OPEN</span></div>
+    {posts.map(post => (
+      <a class="article-row" href={post.href}>
+        <time>{post.n}</time>
+        <div><small>{post.type}</small><h2>{post.title}</h2><p>{post.summary}</p></div>
+        <span>↗</span>
+      </a>
+    ))}
+  </section>
 </SiteLayout>
