@@ -241,7 +241,7 @@ const layers = [
       { id: "app", question: "What happened inside the application?", detail: "Trace validation, authentication, business logic, upstream calls and the path from request to response." },
       { id: "data", question: "Did persistence or a dependency change the result?", detail: "Inspect query behavior, constraints, transactions, connection pools and the assumptions made at the data boundary." }
     ];
-    const layerButtons = document.querySelectorAll("[data-layer]");
+    const layerButtons = document.querySelectorAll<HTMLButtonElement>("[data-layer]");
     const question = document.querySelector("#detail-question");
     const copy = document.querySelector("#detail-copy");
     const number = document.querySelector("#detail-number");

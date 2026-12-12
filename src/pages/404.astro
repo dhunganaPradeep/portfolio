@@ -34,7 +34,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   </main>
   <script>
     const traceButton = document.querySelector("#trace-again");
-    const map = document.querySelector("#lost-map");
+    const map = document.querySelector<HTMLElement>("#lost-map");
     traceButton?.addEventListener("click", () => {
       if (!map) return;
       map.classList.remove("is-tracing");
