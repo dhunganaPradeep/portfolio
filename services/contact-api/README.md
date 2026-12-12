@@ -1,11 +1,61 @@
 # Portfolio contact API
 
-Separate Go service for the static portfolio form.
+A separate Go service for the static portfolio contact form. The service validates every submission, verifies Cloudflare Turnstile server-side and sends email through an SMTP connection upgraded with STARTTLS. It does not store message content.
 
-Required server environment: TURNSTILE_SECRET_KEY, TURNSTILE_EXPECTED_HOSTNAME (defaults to dhunganapradip.com.np), SMTP_HOST, SMTP_FROM. The SMTP server must support STARTTLS. Optional: SMTP_USERNAME, SMTP_PASSWORD, SMTP_PORT (587), TRUST_PROXY (default false), ALLOWED_ORIGIN (exact origin; defaults to https://dhunganapradip.com.np), CONTACT_TO, LISTEN_ADDR.
+## Required runtime environment
 
-Static build variables: PUBLIC_TURNSTILE_SITE_KEY and PUBLIC_CONTACT_API_URL. Only the Turnstile site key is public. Never expose TURNSTILE_SECRET_KEY or SMTP credentials in browser code or PUBLIC_ variables.
+- `TURNSTILE_SECRET_KEY`: Cloudflare Turnstile secret. Server-side only.
+- `TURNSTILE_EXPECTED_HOSTNAME`: expected hostname in the Turnstile result. Defaults to `dhunganapradip.com.np`.
+- `SMTP_HOST`: outbound SMTP hostname.
+- `SMTP_FROM`: bare sender email address, without a display name.
+- `CONTACT_TO`: destination email address. Defaults to `dhungana.pradip188@gmail.com`.
+- `ALLOWED_ORIGIN`: exact website origin, without a trailing slash or path. Defaults to `https://dhunganapradip.com.np`.
 
-Build a small non-root container with `docker build -t portfolio-contact-api .` from this directory. The image listens on port 8080 and expects secrets through runtime environment variables. Run locally with `go run .`. GET /healthz is process health. POST /api/contact validates request size, fields, email, exact origin, honeypot, per-IP rate limit and Turnstile server-side before SMTP delivery. Messages are not persisted.
+Optional:
 
-Deploy behind HTTPS on a Go-capable host. Store secrets in its secret manager and allow the production hostname in the Turnstile widget. The in-memory limiter is single-instance only; multi-replica deployments need a shared limiter and an upstream WAF. Set TRUST_PROXY=true only when the service is reachable exclusively through a trusted reverse proxy that overwrites client-IP forwarding headers. Otherwise leave it false; blindly trusting client-supplied forwarding headers defeats IP-based rate limiting. Configure SPF, DKIM and DMARC. Health status does not test SMTP delivery.
+- `SMTP_PORT`: SMTP port offering STARTTLS. Defaults to `587`.
+- `SMTP_USERNAME` and `SMTP_PASSWORD`: set when the provider requires SMTP authentication.
+- `TRUST_PROXY`: defaults to `false`. Set to `true` only when the service is reachable exclusively through a trusted reverse proxy that overwrites `CF-Connecting-IP` or `X-Forwarded-For`.
+- `LISTEN_ADDR`: defaults to `:8080`.
+
+The service exits at startup if required configuration is missing or invalid. Sender and recipient must be bare email addresses. `ALLOWED_ORIGIN` must be a single HTTPS origin (HTTP is accepted only for localhost development).
+
+## Static-site build variables
+
+Set these as GitHub Actions repository variables:
+
+- `PUBLIC_TURNSTILE_SITE_KEY`: Turnstile site key, which is public.
+- `PUBLIC_CONTACT_API_URL`: absolute HTTPS URL for this service's `/api/contact` endpoint.
+
+The frontend never receives `TURNSTILE_SECRET_KEY` or SMTP credentials. The form remains disabled until both public variables are configured. Add the production hostname to the Turnstile widget configuration in Cloudflare.
+
+## Run and test locally
+
+Requires Go 1.24 or newer.
+
+```sh
+go test ./...
+go vet ./...
+go run .
+```
+
+The local service needs the server environment variables listed above. For local browser testing, set `ALLOWED_ORIGIN=http://localhost:4321` and use a matching local Turnstile hostname configuration.
+
+## Container
+
+Build a small non-root container from this directory:
+
+```sh
+docker build -t portfolio-contact-api .
+```
+
+The image listens on port 8080 and receives secrets through runtime environment variables.
+
+## Endpoints
+
+- `GET /healthz`: process health. Startup validation must pass before the process binds the port.
+- `POST /api/contact`: validates origin, request size, JSON structure, fields and email; rejects the honeypot; applies per-IP rate limiting; verifies the Turnstile token, hostname and action; then sends mail over STARTTLS.
+
+The API accepts up to 5 messages per source IP in a rolling 10-minute window. Its in-memory limiter is bounded and suitable for one instance only. Multiple replicas require a shared limiter. If `TRUST_PROXY=true`, do not expose the service directly to the public internet. The trusted proxy must overwrite forwarding headers. Otherwise, leave it false.
+
+Deploy behind HTTPS. Store secret values in the hosting provider's secret manager, not in Git or frontend build variables. Configure SPF, DKIM and DMARC for the sending domain. The service logs delivery failures without logging submitted message contents.
