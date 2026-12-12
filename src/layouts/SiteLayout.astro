@@ -1,55 +1,194 @@
 ---
 import "../styles/site.css";
-interface Props { title?: string; description?: string; canonicalPath?: string; structuredData?: Record<string, unknown>; }
-const { title = "Pradip Dhungana | Software Engineer", description = "Pradip Dhungana is a software engineer and computer science educator in Kathmandu, Nepal.", canonicalPath = Astro.url.pathname, structuredData } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  structuredData?: Record<string, unknown>;
+}
+const {
+  title = "Pradip Dhungana | Software Engineer and Computer Science Educator",
+  description = "Pradip Dhungana is a software engineer and computer science educator in Kathmandu, Nepal. He builds backend systems, APIs and developer tools, and writes about engineering and computer science education.",
+  canonicalPath = Astro.url.pathname,
+  structuredData
+} = Astro.props;
 const canonical = new URL(canonicalPath, "https://dhunganapradip.com.np");
 const apiOrigin = import.meta.env.PUBLIC_CONTACT_API_URL ? new URL(import.meta.env.PUBLIC_CONTACT_API_URL).origin : "";
+const isHome = Astro.url.pathname === "/";
 const person = {
-  "@context": "https://schema.org", "@type": "Person", name: "Pradip Dhungana", alternateName: "प्रदिप ढुंगाना",
-  jobTitle: "Software Engineer and Computer Science Educator", url: "https://dhunganapradip.com.np",
-  email: "mailto:dhungana.pradip188@gmail.com", sameAs: ["https://github.com/dhunganaPradeep", "https://linkedin.com/thatguypradip"],
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Pradip Dhungana",
+  alternateName: "प्रदिप ढुंगाना",
+  jobTitle: "Software Engineer and Computer Science Educator",
+  url: "https://dhunganapradip.com.np",
+  email: "mailto:dhungana.pradip188@gmail.com",
+  sameAs: ["https://github.com/dhunganaPradeep", "https://linkedin.com/thatguypradip"],
   address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" }
 };
-const nav = [{ href: "/", label: "Home" }, { href: "/work/", label: "Work" }, { href: "/systems/", label: "Systems" }, { href: "/writing/", label: "Writing" }, { href: "/about/", label: "About" }];
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/work/", label: "Work" },
+  { href: "/teaching/", label: "Teaching" },
+  { href: "/systems/", label: "Systems" },
+  { href: "/writing/", label: "Writing" },
+  { href: "/about/", label: "About" }
+];
 const activePath = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#f4f1e9" /><meta name="description" content={description} /><meta name="author" content="Pradip Dhungana" />
-<meta name="robots" content="index,follow,max-image-preview:large" /><meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta http-equiv="Content-Security-Policy" content={"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com " + apiOrigin + "; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"} />
-<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:site_name" content="Pradip Dhungana" />
-<meta property="og:image" content="https://avatars.githubusercontent.com/u/100480407?v=4" /><meta property="og:image:alt" content="Portrait of Pradip Dhungana" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://avatars.githubusercontent.com/u/100480407?v=4" />
-<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="canonical" href={canonical} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><title>{title}</title>
-<script type="application/ld+json" set:html={JSON.stringify(structuredData ?? person)} />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fa" />
+  <meta name="description" content={description} />
+  <meta name="author" content="Pradip Dhungana" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content={"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com " + apiOrigin + "; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Pradip Dhungana" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/100480407?v=4" />
+  <meta property="og:image:alt" content="Portrait of Pradip Dhungana" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/100480407?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>{title}</title>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData ?? person)} />
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="topbar" id="site-nav">
-<a class="identity" href="/" aria-label="Pradip Dhungana home">
-<svg class="identity-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32V8h11a8 8 0 0 1 0 16H8M23 8a12 12 0 0 1 0 24h-4"/><path class="mark-accent" d="M29 8v5"/></svg>
-<span class="identity-text">pradip dhungana</span></a>
-<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
-<nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-{nav.map(item => <a href={item.href} aria-current={activePath === item.href || (item.href !== "/" && activePath.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>)}
-<a class="nav-contact" href="/contact/">Say hello <span>↗</span></a>
-</nav></header>
-<main id="main"><slot /></main>
-<footer class="site-footer"><div class="footer-inner"><div class="footer-note"><span class="footer-mark">pd.</span><span>Kathmandu, Nepal</span></div>
-<div class="footer-links"><a href="mailto:dhungana.pradip188@gmail.com">Email</a><a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/teaching/">Teaching</a></div><span class="footer-copy">© {new Date().getFullYear()} Pradip</span></div></footer>
-<script>
-const header=document.querySelector<HTMLElement>("#site-nav");
-const menuButton=document.querySelector<HTMLButtonElement>(".nav-toggle");
-const navigation=document.querySelector<HTMLElement>("#primary-nav");
-let scheduled=false;
-const updateHeader=()=>{if(!header)return;header.classList.toggle("is-scrolled",window.scrollY>24);scheduled=false;};
-window.addEventListener("scroll",()=>{if(!scheduled){window.requestAnimationFrame(updateHeader);scheduled=true;}},{passive:true});
-updateHeader();
-menuButton?.addEventListener("click",()=>{const expanded=menuButton.getAttribute("aria-expanded")==="true";menuButton.setAttribute("aria-expanded",String(!expanded));menuButton.setAttribute("aria-label",expanded?"Open navigation":"Close navigation");navigation?.classList.toggle("is-open",!expanded);header?.classList.toggle("menu-open",!expanded);});
-navigation?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{menuButton?.setAttribute("aria-expanded","false");menuButton?.setAttribute("aria-label","Open navigation");navigation.classList.remove("is-open");header?.classList.remove("menu-open");}));
-</script>
-</body></html>
+  {isHome && (
+    <div class="site-loader" id="site-loader" aria-hidden="true">
+      <div class="loader-inner">
+        <svg class="loader-symbol" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+          <path class="loader-mark-p" d="M13 59V13h22a16 16 0 0 1 0 32H13" />
+          <path class="loader-mark-d" d="M43 13h3a23 23 0 0 1 0 46h-3" />
+          <path class="loader-mark-accent" d="M57 13v12" />
+        </svg>
+        <span class="loader-name">PRADIP DHUNGANA</span>
+        <span class="loader-caption">KATHMANDU · NEPAL</span>
+        <span class="loader-track"><span></span></span>
+      </div>
+    </div>
+  )}
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar" id="site-nav">
+    <a class="identity" href="/" aria-label="Pradip Dhungana home">
+      <svg class="identity-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M8 32V8h11a8 8 0 0 1 0 16H8M23 8a12 12 0 0 1 0 24h-4" />
+        <path class="mark-accent" d="M29 8v5" />
+      </svg>
+      <span class="identity-text"><strong>Pradip Dhungana</strong><small>SOFTWARE ENGINEER · EDUCATOR</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      {nav.map(item => (
+        <a href={item.href} aria-current={activePath === item.href || (item.href !== "/" && activePath.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>
+      ))}
+      <a class="nav-contact" href="/contact/">Contact <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-identity" href="/" aria-label="Back to Pradip Dhungana home">
+        <span class="footer-mark">pd.</span>
+        <span><strong>Pradip Dhungana</strong><small>KATHMANDU, NEPAL</small></span>
+      </a>
+      <div class="footer-links">
+        <a href="/work/">Work</a>
+        <a href="/teaching/">Teaching</a>
+        <a href="/writing/">Writing</a>
+        <a href="mailto:dhungana.pradip188@gmail.com">Email</a>
+        <a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <span class="footer-copy">© {new Date().getFullYear()} Pradip</span>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.querySelector<HTMLElement>("#site-nav");
+    const menuButton = document.querySelector<HTMLButtonElement>(".nav-toggle");
+    const navigation = document.querySelector<HTMLElement>("#primary-nav");
+    let scrollQueued = false;
+
+    const updateHeader = () => {
+      header?.classList.toggle("is-scrolled", window.scrollY > 30);
+      scrollQueued = false;
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!scrollQueued) {
+        window.requestAnimationFrame(updateHeader);
+        scrollQueued = true;
+      }
+    }, { passive: true });
+    updateHeader();
+
+    const closeMenu = () => {
+      menuButton?.setAttribute("aria-expanded", "false");
+      menuButton?.setAttribute("aria-label", "Open navigation");
+      navigation?.classList.remove("is-open");
+      header?.classList.remove("menu-open");
+    };
+
+    menuButton?.addEventListener("click", () => {
+      const expanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!expanded));
+      menuButton.setAttribute("aria-label", expanded ? "Open navigation" : "Close navigation");
+      navigation?.classList.toggle("is-open", !expanded);
+      header?.classList.toggle("menu-open", !expanded);
+    });
+
+    navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    const loader = document.querySelector<HTMLElement>("#site-loader");
+    if (loader) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let seen = false;
+      try {
+        seen = sessionStorage.getItem("pradip-intro-seen") === "1";
+      } catch {
+        seen = false;
+      }
+
+      if (reduceMotion || seen) {
+        loader.remove();
+      } else {
+        try {
+          sessionStorage.setItem("pradip-intro-seen", "1");
+        } catch {
+          // The intro still works when session storage is unavailable.
+        }
+        document.body.classList.add("intro-sequence");
+        let finished = false;
+        const finishIntro = () => {
+          if (finished) return;
+          finished = true;
+          document.body.classList.add("intro-ready");
+          loader.classList.add("is-done");
+          window.setTimeout(() => loader.remove(), 700);
+        };
+        window.addEventListener("load", () => window.setTimeout(finishIntro, 450), { once: true });
+        window.setTimeout(finishIntro, 1800);
+      }
+    }
+  </script>
+</body>
+</html>
