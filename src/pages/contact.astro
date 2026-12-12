@@ -12,7 +12,7 @@ const apiUrl=import.meta.env.PUBLIC_CONTACT_API_URL??"";
 <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" maxlength="140" required /></div>
 <div class="field"><label for="message">Message</label><textarea id="message" name="message" minlength="20" maxlength="5000" required></textarea></div>
 <div class="hp-field" aria-hidden="true"><label for="website">Leave empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-{siteKey?<div class="turnstile-slot"><div class="cf-turnstile" data-sitekey={siteKey} data-theme="light" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div></div>:<p class="form-note">Human verification will appear after the Turnstile site key is configured.</p>}
+{siteKey?<div class="turnstile-slot"><div class="cf-turnstile" data-sitekey={siteKey} data-theme="light" data-action="contact" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div></div>:<p class="form-note">Human verification will appear after the Turnstile site key is configured.</p>}
 <button class="button submit-button" id="submit-button" type="submit" disabled={!apiUrl||!siteKey}>Send message <span class="arrow">↗</span></button>
 <p class="form-status" id="form-status" role="status" aria-live="polite">{apiUrl&&siteKey?"Complete verification to enable submission.":"Direct email is available while the secure form service is configured."}</p><p class="form-note">Do not include passwords, access tokens or confidential personal information.</p>
 </form></section>
