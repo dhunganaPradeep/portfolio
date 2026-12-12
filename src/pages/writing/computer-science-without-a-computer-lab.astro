@@ -1,7 +1,18 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "A computer science lesson should not depend on every student owning a computer",
+  description: "What a device-constrained classroom in Nepal can still teach, and how to design practical work around shared access.",
+  author: { "@type": "Person", name: "Pradip Dhungana", url: "https://dhunganapradip.com.np/about/" },
+  publisher: { "@type": "Person", name: "Pradip Dhungana" },
+  datePublished: "2026-12-12",
+  dateModified: "2026-12-12",
+  mainEntityOfPage: { "@type": "WebPage", "@id": "https://dhunganapradip.com.np/writing/computer-science-without-a-computer-lab/" }
+};
 ---
-<SiteLayout title="A computer science lesson should not depend on every student owning a computer | Pradip Dhungana" description="What a device-constrained classroom in Nepal can still teach, and how to design practical work around shared access.">
+<SiteLayout structuredData={articleSchema} title="A computer science lesson should not depend on every student owning a computer | Pradip Dhungana" description="What a device-constrained classroom in Nepal can still teach, and how to design practical work around shared access.">
 <header class="article-hero wrap"><p class="kicker">COMPUTER SCIENCE EDUCATION · FIELD NOTE 01</p><h1>A computer science lesson should not depend on every student owning a computer</h1><p class="dek">What a device-constrained classroom in Nepal can still teach, and how to design practical work around shared access.</p><div class="article-meta"><span>Pradip Dhungana</span><span>Research and field notes</span><span>Kathmandu, Nepal</span></div></header>
 <article class="article-body wrap"><div class="prose">
 <p>There is a particular kind of silence in a computer class when the teacher gives an instruction that assumes every student has a machine. A few students begin. Others wait for a turn, watch a neighbour, copy a result or try to follow a demonstration from the back of the room. The lesson plan says “students will create a program”. The actual classroom may have one working computer for a group, intermittent electricity, limited internet or no functioning lab at all.</p>
