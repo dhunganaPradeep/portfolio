@@ -12,13 +12,13 @@ const schema = {
 ---
 <SiteLayout structuredData={schema} title="MediFlow | Healthcare Data Platform | Pradip Dhungana" description="MediFlow is a synthetic-data healthcare resource forecasting platform with PostgreSQL, Airflow, dbt, data quality gates, forecasting models and Superset dashboards.">
   <header class="case-hero frame">
-    <p class="eyebrow"><span>CASE FILE / 03</span> DATA ENGINEERING / HEALTHCARE OPERATIONS</p>
+    <p class="eyebrow"><span>PROJECT NOTES</span> DATA ENGINEERING / HEALTHCARE OPERATIONS</p>
     <h1>MediFlow.<br /><span>Turn fragmented events into foresight.</span></h1>
     <p class="case-summary">An end-to-end data-platform project for forecasting bed occupancy, emergency wait times and ambulance demand. It connects ingestion, data quality, dimensional modelling, forecasting and operational dashboards.</p>
     <div class="case-meta"><span>DATA PLATFORM PROTOTYPE</span><span>SYNTHETIC DATA ONLY</span><span>PYTHON / POSTGRESQL</span></div>
   </header>
   <article class="case-content frame">
-    <section class="case-overview"><span class="case-aside">01 / PROBLEM</span><div><h2>Capacity problems are visible in the data before they become obvious in the ward.</h2><p>Admissions, emergency department logs, dispatch events, staff rosters and environmental signals can describe operational pressure, but they are often stored in separate systems. MediFlow explores how these sources can be transformed into a common analytical model and used for planning.</p><p>The project uses synthetic patient and operational data. It is an engineering and forecasting platform, not a live hospital system and not a source of clinical advice.</p></div></section>
+    <section class="case-overview"><span class="case-aside">PROBLEM</span><div><h2>Capacity problems are visible in the data before they become obvious in the ward.</h2><p>Admissions, emergency department logs, dispatch events, staff rosters and environmental signals can describe operational pressure, but they are often stored in separate systems. MediFlow explores how these sources can be transformed into a common analytical model and used for planning.</p><p>The project uses synthetic patient and operational data. It is an engineering and forecasting platform, not a live hospital system and not a source of clinical advice.</p></div></section>
     
     <section class="case-section"><span>02 / PIPELINE</span><div><h2>Quality gates belong between ingestion and trust.</h2><p>The repository describes hourly Airflow loads, Great Expectations checks, an explicit dead-letter path for invalid records and idempotent upserts. A late-data window and replay path are included so that rerunning a pipeline does not blindly duplicate the same records.</p><p>After validation, data is modelled in PostgreSQL using a dimensional warehouse. dbt builds staging, intermediate and mart layers. DuckDB supports analytical queries over the marts.</p></div></section>
     <section class="case-section"><span>03 / FORECASTING</span><div><h2>Different signals need different models.</h2><div class="case-list">
