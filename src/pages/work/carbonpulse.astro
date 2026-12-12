@@ -19,22 +19,7 @@ const schema = {
   </header>
   <article class="case-content frame">
     <section class="case-overview"><span class="case-aside">01 / PRODUCT QUESTION</span><div><h2>Measurement, forecast and scenario analysis should be connected.</h2><p>Emissions reporting can become a historical spreadsheet exercise if measurement is separated from planning. CarbonPulse brings together emissions records, a forecast view, a what-if simulator and regulatory-risk scoring in one application concept.</p><p>The repository describes an MVP with a FastAPI backend and React/TypeScript client. It includes generated demo data and should be treated as a prototype rather than a verified compliance reporting product.</p></div></section>
-    <figure class="case-figure"><figcaption class="case-figure-label"><span>APPLICATION BOUNDARIES</span><span>HIGH-LEVEL COMPONENT MAP</span></figcaption>
-      <svg viewBox="0 0 1080 345" role="img" aria-labelledby="cp-title cp-desc">
-        <title id="cp-title">CarbonPulse application architecture</title><desc id="cp-desc">The React TypeScript client interacts with a FastAPI API. Services handle emissions records, forecasting, scenario simulation and regulatory scoring. PostgreSQL persists application records and Redis is included in the documented stack.</desc>
-        <defs><pattern id="cp-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#273542"/></pattern><marker id="cp-arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="none" stroke="#729dff"/></marker></defs>
-        <rect width="1080" height="345" fill="url(#cp-grid)"/>
-        <rect x="24" y="82" width="230" height="166" fill="#1d2935" stroke="#526579"/><text x="42" y="108" fill="#ff9b7c" font-family="monospace" font-size="11">PRESENTATION</text><text x="139" y="158" fill="#f1f4f7" font-size="19" font-weight="700" text-anchor="middle">React</text><text x="139" y="184" fill="#a2afbb" font-size="12" text-anchor="middle">TypeScript</text><text x="139" y="215" fill="#718191" font-family="monospace" font-size="10" text-anchor="middle">dashboard / simulator</text>
-        <path d="M254 165H344" stroke="#729dff" stroke-width="2" marker-end="url(#cp-arr)"/>
-        <rect x="344" y="82" width="210" height="166" fill="#f1a34a" stroke="#f1a34a"/><text x="362" y="108" fill="#202833" font-family="monospace" font-size="11">API LAYER</text><text x="449" y="158" fill="#10161d" font-size="19" font-weight="700" text-anchor="middle">FastAPI</text><text x="449" y="184" fill="#202833" font-size="12" text-anchor="middle">Pydantic / SQLAlchemy</text><text x="449" y="215" fill="#202833" font-family="monospace" font-size="10" text-anchor="middle">auth / validation / routes</text>
-        <path d="M554 165H632 M632 165V60H700 M632 165V165H700 M632 165V270H700" stroke="#729dff" stroke-width="2" fill="none" marker-end="url(#cp-arr)"/>
-        <g><rect x="700" y="22" width="350" height="76" fill="#1d2935" stroke="#526579"/><text x="718" y="46" fill="#ff9b7c" font-family="monospace" font-size="10">DOMAIN SERVICE / 01</text><text x="875" y="75" fill="#f1f4f7" text-anchor="middle" font-size="15" font-weight="700">Emissions records</text></g>
-        <g><rect x="700" y="128" width="350" height="76" fill="#1d2935" stroke="#526579"/><text x="718" y="152" fill="#ff9b7c" font-family="monospace" font-size="10">DOMAIN SERVICE / 02</text><text x="875" y="181" fill="#f1f4f7" text-anchor="middle" font-size="15" font-weight="700">Forecast + scenario simulation</text></g>
-        <g><rect x="700" y="234" width="350" height="76" fill="#1d2935" stroke="#526579"/><text x="718" y="258" fill="#ff9b7c" font-family="monospace" font-size="10">DOMAIN SERVICE / 03</text><text x="875" y="287" fill="#f1f4f7" text-anchor="middle" font-size="15" font-weight="700">Regulatory risk scoring</text></g>
-        <path d="M875 310V326H449V248" stroke="#729dff" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
-        <text x="452" y="338" fill="#718191" font-size="9" font-family="monospace" text-anchor="middle">PERSISTENCE / POSTGRESQL + REDIS</text>
-      </svg>
-    </figure>
+    
     <section class="case-section"><span>02 / CAPABILITIES</span><div><h2>One workflow across measurement and planning.</h2><div class="case-list">
       <article><small>01 / ACCOUNTING</small><h3>Scope 1, 2 and 3</h3><p>Organise emissions records across direct operations, purchased energy and value-chain categories.</p></article>
       <article><small>02 / FORECAST</small><h3>12-month outlook</h3><p>Use the documented Prophet forecasting workflow to project emissions trends beyond the current reporting period.</p></article>
