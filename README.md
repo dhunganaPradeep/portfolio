@@ -64,7 +64,7 @@ Never expose the Turnstile secret or SMTP credentials as frontend variables. The
 
 - Project descriptions are grounded in the available project repositories and supplied context.
 - The education essays link to official Nepal curriculum and sector-plan documents, and UNESCO research.
-- The About portrait is awaiting the owner's actual photo. No stock or generated portrait is used.
+- The About page uses the public GitHub profile portrait. It can be replaced with a dedicated higher-resolution portrait later.
 - Contact channels are email, GitHub and LinkedIn only.
 - No phone number or phone field is included.
 
