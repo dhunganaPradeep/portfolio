@@ -2,7 +2,7 @@ const pages = [
   "/", "/about/", "/work/", "/writing/", "/contact/",
   "/writing/computer-science-without-a-computer-lab/",
   "/writing/nepal-computer-science-curriculum/",
-  "/writing/assessing-programming-fairly/",
+  "/writing/retries-timeouts-idempotency/",
   "/writing/debugging-api-integrations/",
   "/writing/api-contracts-are-product-design/"
 ];
