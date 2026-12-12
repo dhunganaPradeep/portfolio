@@ -1,6 +1,8 @@
 name: Build and deploy Astro site
 
 on:
+  pull_request:
+    branches: [master]
   push:
     branches: [master]
   workflow_dispatch:
@@ -11,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: portfolio-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -26,15 +28,35 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm install
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.x"
+      - name: Test Go contact service
+        working-directory: services/contact-api
+        run: go test ./...
+      - name: Vet Go contact service
+        working-directory: services/contact-api
+        run: go vet ./...
+      - name: Build Go contact API container
+        run: docker build -t portfolio-contact-api ./services/contact-api
+      - name: Audit frontend dependencies
+        run: npm audit --audit-level=moderate
+      - name: Report resolved framework versions
+        run: npm ls astro @astrojs/check typescript
       - name: Type-check Astro project
         run: npm run check
       - name: Build static site
         run: npm run build
+        env:
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+          PUBLIC_CONTACT_API_URL: ${{ vars.PUBLIC_CONTACT_API_URL }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

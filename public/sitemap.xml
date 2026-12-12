@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dhunganapradip.com.np/</loc></url>
+  <url><loc>https://dhunganapradip.com.np/about/</loc></url>
+  <url><loc>https://dhunganapradip.com.np/work/</loc></url>
+  <url><loc>https://dhunganapradip.com.np/work/netdiag/</loc></url>
+  <url><loc>https://dhunganapradip.com.np/writing/</loc></url>
+  <url><loc>https://dhunganapradip.com.np/contact/</loc></url>
+  <url><loc>https://dhunganapradip.com.np/writing/computer-science-without-a-computer-lab/</loc></url>
+  <url><loc>https://dhunganapradip.com.np/writing/nepal-computer-science-curriculum/</loc></url>
+  <url><loc>https://dhunganapradip.com.np/writing/retries-timeouts-idempotency/</loc></url>
+  <url><loc>https://dhunganapradip.com.np/writing/debugging-api-integrations/</loc></url>
+  <url><loc>https://dhunganapradip.com.np/writing/api-contracts-are-product-design/</loc></url>
 </urlset>

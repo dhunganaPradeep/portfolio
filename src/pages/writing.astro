@@ -1,0 +1,36 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+const posts=[
+{date:"FIELD NOTE 01",type:"Computer science education",title:"A computer science lesson should not depend on every student owning a computer",desc:"What a device-constrained classroom can still teach, and how to design practical work around shared access.",url:"/writing/computer-science-without-a-computer-lab/"},
+{date:"FIELD NOTE 02",type:"Curriculum and assessment",title:"Nepal’s school computer science curriculum already expects practical work. The challenge is delivery.",desc:"What Nepal’s Grade 9–10 and Grade 11–12 curricula require, how assessment works and why lab access shapes what students experience.",url:"/writing/nepal-computer-science-curriculum/"},
+{date:"FIELD NOTE 03",type:"API reliability",title:"Retries are part of API design: timeouts, backoff and idempotency",desc:"How to handle transient failures without duplicating side effects or amplifying an outage.",url:"/writing/retries-timeouts-idempotency/"},
+{date:"FIELD NOTE 04",type:"API engineering",title:"Debugging an API integration by following the request, not the status code",desc:"A repeatable investigation from DNS and TLS to authentication, payload semantics, retries and downstream dependencies.",url:"/writing/debugging-api-integrations/"},
+{date:"FIELD NOTE 05",type:"API design",title:"The API contract is part of the product",desc:"Why error semantics, idempotency, pagination, versioning and observability decide whether an integration is dependable.",url:"/writing/api-contracts-are-product-design/"}];
+const writingSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Writing by Pradip Dhungana",
+  description: "Research-informed field notes on computer science education in Nepal, teaching practice, API engineering and reliability.",
+  url: "https://dhunganapradip.com.np/writing/",
+  author: {
+    "@type": "Person",
+    name: "Pradip Dhungana",
+    url: "https://dhunganapradip.com.np/about/"
+  },
+  blogPost: posts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.desc,
+    url: new URL(post.url, "https://dhunganapradip.com.np").href,
+    author: {
+      "@type": "Person",
+      name: "Pradip Dhungana",
+      url: "https://dhunganapradip.com.np/about/"
+    }
+  }))
+};
+---
+<SiteLayout structuredData={writingSchema} title="Writing | Pradip Dhungana" description="Research-informed writing about computer science education in Nepal, API engineering and teaching practice.">
+<section class="page-intro wrap"><p class="kicker">WRITING / FIELD NOTES</p><h1 class="page-title">Notes from building software and teaching people to understand it.</h1><p class="lead">Education posts distinguish official curriculum requirements from classroom observations and proposals. Engineering posts draw on protocol specifications and operational guidance.</p></section>
+<section class="content-section wrap"><div class="writing-list">{posts.map(p=><a class="article-row" href={p.url} data-reveal><time>{p.date}</time><div><p class="article-meta">{p.type}</p><h2>{p.title}</h2><p>{p.desc}</p></div><span class="read-arrow">↗</span></a>)}</div></section>
+</SiteLayout>

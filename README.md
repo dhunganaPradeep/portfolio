@@ -1,44 +1,81 @@
-# Pradip Dhungana — Personal Site
+# Pradip Dhungana — Personal Engineering Site
 
-A personal engineering site built with **Astro 7** and TypeScript. It is statically generated and intentionally ships without a client-side application framework. Small interactions are progressive enhancements; the content remains readable without JavaScript.
+A fast, static, multipage portfolio built with Astro and TypeScript. The content is organised around software work, systems thinking, teaching and research-informed writing.
 
 ## Stack
 
-- Astro 7 + TypeScript
-- Plain CSS with a small amount of browser JavaScript
-- Static output for fast delivery and simple hosting
-- No backend or database: contact uses an email link
+- Astro 7 + TypeScript for static generation
+- Plain CSS and small progressive-enhancement scripts
+- Go contact API in `services/contact-api`
+- Cloudflare Turnstile with server-side token verification
+- GitHub Actions for Astro checks, Go tests and GitHub Pages deployment
 
-A backend is deliberately not included yet. If a contact workflow or another server-side feature becomes necessary, implement that service in Go rather than adding a Node server.
+The public site has no database and does not store contact messages. The Go service sends validated submissions through SMTP.
 
-## Development
+## Routes
 
-Requires Node.js 22.23.4 or newer (Node 24 is pinned in `.nvmrc`).
+- `/` — engineering overview and selected work
+- `/about/` — background, experience and interactive engineering principles
+- `/work/` — Nexus402, NetDiag, MediFlow, CarbonPulse and PulsePath
+- `/writing/` — five essays on Nepal's computer science teaching context and API engineering
+- `/contact/` — Turnstile-protected contact form
+- Custom 404 page with a route-tracing interaction
+
+## Local development
+
+Requires Node.js 24 and Go 1.24.
 
 ```sh
 npm install
 npm run dev
+npm run check
 npm run build
-npm run preview
 ```
 
-The production site is generated into `dist/`.
+Run the contact service separately:
 
-## Content and design notes
+```sh
+cd services/contact-api
+go test ./...
+go run .
+```
 
-- The homepage presents engineering work, an interactive request-path explainer, current investigations, experience and teaching.
-- NetDiag is described as in progress; it is not presented as a finished product.
-- Nexus402 is linked as a separate venture.
-- The 404 page uses a route-tracing illustration and always offers a clear path home.
-- Contact details are limited to email, GitHub and LinkedIn. No phone field or phone number is part of this project.
+See [services/contact-api/README.md](services/contact-api/README.md) for the server configuration.
+
+## Contact form configuration
+
+Set these GitHub repository Actions variables for the static build:
+
+- `PUBLIC_TURNSTILE_SITE_KEY`
+- `PUBLIC_CONTACT_API_URL`
+
+Deploy the Go service behind HTTPS. Set its server-side environment variables in the hosting provider's secret manager:
+
+- `TURNSTILE_SECRET_KEY`
+- `TURNSTILE_EXPECTED_HOSTNAME`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`
+- `SMTP_USERNAME`, `SMTP_PASSWORD` when required
+- `ALLOWED_ORIGIN`
+- `CONTACT_TO`
+
+Never expose the Turnstile secret or SMTP credentials as frontend variables. The form remains disabled until both public build variables are configured. The server verifies the Turnstile token, expected hostname and action before sending mail.
+
+## Content and privacy
+
+- Project descriptions are grounded in the available project repositories and supplied context.
+- The education essays link to official Nepal curriculum and sector-plan documents, and UNESCO research.
+- The About page uses the public GitHub profile portrait. It can be replaced with a dedicated higher-resolution portrait later.
+- Contact channels are email, GitHub and LinkedIn only.
+- No phone number or phone field is included.
 
 ## Deployment
 
-GitHub Actions builds the static site and deploys the `dist/` artifact to GitHub Pages. Set the repository's Pages source to **GitHub Actions**. The custom domain is written to `public/CNAME` and copied into the build output.
+GitHub Actions builds and deploys the static `dist/` artifact to GitHub Pages. The repository's Pages source must be set to GitHub Actions and the custom domain must be configured in repository Pages settings. Deploy the Go contact API separately. GitHub Pages does not let this repository set arbitrary HTTP response headers. The page includes a CSP and referrer meta policy, but production HSTS, X-Frame-Options, X-Content-Type-Options and Permissions-Policy should be added at the Cloudflare edge or another reverse proxy. Configure that edge only after the custom domain is correctly verified and proxied.
 
 ## Quality checks
 
 ```sh
 npm run check
 npm run build
+cd services/contact-api && go test ./... && go vet ./...
 ```
