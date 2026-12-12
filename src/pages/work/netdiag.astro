@@ -10,7 +10,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 <section class="content-section wrap">
   <div class="netdiag-figure" data-reveal>
     <div class="flow-topline"><span>DIAGNOSTIC SEQUENCE</span><span>NAME → RESPONSE</span></div>
-    <svg viewBox="0 0 920 260" role="img" aria-labelledby="netdiag-title netdiag-desc">
+    <svg viewBox="0 0 1040 260" role="img" aria-labelledby="netdiag-title netdiag-desc">
       <title id="netdiag-title">NetDiag's request diagnostic sequence</title>
       <desc id="netdiag-desc">A target hostname is checked through DNS resolution, a TCP connection, TLS negotiation, HTTP response handling and a structured report. The sequence is an explanatory design diagram, not live network telemetry.</desc>
       <defs>
@@ -24,9 +24,9 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
       <g transform="translate(354 74)"><rect width="140" height="104" rx="3" fill="#e9e5d9" stroke="#a9a69a"/><text x="14" y="21" class="nd-num">02</text><text x="70" y="54" text-anchor="middle" class="nd-name">TCP</text><text x="70" y="76" text-anchor="middle" class="nd-sub">connection</text></g>
       <g transform="translate(530 74)"><rect width="140" height="104" rx="3" fill="#f0cf69" stroke="#20272b"/><text x="14" y="21" class="nd-num">03</text><text x="70" y="54" text-anchor="middle" class="nd-name">TLS</text><text x="70" y="76" text-anchor="middle" class="nd-sub">handshake · trust</text></g>
       <g transform="translate(706 74)"><rect width="140" height="104" rx="3" fill="#e9e5d9" stroke="#a9a69a"/><text x="14" y="21" class="nd-num">04</text><text x="70" y="54" text-anchor="middle" class="nd-name">HTTP</text><text x="70" y="76" text-anchor="middle" class="nd-sub">status · redirects</text></g>
-      <g transform="translate(874 74)"><rect width="32" height="104" rx="3" fill="#2949c7"/><text x="16" y="56" text-anchor="middle" class="nd-name nd-light" transform="rotate(-90 16 56)">JSON</text></g>
+      <g transform="translate(874 74)"><rect width="140" height="104" rx="3" fill="#2949c7"/><text x="14" y="21" class="nd-num nd-light">05</text><text x="70" y="54" text-anchor="middle" class="nd-name nd-light">REPORT</text><text x="70" y="76" text-anchor="middle" class="nd-sub nd-light">JSON · redacted</text></g>
       <text x="14" y="224" class="nd-foot">Each stage records its own result so the failure boundary stays visible.</text>
-      <text x="906" y="244" text-anchor="end" class="nd-foot">EXPLANATORY MODEL · NOT A LIVE TRACE</text>
+      <text x="1026" y="244" text-anchor="end" class="nd-foot">EXPLANATORY MODEL · NOT A LIVE TRACE</text>
     </svg>
   </div>
   <div class="netdiag-intro prose">
