@@ -1,17 +1,17 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 
-const teachingPosts = [
+const classroomPosts = [
   {
-    type: "Classroom access · Field note 01",
+    type: "Classroom access",
     title: "A computer science lesson should not depend on every student owning a computer",
-    summary: "Shared devices, unavailable labs and unreliable connectivity change what a teacher can reasonably ask students to do. This note looks at practical learning that can still be designed and assessed fairly.",
+    summary: "What happens when a class has more learners than working machines? Shared access, offline activities and practical learning that does not quietly leave some students behind.",
     href: "/writing/computer-science-without-a-computer-lab/"
   },
   {
-    type: "Curriculum delivery · Field note 02",
-    title: "Nepal’s school computer science curriculum already expects practical work. The challenge is delivery.",
-    summary: "A closer reading of curriculum expectations alongside infrastructure, teacher capacity, practical assessment and the conditions that shape what happens in a classroom.",
+    type: "Curriculum and the classroom",
+    title: "Nepal’s computer science curriculum is changing. Can every classroom keep up?",
+    summary: "The curriculum expects students to do practical work. The harder questions are device access, prior digital literacy, lab maintenance, teacher support and the time available in a school week.",
     href: "/writing/nepal-computer-science-curriculum/"
   }
 ];
@@ -32,17 +32,17 @@ const engineeringPosts = [
   {
     type: "API design",
     title: "The API contract is part of the product",
-    summary: "Errors, pagination, idempotency, versioning and observability are part of the interface that another developer has to depend on.",
+    summary: "Errors, pagination, idempotency, versioning and observability are part of the interface another developer has to depend on.",
     href: "/writing/api-contracts-are-product-design/"
   }
 ];
 
-const allPosts = [...teachingPosts, ...engineeringPosts];
+const allPosts = [...classroomPosts, ...engineeringPosts];
 const schema = {
   "@context": "https://schema.org",
   "@type": "Blog",
   name: "Writing by Pradip Dhungana",
-  description: "Writing about computer science education in Nepal, backend engineering, API reliability and systems.",
+  description: "Personal writing about teaching computer science in Nepal and practical software engineering.",
   url: "https://dhunganapradip.com.np/writing/",
   author: { "@type": "Person", name: "Pradip Dhungana" },
   blogPost: allPosts.map(post => ({
@@ -53,56 +53,53 @@ const schema = {
   }))
 };
 ---
-<SiteLayout
-  structuredData={schema}
-  title="Writing | Pradip Dhungana"
-  description="Notes from Pradip Dhungana on the realities of teaching computer science in Nepal and on backend systems, API design and reliability."
->
-  <div class="inner-page">
+<SiteLayout structuredData={schema} title="Writing | Pradip Dhungana" description="Notes from Pradip Dhungana on computer science teaching in Nepal, classroom realities, backend engineering and APIs.">
+  <div class="inner-page personal-writing-page">
     <header class="simple-page-head">
-      <p class="eyebrow">Writing · Research · Field notes</p>
-      <h1>Things I’m learning,<br />questioning and explaining.</h1>
-      <p class="simple-lede">I write from two parts of my work: building software and teaching computer science. Some notes look at engineering decisions; others address the conditions teachers and students actually work with in Nepal.</p>
+      <p class="eyebrow">Writing and notes</p>
+      <h1>Things I’ve been<br />thinking about.</h1>
+      <p class="simple-lede">I write about the things I work with and the things I care about. A lot of my teaching-related writing starts with a simple question: what does computer science education actually look like in a Nepali classroom, beyond what is written in the curriculum?</p>
     </header>
 
-    <section class="writing-category" aria-labelledby="teaching-posts-title">
+    <section class="writing-category" aria-labelledby="classroom-title">
       <div class="writing-category-head">
         <div>
-          <p class="eyebrow">01 / Teaching in Nepal</p>
-          <h2 id="teaching-posts-title">The classroom behind the curriculum.</h2>
-          <p>Device access, practical lessons, assessment and the support teachers need to make computer science teachable.</p>
+          <p class="eyebrow">Computer science education in Nepal</p>
+          <h2 id="classroom-title">The classroom is where the curriculum meets reality.</h2>
+          <p>Students may choose computer science without having used a computer much before. Some schools have only a few working machines for a large class. Teachers want to teach more than the exam timetable sometimes allows. These conditions deserve an honest discussion, not blame directed at students or teachers.</p>
         </div>
       </div>
       <div class="writing-list-page">
-        {teachingPosts.map(post => (
+        {classroomPosts.map(post => (
           <a class="writing-card" href={post.href}>
-            <div>
-              <span class="writing-type">{post.type}</span>
-              <h3>{post.title}</h3>
-              <p>{post.summary}</p>
-            </div>
+            <div><span class="writing-type">{post.type}</span><h3>{post.title}</h3><p>{post.summary}</p></div>
             <b aria-hidden="true">↗</b>
           </a>
         ))}
       </div>
+      <aside class="writing-context">
+        <p>Some of the wider context I’ve been reading:</p>
+        <ul>
+          <li><a href="https://moecdc.gov.np/storage/gallery/1726386456.pdf" target="_blank" rel="noopener noreferrer">Curriculum Development Centre: Computer Science, Grades 9–10 ↗</a></li>
+          <li><a href="https://moecdc.gov.np/category/94/" target="_blank" rel="noopener noreferrer">CDC curriculum catalogue, including the Grades 11–12 Computer Science curriculum ↗</a></li>
+          <li><a href="https://english.nepalnews.com/s/nation/70-4-of-community-schools-nationwide-lack-ict-labs/" target="_blank" rel="noopener noreferrer">Nepal News: 70.4% of community schools lack ICT labs ↗</a></li>
+          <li><a href="https://karkhanasamuha.org.np/resource/rethinking-ict-education-in-nepal-moving-from-consumption-to-creation/" target="_blank" rel="noopener noreferrer">Karkhana Samuha: Rethinking ICT Education in Nepal ↗</a></li>
+        </ul>
+      </aside>
     </section>
 
-    <section class="writing-category" aria-labelledby="engineering-posts-title">
+    <section class="writing-category" aria-labelledby="engineering-title">
       <div class="writing-category-head">
         <div>
-          <p class="eyebrow">02 / Software engineering</p>
-          <h2 id="engineering-posts-title">Interfaces, failures and reliability.</h2>
-          <p>Practical notes on diagnosing systems, making API behaviour explicit and designing for uncertain networks.</p>
+          <p class="eyebrow">Software engineering</p>
+          <h2 id="engineering-title">Notes from building and debugging software.</h2>
+          <p>Practical explanations of backend development, API behaviour, reliability and the systems underneath an application.</p>
         </div>
       </div>
       <div class="writing-list-page">
         {engineeringPosts.map(post => (
           <a class="writing-card" href={post.href}>
-            <div>
-              <span class="writing-type">{post.type}</span>
-              <h3>{post.title}</h3>
-              <p>{post.summary}</p>
-            </div>
+            <div><span class="writing-type">{post.type}</span><h3>{post.title}</h3><p>{post.summary}</p></div>
             <b aria-hidden="true">↗</b>
           </a>
         ))}

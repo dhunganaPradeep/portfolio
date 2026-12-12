@@ -7,8 +7,8 @@ interface Props {
   structuredData?: Record<string, unknown>;
 }
 const {
-  title = "Pradip Dhungana | Software Engineer and Computer Science Educator",
-  description = "Pradip Dhungana is a software engineer and computer science educator in Kathmandu, Nepal. He builds backend systems, APIs and developer tools, and writes about engineering and computer science education.",
+  title = "Pradip Dhungana",
+  description = "Pradip Dhungana is a software engineer and computer science educator from Kathmandu, Nepal. This is his personal website.",
   canonicalPath = Astro.url.pathname,
   structuredData
 } = Astro.props;
@@ -29,8 +29,6 @@ const person = {
 const nav = [
   { href: "/", label: "Home" },
   { href: "/work/", label: "Work" },
-  { href: "/teaching/", label: "Teaching" },
-  { href: "/systems/", label: "Systems" },
   { href: "/writing/", label: "Writing" },
   { href: "/about/", label: "About" }
 ];
@@ -68,13 +66,7 @@ const activePath = Astro.url.pathname;
   {isHome && (
     <div class="site-loader" id="site-loader" aria-hidden="true">
       <div class="loader-inner">
-        <svg class="loader-symbol" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-          <path class="loader-mark-p" d="M13 59V13h22a16 16 0 0 1 0 32H13" />
-          <path class="loader-mark-d" d="M43 13h3a23 23 0 0 1 0 46h-3" />
-          <path class="loader-mark-accent" d="M57 13v12" />
-        </svg>
-        <span class="loader-name">PRADIP DHUNGANA</span>
-        <span class="loader-caption">KATHMANDU · NEPAL</span>
+        <span class="loader-wordmark">pd.</span>
         <span class="loader-track"><span></span></span>
       </div>
     </div>
@@ -86,7 +78,7 @@ const activePath = Astro.url.pathname;
         <path d="M8 32V8h11a8 8 0 0 1 0 16H8M23 8a12 12 0 0 1 0 24h-4" />
         <path class="mark-accent" d="M29 8v5" />
       </svg>
-      <span class="identity-text"><strong>Pradip Dhungana</strong><small>SOFTWARE ENGINEER · EDUCATOR</small></span>
+      <span class="identity-text"><strong>Pradip Dhungana</strong></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
       <span></span><span></span>
@@ -109,7 +101,6 @@ const activePath = Astro.url.pathname;
       </a>
       <div class="footer-links">
         <a href="/work/">Work</a>
-        <a href="/teaching/">Teaching</a>
         <a href="/writing/">Writing</a>
         <a href="mailto:dhungana.pradip188@gmail.com">Email</a>
         <a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -158,47 +149,12 @@ const activePath = Astro.url.pathname;
       if (event.key === "Escape") closeMenu();
     });
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduceMotion && "IntersectionObserver" in window) {
-      const revealTargets = document.querySelectorAll<HTMLElement>(
-        ".home-section, .home-project, .work-card, .writing-card, .article-row, .inner-section, .experience-row, .case-overview, .case-section, .layer-row, .teaching-role-grid, .teaching-methods article, .teaching-reading-links a, .systems-bottom"
-      );
-      if (revealTargets.length) {
-        document.documentElement.classList.add("has-reveal");
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
-
-        revealTargets.forEach(target => {
-          target.classList.add("reveal-item");
-          revealObserver.observe(target);
-        });
-      }
-    }
-
     const loader = document.querySelector<HTMLElement>("#site-loader");
     if (loader) {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let seen = false;
-      try {
-        seen = sessionStorage.getItem("pradip-intro-seen") === "1";
-      } catch {
-        seen = false;
-      }
-
-      if (reduceMotion || seen) {
+      if (reduceMotion) {
         loader.remove();
       } else {
-        try {
-          sessionStorage.setItem("pradip-intro-seen", "1");
-        } catch {
-          // The intro still works when session storage is unavailable.
-        }
         document.body.classList.add("intro-sequence");
         let finished = false;
         const finishIntro = () => {
@@ -206,10 +162,10 @@ const activePath = Astro.url.pathname;
           finished = true;
           document.body.classList.add("intro-ready");
           loader.classList.add("is-done");
-          window.setTimeout(() => loader.remove(), 700);
+          window.setTimeout(() => loader.remove(), 250);
         };
-        window.addEventListener("load", () => window.setTimeout(finishIntro, 450), { once: true });
-        window.setTimeout(finishIntro, 1800);
+        window.addEventListener("load", () => window.setTimeout(finishIntro, 950), { once: true });
+        window.setTimeout(finishIntro, 1250);
       }
     }
   </script>

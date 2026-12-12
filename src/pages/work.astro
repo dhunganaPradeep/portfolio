@@ -4,109 +4,89 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 const projects = [
   {
     name: "Nexus402",
-    type: "Independent venture · MCP infrastructure",
-    summary: "A pay-per-call gateway concept that explores signed tool requests, prepaid usage, spend limits, metering and ledger settlement.",
-    stack: "MCP · HTTP APIs · Request signing · Usage ledger",
-    status: "Venture concept",
-    visual: "gateway",
-    flow: ["Agent", "Verify", "Authorise", "Settle"],
+    kind: "Independent venture",
+    summary: "A pay-per-call gateway concept for software agents and tool providers. I’m exploring request identity, policy enforcement, prepaid usage, metering and settlement.",
+    stack: "MCP · HTTP APIs · request signing · usage metering",
+    status: "Live venture site",
     href: "/work/nexus402/",
-    featured: true
-  },
-  {
-    name: "NetDiag",
-    type: "Systems tool · Network diagnostics",
-    summary: "A Go command-line diagnostic brief for separating DNS, TCP, TLS and HTTP failure modes and producing structured evidence.",
-    stack: "Go · DNS · TCP · TLS · HTTP · JSON",
-    status: "Engineering brief",
-    visual: "network",
-    flow: ["DNS", "TCP", "TLS", "HTTP"],
-    href: "/work/netdiag/"
-  },
-  {
-    name: "MediFlow",
-    type: "Data engineering · Healthcare operations",
-    summary: "An end-to-end pipeline exploring hospital capacity signals, data quality, dimensional modelling, forecasting and operational dashboards.",
-    stack: "Python · PostgreSQL · Airflow · dbt · Superset",
-    status: "Prototype · synthetic data",
-    visual: "data",
-    flow: ["Ingest", "Validate", "Warehouse", "Forecast"],
-    href: "/work/mediflow/"
-  },
-  {
-    name: "CarbonPulse",
-    type: "Full-stack · Emissions intelligence",
-    summary: "An emissions reporting MVP connecting Scope 1, 2 and 3 records with forecasts, scenario analysis and regulatory-risk views.",
-    stack: "FastAPI · React · TypeScript · PostgreSQL · Redis",
-    status: "MVP",
-    visual: "climate",
-    flow: ["Measure", "Analyse", "Forecast", "Scenario"],
-    href: "/work/carbonpulse/"
+    external: "https://nexus402.dev",
+    externalLabel: "Visit nexus402.dev ↗"
   },
   {
     name: "PulsePath",
-    type: "Collaborative build · Emergency response",
-    summary: "A student project concept for ambulance coordination, including driver access, navigation, route adjustment and emergency location sharing.",
+    kind: "Collaborative hackfest project",
+    summary: "An emergency-response coordination concept focused on ambulance access, location sharing and route coordination. The team placed second runner-up at NCIT Hackfest.",
     stack: "PHP · MySQL · JavaScript · Leaflet",
-    status: "Collaborative hackfest project",
-    visual: "response",
-    flow: ["Driver", "Dispatch", "Route", "Hospital"],
-    href: "/work/pulsepath/"
+    status: "Collaborative project",
+    href: "/work/pulsepath/",
+    external: "https://github.com/dhunganaPradeep/PulsePath",
+    externalLabel: "View repository ↗"
+  },
+  {
+    name: "MediFlow",
+    kind: "Data engineering prototype",
+    summary: "A synthetic-data project exploring hospital capacity signals, data quality, dimensional modelling, forecasting and operational reporting.",
+    stack: "Python · PostgreSQL · Airflow · dbt · Superset",
+    status: "Prototype · synthetic data",
+    href: "/work/mediflow/",
+    external: "https://github.com/dhunganaPradeep/MediFlow",
+    externalLabel: "View repository ↗"
+  },
+  {
+    name: "CarbonPulse",
+    kind: "Full-stack MVP",
+    summary: "An emissions reporting MVP connecting Scope 1, 2 and 3 records with forecasts, scenario analysis and regulatory-risk views.",
+    stack: "FastAPI · React · TypeScript · PostgreSQL · Redis",
+    status: "MVP",
+    href: "/work/carbonpulse/",
+    external: "https://github.com/dhunganaPradeep/carbonpulse",
+    externalLabel: "View repository ↗"
+  },
+  {
+    name: "NetDiag",
+    kind: "Systems and networking",
+    summary: "A command-line diagnostic brief for understanding a connection path across DNS, TCP, TLS and HTTP, and separating common failure modes.",
+    stack: "Go · DNS · TCP · TLS · HTTP · JSON",
+    status: "Engineering brief",
+    href: "/work/netdiag/",
+    external: "",
+    externalLabel: ""
   }
 ];
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Engineering work by Pradip Dhungana",
-  description: "Selected projects in backend infrastructure, networking, data engineering and emergency response.",
+  name: "Projects and work by Pradip Dhungana",
   url: "https://dhunganapradip.com.np/work/",
-  mainEntity: {
-    "@type": "ItemList",
-    numberOfItems: projects.length,
-    itemListElement: projects.map((project, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "CreativeWork",
-        name: project.name,
-        description: project.summary,
-        url: new URL(project.href, "https://dhunganapradip.com.np").href
-      }
-    }))
-  }
+  mainEntity: { "@type": "ItemList", itemListElement: projects.map((project, index) => ({
+    "@type": "ListItem", position: index + 1,
+    item: { "@type": "CreativeWork", name: project.name, description: project.summary, url: new URL(project.href, "https://dhunganapradip.com.np").href }
+  })) }
 };
 ---
-<SiteLayout
-  structuredData={schema}
-  title="Engineering Work | Pradip Dhungana"
-  description="Selected engineering work by Pradip Dhungana across backend systems, APIs, networking, data engineering and collaborative software projects."
->
-  <div class="inner-page">
+<SiteLayout structuredData={schema} title="Work | Pradip Dhungana" description="A selection of software projects and independent work by Pradip Dhungana, with notes on my role, tools and project status.">
+  <div class="inner-page personal-work-page">
     <header class="simple-page-head">
-      <p class="eyebrow">Selected work</p>
-      <h1>Systems, tools<br />and things I’ve built.</h1>
-      <p class="simple-lede">A closer look at the problems behind each project, the technical choices, and what stage the work has reached. Concepts, prototypes and collaborative builds are labelled honestly.</p>
+      <p class="eyebrow">Work and side projects</p>
+      <h1>Some things I’ve<br />worked on.</h1>
+      <p class="simple-lede">These projects are part of my experience and curiosity, not a catalogue of products. Some are prototypes or collaborative work; I’ve labelled them that way. The details matter more to me than a polished mock-up.</p>
     </header>
-
-    <section class="work-grid" aria-label="Selected engineering projects">
-      {projects.map(project => (
-        <a class="work-card" href={project.href}>
-          <div class="project-visual" data-visual={project.visual} aria-hidden="true">
-            <span class="project-visual-label">{project.type}</span>
-            <div class="project-flow">{project.flow.map(step => <span>{step}</span>)}</div>
-          </div>
-          <div class="work-card-copy">
-            <div class="work-card-meta"><span>{project.type}</span><span>{project.status}</span></div>
-            <h2>{project.name}</h2>
+    <section class="personal-work-list" aria-label="Projects">
+      {projects.map((project, index) => (
+        <article class="personal-work-row">
+          <span class="work-index">{String(index + 1).padStart(2, "0")}</span>
+          <div class="personal-work-copy">
+            <p class="work-kind">{project.kind} · {project.status}</p>
+            <h2><a href={project.href}>{project.name}</a></h2>
             <p>{project.summary}</p>
-            <span class="work-stack">{project.stack}</span>
+            <small>{project.stack}</small>
+            {project.external && <a class="project-live-link" href={project.external} target="_blank" rel="noopener noreferrer">{project.externalLabel}</a>}
           </div>
-          <span class="work-arrow" aria-hidden="true">↗</span>
-        </a>
+          <a class="work-detail-link" href={project.href} aria-label={"Read notes about " + project.name}>↗</a>
+        </article>
       ))}
     </section>
-
-    <p class="fine-print">Project status matters: Nexus402 is an independent venture concept; NetDiag is presented as an engineering brief; MediFlow uses synthetic data; CarbonPulse is an MVP; PulsePath was built collaboratively.</p>
+    <p class="work-github-note">I keep public code and experiments on <a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub ↗</a>. Not every project or piece of professional work can be published as source code.</p>
   </div>
 </SiteLayout>
