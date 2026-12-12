@@ -39,7 +39,7 @@ jobs:
         working-directory: services/contact-api
         run: go vet ./...
       - name: Audit frontend dependencies
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=moderate
       - name: Report resolved framework versions
         run: npm ls astro @astrojs/check typescript
       - name: Type-check Astro project
