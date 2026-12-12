@@ -13,5 +13,8 @@
     "@astrojs/check": "^0.9.6",
     "astro": "^7.4.0",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }
