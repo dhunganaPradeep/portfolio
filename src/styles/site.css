@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-
 :root {
   color-scheme: light;
   --canvas: #f5f7fa;
@@ -367,9 +365,45 @@ main {
   animation: page-arrive .55s cubic-bezier(.2, .75, .25, 1) both;
 }
 
+body.intro-sequence main {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: none;
+}
+
+body.intro-sequence .topbar {
+  opacity: 0;
+  transform: translate(-50%, -10px);
+}
+
+body.intro-ready main {
+  animation: page-arrive .7s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+body.intro-ready .topbar {
+  animation: nav-arrive .55s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes nav-arrive {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
 @keyframes page-arrive {
   from { opacity: 0; transform: translateY(9px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* Viewport reveals are progressive enhancement: content is never hidden without JS. */
+html.has-reveal .reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s cubic-bezier(.2, .75, .25, 1), transform .65s cubic-bezier(.2, .75, .25, 1);
+}
+
+html.has-reveal .reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Footer */
@@ -552,20 +586,15 @@ main {
   border-bottom: 1px solid var(--line);
 }
 
-.home-intro > .intro-portrait {
-  grid-column: 2;
+.home-intro > .intro-content {
+  grid-column: 1;
   grid-row: 1;
 }
 
-.home-intro > .hello-line,
-.home-intro > h1,
-.home-intro > .intro-nepali,
-.home-intro > .intro-role,
-.home-intro > .intro-copy,
-.home-intro > .intro-capabilities,
-.home-intro > .intro-meta,
-.home-intro > .intro-socials {
-  grid-column: 1;
+.home-intro > .intro-portrait {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
 }
 
 .hello-line {
@@ -2266,7 +2295,7 @@ main {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .topbar,
   .topbar.is-scrolled {
     top: 10px;
@@ -2839,5 +2868,12 @@ main {
   body {
     color: #000;
     background: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-reveal .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
