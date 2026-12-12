@@ -3,12 +3,8 @@ main = "index.ts"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
-[[send_email]]
-name = "EMAIL"
-allowed_destination_addresses = ["dhungana.pradip188@gmail.com"]
-allowed_sender_addresses = ["contact@dhunganapradip.com.np"]
-
 [vars]
 EXPECTED_HOSTNAME = "dhunganapradip.com.np"
 CONTACT_TO = "dhungana.pradip188@gmail.com"
 CONTACT_FROM = "contact@dhunganapradip.com.np"
+CONTACT_FROM_NAME = "Pradip Dhungana"

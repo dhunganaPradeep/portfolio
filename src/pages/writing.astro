@@ -1,42 +1,14 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const posts = [
-  { n: "01", type: "COMPUTER SCIENCE EDUCATION", title: "A computer science lesson should not depend on every student owning a computer", summary: "What a device-constrained classroom can still teach, and how to design practical work around shared access.", href: "/writing/computer-science-without-a-computer-lab/" },
-  { n: "02", type: "CURRICULUM / NEPAL", title: "Nepal’s school computer science curriculum already expects practical work. The challenge is delivery.", summary: "What Nepal’s curricula require, how assessment works and why lab access shapes what students experience.", href: "/writing/nepal-computer-science-curriculum/" },
-  { n: "03", type: "API RELIABILITY", title: "Retries are part of API design: timeouts, backoff and idempotency", summary: "How to handle transient failures without duplicating side effects or amplifying an outage.", href: "/writing/retries-timeouts-idempotency/" },
-  { n: "04", type: "API ENGINEERING", title: "Debugging an API integration by following the request, not the status code", summary: "A repeatable investigation from DNS and TLS to authentication, payload semantics, retries and downstream dependencies.", href: "/writing/debugging-api-integrations/" },
-  { n: "05", type: "API DESIGN", title: "The API contract is part of the product", summary: "Why error semantics, idempotency, pagination, versioning and observability decide whether an integration is dependable.", href: "/writing/api-contracts-are-product-design/" }
+const posts=[
+{type:"Teaching · Nepal",title:"A computer science lesson should not depend on every student owning a computer",href:"/writing/computer-science-without-a-computer-lab/"},
+{type:"Curriculum · Nepal",title:"Nepal’s school computer science curriculum already expects practical work. The challenge is delivery.",href:"/writing/nepal-computer-science-curriculum/"},
+{type:"API reliability",title:"Retries are part of API design: timeouts, backoff and idempotency",href:"/writing/retries-timeouts-idempotency/"},
+{type:"API engineering",title:"Debugging an API integration by following the request, not the status code",href:"/writing/debugging-api-integrations/"},
+{type:"API design",title:"The API contract is part of the product",href:"/writing/api-contracts-are-product-design/"}
 ];
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "Blog",
-  name: "Writing by Pradip Dhungana",
-  description: "Field notes on computer science education in Nepal, API engineering and software reliability.",
-  url: "https://dhunganapradip.com.np/writing/",
-  author: { "@type": "Person", name: "Pradip Dhungana" },
-  blogPost: posts.map(post => ({
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.summary,
-    url: new URL(post.href, "https://dhunganapradip.com.np").href,
-    author: { "@type": "Person", name: "Pradip Dhungana" }
-  }))
-};
+const schema={"@context":"https://schema.org","@type":"Blog",name:"Writing by Pradip Dhungana",description:"Notes on software engineering, API reliability and computer science education.",url:"https://dhunganapradip.com.np/writing/",author:{"@type":"Person",name:"Pradip Dhungana"},blogPost:posts.map(p=>({"@type":"BlogPosting",headline:p.title,url:new URL(p.href,"https://dhunganapradip.com.np").href,author:{"@type":"Person",name:"Pradip Dhungana"}}))};
 ---
-<SiteLayout structuredData={schema} title="Writing and Field Notes | Pradip Dhungana" description="Five researched field notes by Pradip Dhungana on computer science education in Nepal, API reliability, debugging and API contract design.">
-  <section class="page-heading frame">
-    <p class="eyebrow"><span>04 / FIELD NOTES</span> ENGINEERING / EDUCATION / RESEARCH</p>
-    <h1>Ideas are useful<br /><span>when they survive contact.</span></h1>
-    <p class="page-lede">A small collection of researched notes from software engineering and teaching practice. The education pieces distinguish official curriculum requirements from classroom observations. The engineering pieces focus on protocol behaviour and operational trade-offs.</p>
-  </section>
-  <section class="frame writing-list-page">
-    <div class="writing-list-head"><span>REF</span><span>SUBJECT / ARTICLE</span><span>OPEN</span></div>
-    {posts.map(post => (
-      <a class="article-row" href={post.href}>
-        <time>{post.n}</time>
-        <div><small>{post.type}</small><h2>{post.title}</h2><p>{post.summary}</p></div>
-        <span>↗</span>
-      </a>
-    ))}
-  </section>
-</SiteLayout>
+<SiteLayout structuredData={schema} title="Writing | Pradip Dhungana" description="Notes on API engineering, reliability and teaching computer science in Nepal by Pradip Dhungana.">
+<div class="inner-page"><header class="simple-page-head"><p class="eyebrow">Writing</p><h1>Notes and ideas.</h1><p class="simple-lede">Things I've learned, questioned or wanted to explain more carefully.</p></header>
+<section class="writing-list-page">{posts.map(post=><a class="article-row" href={post.href}><div><span>{post.type}</span><h2>{post.title}</h2></div><b>↗</b></a>)}</section></div></SiteLayout>

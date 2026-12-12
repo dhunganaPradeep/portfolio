@@ -1,44 +1,15 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-const projects = [
-  { id: "01", name: "Nexus402", type: "INDEPENDENT VENTURE / MCP INFRASTRUCTURE", summary: "A pay-per-call MCP gateway concept for AI agents, exploring how usage can be metered, funded and controlled.", stack: "MCP · API gateway · Usage metering · Prepaid wallets", href: "/work/nexus402/", status: "VENTURE", link: "CASE FILE ↗" },
-  { id: "02", name: "NetDiag", type: "GO TOOL / NETWORK DIAGNOSTICS", summary: "A command-line tool that works through DNS resolution, TCP connectivity, TLS negotiation and HTTP responses, then produces structured diagnostic output.", stack: "Go · DNS · TCP · TLS · HTTP · JSON", href: "/work/netdiag/", status: "ENGINEERING TOOL", link: "CASE FILE ↗" },
-  { id: "03", name: "MediFlow", type: "DATA PLATFORM / HEALTHCARE OPERATIONS", summary: "A synthetic-data platform for forecasting bed occupancy, emergency wait times and ambulance demand through an orchestrated data pipeline.", stack: "Python · PostgreSQL · Airflow · dbt · Forecasting", href: "/work/mediflow/", status: "PROTOTYPE", link: "CASE FILE ↗" },
-  { id: "04", name: "CarbonPulse", type: "FULL-STACK MVP / EMISSIONS INTELLIGENCE", summary: "A greenhouse-gas reporting prototype combining Scope 1, 2 and 3 tracking, forecast runs, scenario simulation and regulatory-risk scoring.", stack: "FastAPI · React · TypeScript · PostgreSQL · Redis", href: "/work/carbonpulse/", status: "MVP", link: "CASE FILE ↗" },
-  { id: "05", name: "PulsePath", type: "COLLABORATIVE PROJECT / EMERGENCY RESPONSE", summary: "An ambulance operations web application concept with driver access, navigation, route adjustment and emergency location sharing.", stack: "PHP · Mapping · GPS · Emergency coordination", href: "/work/pulsepath/", status: "HACKFEST PROJECT", link: "CASE FILE ↗" }
+const projects=[
+{name:"Nexus402",type:"Independent venture",summary:"A pay-per-call MCP gateway concept exploring metering, prepaid usage and accountable tool execution.",stack:"MCP · API gateway · Usage metering",href:"/work/nexus402/",status:"Concept"},
+{name:"NetDiag",type:"Go · Network diagnostics",summary:"A command-line tool that follows DNS, TCP, TLS and HTTP, then reports the evidence in structured output.",stack:"Go · DNS · TCP · TLS · HTTP",href:"/work/netdiag/",status:"Engineering brief"},
+{name:"MediFlow",type:"Data engineering",summary:"A forecasting platform built around synthetic healthcare data and an orchestrated data pipeline.",stack:"Python · PostgreSQL · Airflow · dbt",href:"/work/mediflow/",status:"Prototype"},
+{name:"CarbonPulse",type:"Full-stack · Emissions intelligence",summary:"A greenhouse-gas reporting MVP with forecasting, scenario simulation and regulatory-risk scoring.",stack:"FastAPI · React · TypeScript · PostgreSQL",href:"/work/carbonpulse/",status:"MVP"},
+{name:"PulsePath",type:"Collaborative · Emergency response",summary:"An ambulance coordination prototype with driver access, route adjustment and emergency location sharing.",stack:"PHP · MySQL · JavaScript · Leaflet",href:"/work/pulsepath/",status:"Hackathon project"}
 ];
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: "Engineering work by Pradip Dhungana",
-  description: "Project case files spanning backend systems, network diagnostics, healthcare data, emissions intelligence and emergency response.",
-  url: "https://dhunganapradip.com.np/work/",
-  mainEntity: {
-    "@type": "ItemList",
-    numberOfItems: projects.length,
-    itemListElement: projects.map((project, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: { "@type": "CreativeWork", name: project.name, description: project.summary, url: new URL(project.href, "https://dhunganapradip.com.np").href }
-    }))
-  }
-};
+const schema={"@context":"https://schema.org","@type":"CollectionPage",name:"Engineering work by Pradip Dhungana",description:"Selected engineering projects by Pradip Dhungana.",url:"https://dhunganapradip.com.np/work/",mainEntity:{"@type":"ItemList",numberOfItems:projects.length,itemListElement:projects.map((p,i)=>({"@type":"ListItem",position:i+1,item:{"@type":"CreativeWork",name:p.name,description:p.summary,url:new URL(p.href,"https://dhunganapradip.com.np").href}}))}};
 ---
-<SiteLayout structuredData={schema} title="Engineering Work | Pradip Dhungana" description="Technical project case files by Pradip Dhungana covering MCP infrastructure, Go network diagnostics, healthcare data platforms, emissions intelligence and emergency response.">
-  <section class="page-heading frame">
-    <p class="eyebrow"><span>02 / PROJECT INDEX</span> SELECTED SOFTWARE WORK</p>
-    <h1>Built to answer<br /><span>specific questions.</span></h1>
-    <p class="page-lede">Not every project is a production service. Some are prototypes, some are tools, and some are collaborative builds. The case files separate what exists from what the design is trying to achieve.</p>
-  </section>
-  <section class="project-index frame">
-    <div class="project-index-head"><span>REF</span><span>PROJECT / PROBLEM / IMPLEMENTATION</span><span>CLASSIFICATION</span></div>
-    {projects.map(project => (
-      <a class="project-index-row" href={project.href}>
-        <span class="project-index-no">{project.id}</span>
-        <div class="project-index-main"><small>{project.type}</small><h2>{project.name}</h2><p>{project.summary}</p><div class="tag-row">{project.stack.split(" · ").map(tag => <span>{tag}</span>)}</div></div>
-        <div class="project-index-side"><span>{project.status}</span><strong>{project.link}</strong></div>
-      </a>
-    ))}
-  </section>
-  <section class="frame project-footnote"><span>READING THE INDEX</span><p>Repository links and project status are included in each case file. Where a public source repository was not found, the page is described as a project brief rather than pretending a repository exists.</p></section>
-</SiteLayout>
+<SiteLayout structuredData={schema} title="Work | Pradip Dhungana" description="Selected engineering projects by Pradip Dhungana in backend infrastructure, networking, data engineering and emergency response.">
+<div class="inner-page"><header class="simple-page-head"><p class="eyebrow">Selected work</p><h1>Things I've built.</h1><p class="simple-lede">A mix of tools, prototypes and collaborative projects. Each write-up is clear about what exists and what is still an idea.</p></header>
+<section class="work-list">{projects.map(project=><a class="work-list-item" href={project.href}><div><span class="work-kind">{project.type}</span><h2>{project.name}</h2><p>{project.summary}</p><small>{project.stack}</small></div><aside><span>{project.status}</span><b>↗</b></aside></a>)}</section>
+<p class="fine-print">Project status is intentionally explicit. MediFlow uses synthetic data. PulsePath was built collaboratively.</p></div></SiteLayout>

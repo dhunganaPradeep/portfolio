@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#f4f1e8"/>
-  <text x="7" y="44" fill="#20272b" font-family="Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="-5">PD</text>
-  <path d="M53 11 43 53" stroke="#c64c32" stroke-width="5" stroke-linecap="square"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#f4f1e9"/><path d="M10 37V10h13a9 9 0 0 1 0 18H10M28 10a13.5 13.5 0 0 1 0 27h-5" fill="none" stroke="#20201e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 10v6" fill="none" stroke="#d94b2b" stroke-width="3.2" stroke-linecap="round"/></svg>

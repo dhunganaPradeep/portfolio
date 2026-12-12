@@ -1,118 +1,55 @@
 ---
 import "../styles/site.css";
-interface Props {
-  title?: string;
-  description?: string;
-  canonicalPath?: string;
-  structuredData?: Record<string, unknown>;
-}
-const {
-  title = "Pradip Dhungana | Software Engineer",
-  description = "Pradip Dhungana is a software engineer and computer science educator in Kathmandu, Nepal, working across backend systems, API engineering and networking.",
-  canonicalPath = Astro.url.pathname,
-  structuredData
-} = Astro.props;
+interface Props { title?: string; description?: string; canonicalPath?: string; structuredData?: Record<string, unknown>; }
+const { title = "Pradip Dhungana | Software Engineer", description = "Pradip Dhungana is a software engineer and computer science educator in Kathmandu, Nepal.", canonicalPath = Astro.url.pathname, structuredData } = Astro.props;
 const canonical = new URL(canonicalPath, "https://dhunganapradip.com.np");
-const apiOrigin = import.meta.env.PUBLIC_CONTACT_API_URL
-  ? new URL(import.meta.env.PUBLIC_CONTACT_API_URL).origin
-  : "";
+const apiOrigin = import.meta.env.PUBLIC_CONTACT_API_URL ? new URL(import.meta.env.PUBLIC_CONTACT_API_URL).origin : "";
 const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Pradip Dhungana",
-  alternateName: "प्रदिप ढुंगाना",
-  jobTitle: "Software Engineer and Computer Science Educator",
-  url: "https://dhunganapradip.com.np",
-  email: "mailto:dhungana.pradip188@gmail.com",
-  sameAs: ["https://github.com/dhunganaPradeep", "https://linkedin.com/thatguypradip"],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kathmandu",
-    addressCountry: "NP"
-  }
+  "@context": "https://schema.org", "@type": "Person", name: "Pradip Dhungana", alternateName: "प्रदिप ढुंगाना",
+  jobTitle: "Software Engineer and Computer Science Educator", url: "https://dhunganapradip.com.np",
+  email: "mailto:dhungana.pradip188@gmail.com", sameAs: ["https://github.com/dhunganaPradeep", "https://linkedin.com/thatguypradip"],
+  address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" }
 };
-const nav = [
-  { href: "/", label: "Overview", number: "00" },
-  { href: "/systems/", label: "Systems", number: "01" },
-  { href: "/work/", label: "Work", number: "02" },
-  { href: "/teaching/", label: "Teaching", number: "03" },
-  { href: "/writing/", label: "Writing", number: "04" },
-  { href: "/about/", label: "About", number: "05" }
-];
+const nav = [{ href: "/", label: "Home" }, { href: "/work/", label: "Work" }, { href: "/systems/", label: "Systems" }, { href: "/writing/", label: "Writing" }, { href: "/about/", label: "About" }];
 const activePath = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0c1015" />
-    <meta name="description" content={description} />
-    <meta name="author" content="Pradip Dhungana" />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content={"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com " + apiOrigin + "; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="Pradip Dhungana" />
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/100480407?v=4" />
-    <meta property="og:image:alt" content="Portrait of Pradip Dhungana" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/100480407?v=4" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData ?? person)} />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="topbar">
-      <a class="identity" href="/" aria-label="Pradip Dhungana home">
-        <span class="identity-mark">PD<span>/</span></span>
-        <span class="identity-text">PRADIP DHUNGANA<small>SOFTWARE ENGINEER / EDUCATOR</small></span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">INDEX <span>+</span></button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-        {nav.map((item) => (
-          <a href={item.href} aria-current={activePath === item.href || (item.href !== "/" && activePath.startsWith(item.href)) ? "page" : undefined}>
-            <small>{item.number}</small>{item.label}
-          </a>
-        ))}
-        <a class="nav-contact" href="/contact/">Contact <span>↗</span></a>
-      </nav>
-    </header>
-    <main id="main"><slot /></main>
-    <footer class="site-footer">
-      <div class="footer-main">
-        <a class="identity footer-identity" href="/">
-          <span class="identity-mark">PD<span>/</span></span>
-          <span class="identity-text">PRADIP DHUNGANA<small>KATHMANDU, NEPAL</small></span>
-        </a>
-        <p>Systems are easier to trust when their behaviour can be explained.</p>
-      </div>
-      <div class="footer-bottom">
-        <span>© {new Date().getFullYear()} PRADIP DHUNGANA</span>
-        <div class="footer-links">
-          <a href="mailto:dhungana.pradip188@gmail.com">EMAIL ↗</a>
-          <a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-          <a href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
-        </div>
-        <a href="#main">BACK TO TOP ↑</a>
-      </div>
-    </footer>
-    <script>
-      const menuButton = document.querySelector<HTMLButtonElement>(".nav-toggle");
-      const navigation = document.querySelector<HTMLElement>("#primary-nav");
-      menuButton?.addEventListener("click", () => {
-        const expanded = menuButton.getAttribute("aria-expanded") === "true";
-        menuButton.setAttribute("aria-expanded", String(!expanded));
-        navigation?.classList.toggle("is-open", !expanded);
-      });
-    </script>
-  </body>
-</html>
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f4f1e9" /><meta name="description" content={description} /><meta name="author" content="Pradip Dhungana" />
+<meta name="robots" content="index,follow,max-image-preview:large" /><meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content={"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com " + apiOrigin + "; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"} />
+<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:site_name" content="Pradip Dhungana" />
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/100480407?v=4" /><meta property="og:image:alt" content="Portrait of Pradip Dhungana" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://avatars.githubusercontent.com/u/100480407?v=4" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="canonical" href={canonical} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><title>{title}</title>
+<script type="application/ld+json" set:html={JSON.stringify(structuredData ?? person)} />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="site-nav">
+<a class="identity" href="/" aria-label="Pradip Dhungana home">
+<svg class="identity-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32V8h11a8 8 0 0 1 0 16H8M23 8a12 12 0 0 1 0 24h-4"/><path class="mark-accent" d="M29 8v5"/></svg>
+<span class="identity-text">pradip dhungana</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+<nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+{nav.map(item => <a href={item.href} aria-current={activePath === item.href || (item.href !== "/" && activePath.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>)}
+<a class="nav-contact" href="/contact/">Say hello <span>↗</span></a>
+</nav></header>
+<main id="main"><slot /></main>
+<footer class="site-footer"><div class="footer-inner"><div class="footer-note"><span class="footer-mark">pd.</span><span>Kathmandu, Nepal</span></div>
+<div class="footer-links"><a href="mailto:dhungana.pradip188@gmail.com">Email</a><a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/teaching/">Teaching</a></div><span class="footer-copy">© {new Date().getFullYear()} Pradip</span></div></footer>
+<script>
+const header=document.querySelector<HTMLElement>("#site-nav");
+const menuButton=document.querySelector<HTMLButtonElement>(".nav-toggle");
+const navigation=document.querySelector<HTMLElement>("#primary-nav");
+let scheduled=false;
+const updateHeader=()=>{if(!header)return;header.classList.toggle("is-scrolled",window.scrollY>24);scheduled=false;};
+window.addEventListener("scroll",()=>{if(!scheduled){window.requestAnimationFrame(updateHeader);scheduled=true;}},{passive:true});
+updateHeader();
+menuButton?.addEventListener("click",()=>{const expanded=menuButton.getAttribute("aria-expanded")==="true";menuButton.setAttribute("aria-expanded",String(!expanded));menuButton.setAttribute("aria-label",expanded?"Open navigation":"Close navigation");navigation?.classList.toggle("is-open",!expanded);header?.classList.toggle("menu-open",!expanded);});
+navigation?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{menuButton?.setAttribute("aria-expanded","false");menuButton?.setAttribute("aria-label","Open navigation");navigation.classList.remove("is-open");header?.classList.remove("menu-open");}));
+</script>
+</body></html>

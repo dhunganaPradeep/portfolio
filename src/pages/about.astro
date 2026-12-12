@@ -1,63 +1,19 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 const roles = [
-  { dates: "NOV 2026 → PRESENT", place: "Ritz College of Engineering and Management", role: "BCA Instructor · Lalitpur", detail: "Teaching Mathematical Foundations of Computer Applications." },
-  { dates: "JUL 2025 → MAR 2026", place: "Data Construct", role: "Backend Developer", detail: "Worked with Java Spring Boot and Python Flask, including a Flask, React and PostgreSQL application." },
-  { dates: "APR 2025 → AUG 2026", place: "Pathshala Nepal Foundation", role: "Computer Science Instructor", detail: "Taught programming logic, algorithms and Python. Built and deployed a school captain voting system." },
-  { dates: "JAN 2024 → FEB 2025", place: "SERA Digital Hub", role: "Backend Developer", detail: "Built websites and REST APIs using Astro, PHP and MySQL." }
+{dates:"NOV 2026 — PRESENT",place:"Ritz College of Engineering and Management",role:"BCA Instructor · Lalitpur",detail:"Mathematical Foundations of Computer Applications."},
+{dates:"APR 2025 — AUG 2026",place:"Pathshala Nepal Foundation",role:"Computer Science Instructor",detail:"Programming logic, algorithms and Python. Built and deployed a school captain voting system."},
+{dates:"JUL 2025 — MAR 2026",place:"Data Construct",role:"Backend Developer",detail:"Java Spring Boot, Python Flask, React and PostgreSQL."},
+{dates:"JAN 2024 — FEB 2025",place:"SERA Digital Hub",role:"Backend Developer",detail:"Astro and PHP websites, MySQL and REST APIs."}
 ];
-const skills = [
-  { group: "LANGUAGES", values: "Python / Go / Java / TypeScript / SQL / Bash" },
-  { group: "BACKEND", values: "Spring Boot / Flask / FastAPI / REST APIs / API integration" },
-  { group: "DATA", values: "PostgreSQL / MySQL / Airflow / dbt / DuckDB" },
-  { group: "WEB", values: "React / Astro / HTML / CSS" },
-  { group: "SYSTEMS", values: "Linux / TCP sockets / POSIX threads / Git / HTTP / networking" }
-];
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "AboutPage",
-  name: "About Pradip Dhungana",
-  url: "https://dhunganapradip.com.np/about/",
-  mainEntity: { "@type": "Person", name: "Pradip Dhungana", jobTitle: "Software Engineer and Computer Science Educator" }
-};
+const skills=[{group:"Languages",values:"Python · Go · Java · TypeScript · SQL · Bash"},{group:"Backend",values:"Spring Boot · Flask · FastAPI · REST APIs"},{group:"Data",values:"PostgreSQL · MySQL · Airflow · dbt · DuckDB"},{group:"Web",values:"React · Astro · HTML · CSS"},{group:"Systems",values:"Linux · TCP sockets · POSIX threads · Git · HTTP"}];
+const schema={"@context":"https://schema.org","@type":"AboutPage",name:"About Pradip Dhungana",url:"https://dhunganapradip.com.np/about/",mainEntity:{"@type":"Person",name:"Pradip Dhungana",jobTitle:"Software Engineer and Computer Science Educator"}};
 ---
-<SiteLayout structuredData={schema} title="About Pradip Dhungana | Software Engineer and Educator" description="Background, experience, education and technical skills of Pradip Dhungana, a software engineer and computer science educator in Kathmandu, Nepal.">
-  <section class="page-heading frame">
-    <p class="eyebrow"><span>05 / PROFILE</span> BACKGROUND / EXPERIENCE / SKILLS</p>
-    <h1>Engineer by work.<br /><span>Teacher by practice.</span></h1>
-    <p class="page-lede">I work across backend development, API integration and systems troubleshooting. Teaching keeps me attentive to a different question: can I explain the underlying idea clearly enough for someone else to use it?</p>
-  </section>
-  <section class="about-main frame">
-    <div class="about-photo-block">
-      <div class="about-photo"><img src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="Pradip Dhungana" width="500" height="500" loading="lazy" decoding="async" /></div>
-      <div class="photo-caption"><span>PRADIP DHUNGANA</span><span>प्रदिप ढुंगाना</span></div>
-      <div class="photo-location">KATHMANDU / NEPAL</div>
-    </div>
-    <div class="about-biography">
-      <p class="mono-label">A SHORT INTRODUCTION</p>
-      <h2>I want to understand why a system behaves the way it does.</h2>
-      <p>My work has moved between backend development, database-backed applications, API integration and teaching. I enjoy the parts of engineering where the boundaries matter: how a client talks to a service, what an API promises, where data changes shape, how a failure propagates and what evidence makes a diagnosis reliable.</p>
-      <p>I completed a Bachelor’s degree in Software Engineering at NCIT under Pokhara University between March 2021 and August 2025 on a full scholarship. I have contributed to student and open-source communities through Nepal Open Source Klub and TEDx events.</p>
-      <p>Outside implementation, I teach computer science. The classroom is a useful test of whether an explanation is actually understandable or only sounds convincing to someone who already knows the answer.</p>
-      <div class="principle-quote"><span>WORKING PRINCIPLE</span><strong>Make the behaviour observable before changing the system.</strong></div>
-    </div>
-  </section>
-  <section class="section-block frame">
-    <div class="section-marker"><span>01</span><p>EXPERIENCE</p><span class="marker-rule"></span></div>
-    <div class="experience-list">
-      {roles.map((item, i) => <article class="experience-row"><span class="experience-index">0{i + 1}</span><div class="experience-date">{item.dates}</div><div><h2>{item.place}</h2><p class="experience-role">{item.role}</p><p>{item.detail}</p></div></article>)}
-    </div>
-    <p class="fine-print">The dates above are shown as provided. Teaching and development roles overlap.</p>
-  </section>
-  <section class="section-block frame">
-    <div class="section-marker"><span>02</span><p>EDUCATION</p><span class="marker-rule"></span></div>
-    <div class="education-entry"><div><p class="mono-label">MAR 2021 → AUG 2025</p><h2>Bachelor of Software Engineering</h2><p>NCIT · Pokhara University</p></div><strong>FULL SCHOLARSHIP</strong></div>
-  </section>
-  <section class="skills-block">
-    <div class="frame">
-      <div class="section-marker"><span>03</span><p>TECHNICAL TOOLKIT</p><span class="marker-rule"></span></div>
-      <div class="skills-list">{skills.map(item => <div class="skill-row"><span>{item.group}</span><p>{item.values}</p></div>)}</div>
-      <p class="fine-print">This is a map of tools and areas I have worked with, not a proficiency ranking.</p>
-    </div>
-  </section>
-</SiteLayout>
+<SiteLayout structuredData={schema} title="About Pradip Dhungana" description="Background, experience, education and technical toolkit of Pradip Dhungana, software engineer and computer science educator in Kathmandu, Nepal.">
+<div class="inner-page">
+<header class="simple-page-head"><p class="eyebrow">A bit about me</p><h1>Pradip Dhungana</h1><p class="simple-lede">Software engineer and computer science educator. I like understanding how systems behave, making them reliable, and explaining the ideas behind them.</p></header>
+<section class="about-profile"><img src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="Pradip Dhungana" width="220" height="220" loading="lazy" decoding="async"/><div><p>I studied Software Engineering at NCIT, Pokhara University, graduating in August 2025 on a full scholarship. Since then, my work has moved between backend development, database-backed applications, API integration and teaching.</p><p>I enjoy the boundaries in software: how a client talks to a service, what an API promises, where data changes shape and what evidence makes a diagnosis reliable.</p><p>Teaching keeps me honest. If I cannot explain an idea clearly, I probably do not understand it well enough yet.</p></div></section>
+<section class="inner-section"><h2>Experience</h2><div class="experience-list">{roles.map(item=><article class="experience-row"><div class="experience-date">{item.dates}</div><div><h3>{item.place}</h3><p class="experience-role">{item.role}</p><p>{item.detail}</p></div></article>)}</div><p class="fine-print">Dates are shown as provided. Teaching and development roles overlap.</p></section>
+<section class="inner-section education-entry"><h2>Education</h2><div><p class="mono-label">MAR 2021 — AUG 2025</p><h3>Bachelor of Software Engineering</h3><p>NCIT · Pokhara University · Full scholarship</p></div></section>
+<section class="inner-section"><h2>Tools I work with</h2><div class="skills-list">{skills.map(item=><div class="skill-row"><span>{item.group}</span><p>{item.values}</p></div>)}</div></section>
+</div></SiteLayout>
