@@ -152,21 +152,9 @@ const activePath = Astro.url.pathname;
     const loader = document.querySelector<HTMLElement>("#site-loader");
     if (loader) {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let seen = false;
-      try {
-        seen = false;
-      } catch {
-        seen = false;
-      }
-
-      if (reduceMotion || seen) {
+      if (reduceMotion) {
         loader.remove();
       } else {
-        try {
-          sessionStorage.removeItem("pradip-intro-seen");
-        } catch {
-          // The intro still works when session storage is unavailable.
-        }
         document.body.classList.add("intro-sequence");
         let finished = false;
         const finishIntro = () => {
@@ -174,9 +162,9 @@ const activePath = Astro.url.pathname;
           finished = true;
           document.body.classList.add("intro-ready");
           loader.classList.add("is-done");
-          window.setTimeout(() => loader.remove(), 700);
+          window.setTimeout(() => loader.remove(), 250);
         };
-        window.addEventListener("load", () => window.setTimeout(finishIntro, 1000), { once: true });
+        window.addEventListener("load", () => window.setTimeout(finishIntro, 950), { once: true });
         window.setTimeout(finishIntro, 1250);
       }
     }
