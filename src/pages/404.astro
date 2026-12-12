@@ -1,0 +1,45 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+<SiteLayout title="404 — Packet lost in transit | Pradip Dhungana" description="This route didn't make it to its destination. Let's get you back on track.">
+  <main class="not-found page-wrap">
+    <a class="wordmark" href="/" aria-label="Pradip Dhungana home">
+      <span class="wordmark-mark">pd<span>.</span></span>
+      <span class="wordmark-name">Pradip Dhungana<br /><small>प्रदिप ढुंगाना</small></span>
+    </a>
+    <div class="not-found-content">
+      <p class="section-index">ROUTE STATUS / 404</p>
+      <h1>Packet lost<br />in <em>transit.</em></h1>
+      <p class="not-found-copy">The address exists in your browser, but I can’t find a destination for it. No need to panic — packets take wrong turns sometimes.</p>
+      <div class="lost-map" id="lost-map">
+        <svg viewBox="0 0 760 240" role="img" aria-labelledby="lost-title lost-desc">
+          <title id="lost-title">A packet takes a wrong turn</title>
+          <desc id="lost-desc">A route leaves the browser, passes DNS and HTTP, then reaches a crossed-out unknown destination.</desc>
+          <path d="M70 115 H230 C300 115 300 55 380 55 H505 C575 55 575 165 660 165" fill="none" stroke="#b9b5a9" stroke-width="3" stroke-dasharray="6 8"/>
+          <path d="M70 115 H230 C300 115 300 55 380 55 H505 C575 55 575 165 660 165" fill="none" stroke="#d84d2d" stroke-width="3" stroke-linecap="round" stroke-dasharray="24 500" class="lost-route"/>
+          <g transform="translate(70 115)"><circle r="24" fill="#24231f"/><path d="M-10 -5h20v14h-20zM-5 -10h10" fill="none" stroke="#f1efe7" stroke-width="1.5"/><text y="47" text-anchor="middle">BROWSER</text></g>
+          <g transform="translate(230 115)"><circle r="20" fill="#dce2c6" stroke="#24231f"/><path d="M-8 0h16M0 -8v16" stroke="#24231f" stroke-width="1.5"/><text y="43" text-anchor="middle">DNS</text></g>
+          <g transform="translate(380 55)"><circle r="20" fill="#e6e2d6" stroke="#24231f"/><path d="M-8 -6h16M-8 0h16M-8 6h16" stroke="#24231f" stroke-width="1.5"/><text y="43" text-anchor="middle">HTTP</text></g>
+          <g transform="translate(660 165)"><circle r="27" fill="#f1efe7" stroke="#d84d2d" stroke-width="2" stroke-dasharray="4 4"/><path d="M-9 -9l18 18M9 -9l-18 18" stroke="#d84d2d" stroke-width="2"/><text y="51" text-anchor="middle">UNKNOWN</text></g>
+          <g transform="translate(505 55)"><rect x="-30" y="-17" width="60" height="34" rx="3" fill="#f4d6ca" stroke="#d84d2d"/><text y="4" text-anchor="middle" fill="#a93a22">404</text></g>
+        </svg>
+      </div>
+      <div class="not-found-actions">
+        <a class="button button-dark" href="/">Back to the homepage <span aria-hidden="true">↗</span></a>
+        <button class="text-link trace-button" id="trace-again" type="button">Trace that route again ↻</button>
+      </div>
+      <p class="not-found-foot">TIP: CHECK THE URL, OR TAKE THE ROUTE BACK TO THE START.</p>
+    </div>
+    <footer class="not-found-footer"><span>PD / FIELD NOTES</span><a href="mailto:dhungana.pradip188@gmail.com">REPORT A BROKEN LINK ↗</a></footer>
+  </main>
+  <script>
+    const traceButton = document.querySelector("#trace-again");
+    const map = document.querySelector("#lost-map");
+    traceButton?.addEventListener("click", () => {
+      if (!map) return;
+      map.classList.remove("is-tracing");
+      void map.offsetWidth;
+      map.classList.add("is-tracing");
+    });
+  </script>
+</SiteLayout>

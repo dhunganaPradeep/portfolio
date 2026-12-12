@@ -1,8 +1,7 @@
-node_modules
-*.log*
-.nuxt
-.nitro
-.cache
-.output
+.astro/
 .env
-dist
+.env.*
+!.env.example
+dist/
+node_modules/
+.DS_Store
