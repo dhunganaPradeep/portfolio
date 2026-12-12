@@ -3688,3 +3688,7 @@ main {
 @media (max-width: 620px) {
   .personal-photo { order: -1; }
 }
+
+.site-loader {
+  transition: opacity .25s ease, visibility .25s ease;
+}
