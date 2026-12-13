@@ -3,7 +3,8 @@ import "../styles/portfolio.css";
 interface Props { title?: string; description?: string; structuredData?: Record<string, unknown>; image?: string; }
 const {title="Pradip Dhungana — Software Engineer",description="Pradip Dhungana is a software engineer in Kathmandu, Nepal, focused on backend systems, API integrations, troubleshooting and product support engineering.",structuredData,image} = Astro.props;
 const siteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
-const apiUrl=import.meta.env.PUBLIC_CONTACT_API_URL||"https://pradip-portfolio-contact.pradip-dhungana.workers.dev/api/contact";
+const contactEndpoint=(import.meta.env.PUBLIC_CONTACT_API_URL||"https://pradip-portfolio-contact.pradip-dhungana.workers.dev").replace(/\/+$/,"");
+const apiUrl=contactEndpoint.endsWith("/api/contact")?contactEndpoint:`${contactEndpoint}/api/contact`;
 const canonical=new URL(Astro.url.pathname,"https://dhunganapradip.com.np").toString();
 const socialImage=image?new URL(image,"https://dhunganapradip.com.np").toString():"https://avatars.githubusercontent.com/u/100480407?v=4";
 const sectionHref=(id:string)=>Astro.url.pathname==="/"?"#"+id:"/#"+id;
