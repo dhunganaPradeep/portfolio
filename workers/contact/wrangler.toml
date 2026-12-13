@@ -9,5 +9,5 @@ EXPECTED_HOSTNAME = "dhunganapradip.com.np"
 [[d1_databases]]
 binding = "DB"
 database_name = "pradip-portfolio-contact"
-database_id = "REPLACE_WITH_DATABASE_ID"
+database_id = "d30a8218-ec6c-4cde-82c3-020883c0975c"
 migrations_dir = "migrations"
