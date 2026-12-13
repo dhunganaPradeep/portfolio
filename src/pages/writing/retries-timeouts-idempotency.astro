@@ -5,15 +5,15 @@ const articleSchema = {
   "@type": "Article",
   headline: "Retries are part of API design: timeouts, backoff and idempotency",
   description: "How to design API clients that handle transient failures without duplicating side effects or amplifying an outage.",
-  author: { "@type": "Person", name: "Pradip Dhungana", url: "https://dhunganapradip.com.np/about/" },
+  author: { "@type": "Person", name: "Pradip Dhungana", url: "https://dhunganapradip.com.np/" },
   publisher: { "@type": "Person", name: "Pradip Dhungana" },
   datePublished: "2026-12-12",
   dateModified: "2026-12-12",
   mainEntityOfPage: { "@type": "WebPage", "@id": "https://dhunganapradip.com.np/writing/retries-timeouts-idempotency/" }
 };
 ---
-<SiteLayout structuredData={articleSchema} title="Retries are part of API design: timeouts, backoff and idempotency | Pradip Dhungana" description="How to design API clients that handle transient failures without duplicating side effects or amplifying an outage.">
-<header class="article-hero wrap"><p class="kicker">API RELIABILITY · FIELD NOTE 03</p><h1>Retries are part of API design: timeouts, backoff and idempotency.</h1><p class="dek">A timeout tells a client that it did not receive a response in time. It does not prove that the server did not perform the operation. That difference is where duplicate orders, repeated writes and retry storms begin.</p><div class="article-meta"><span>Pradip Dhungana</span><span>11 min read</span><span>HTTP · Distributed systems</span></div></header>
+<SiteLayout image="/images/articles/retries.svg" structuredData={articleSchema} title="Retries are part of API design: timeouts, backoff and idempotency | Pradip Dhungana" description="How to design API clients that handle transient failures without duplicating side effects or amplifying an outage.">
+<header class="article-hero wrap"><a class="article-back" href="/#writing">← Back to writing</a><p class="kicker">API RELIABILITY · FIELD NOTE 03</p><h1>Retries are part of API design: timeouts, backoff and idempotency.</h1><p class="dek">A timeout tells a client that it did not receive a response in time. It does not prove that the server did not perform the operation. That difference is where duplicate orders, repeated writes and retry storms begin.</p><div class="article-meta"><span>Pradip Dhungana</span><span>11 min read</span><span>HTTP · Distributed systems</span></div><figure class="article-cover"><img src="/images/articles/retries.svg" alt="An editorial flow diagram representing retry attempts, backoff and idempotency." width="1280" height="640" loading="eager" decoding="async"/></figure></header>
 <article class="article-body wrap"><div class="prose">
 <p>Retries are often added after an integration has a few intermittent failures. The first implementation is usually simple: if the request fails, try again. That can improve success rates when a dependency has a brief network problem. It can also turn a slow dependency into an overloaded one, or execute a side effect twice when the original response was lost.</p>
 <p>A reliable retry policy is not a loop around an HTTP call. It is a contract between the client, the server and the operation being performed.</p>

@@ -5,15 +5,15 @@ const articleSchema = {
   "@type": "Article",
   headline: "The API contract is part of the product",
   description: "Why error semantics, idempotency, pagination, versioning and observability decide whether an API integration is dependable.",
-  author: { "@type": "Person", name: "Pradip Dhungana", url: "https://dhunganapradip.com.np/about/" },
+  author: { "@type": "Person", name: "Pradip Dhungana", url: "https://dhunganapradip.com.np/" },
   publisher: { "@type": "Person", name: "Pradip Dhungana" },
   datePublished: "2026-12-12",
   dateModified: "2026-12-12",
   mainEntityOfPage: { "@type": "WebPage", "@id": "https://dhunganapradip.com.np/writing/api-contracts-are-product-design/" }
 };
 ---
-<SiteLayout structuredData={articleSchema} title="The API contract is part of the product | Pradip Dhungana" description="Why error semantics, idempotency, pagination, versioning and observability decide whether an API integration is dependable.">
-<header class="article-hero wrap"><p class="kicker">API DESIGN · FIELD NOTE 05</p><h1>The API contract is part of the product</h1><p class="dek">Why error semantics, idempotency, pagination, versioning and observability decide whether an API integration is dependable.</p><div class="article-meta"><span>Pradip Dhungana</span><span>Research and field notes</span><span>Kathmandu, Nepal</span></div></header>
+<SiteLayout image="/images/articles/contracts.svg" structuredData={articleSchema} title="The API contract is part of the product | Pradip Dhungana" description="Why error semantics, idempotency, pagination, versioning and observability decide whether an API integration is dependable.">
+<header class="article-hero wrap"><a class="article-back" href="/#writing">← Back to writing</a><p class="kicker">API DESIGN · FIELD NOTE 05</p><h1>The API contract is part of the product</h1><p class="dek">Why error semantics, idempotency, pagination, versioning and observability decide whether an API integration is dependable.</p><div class="article-meta"><span>Pradip Dhungana</span><span>Research and field notes</span><span>Kathmandu, Nepal</span></div><figure class="article-cover"><img src="/images/articles/contracts.svg" alt="A diagram connecting API request requirements to predictable response contracts." width="1280" height="640" loading="eager" decoding="async"/></figure></header>
 <article class="article-body wrap"><div class="prose">
 <p>When an API integration becomes difficult, teams often look first at the implementation. Sometimes the implementation is wrong. Sometimes the contract never made behaviour clear enough for two independent teams to implement it consistently.</p>
 <h2>Make behaviour explicit</h2><p>A useful API contract specifies more than paths and field types. It should describe authentication, authorization, required and optional fields, nullability, validation rules, error responses, pagination, ordering, rate limits, idempotency and compatibility expectations. If a client has to infer these behaviours from trial and error, the contract is incomplete.</p>
