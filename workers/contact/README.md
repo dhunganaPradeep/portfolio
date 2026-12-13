@@ -1,75 +1,62 @@
-# Portfolio contact Worker
+# Cloudflare contact form: Workers, D1 and Turnstile
 
-This Worker runs on Cloudflare. It verifies Turnstile server-side, then sends the message through Brevo's transactional email API. The destination is your Gmail inbox. No Go host, VM, container, SMTP server or database is required.
+The contact Worker validates submissions, verifies Turnstile server-side, rate-limits by a one-way hash of the client IP, and stores messages in D1. The Turnstile secret is a Worker secret and never reaches browser code. This service stores messages in the D1 console; it does not send email notifications.
 
-## Services and responsibilities
+## Provision the D1 database
 
-- **Cloudflare:** DNS, HTTPS, Turnstile and the Worker runtime.
-- **Brevo:** transactional email delivery.
-- **Gmail:** receives the contact messages.
-- **GitHub Actions:** injects the public widget key and Worker URL into the static Astro build.
+From the repository root, authenticate and create the database:
 
-The Worker checks the website Origin, request size, fields, honeypot, rate limit, Turnstile token, hostname and action. It never accepts a sender address supplied by the browser as the actual From address. It uses your verified Brevo sender and puts the visitor's email in Reply-To.
+    npx wrangler login
+    npx wrangler whoami
+    cd workers/contact
+    npx wrangler d1 create pradip-portfolio-contact
 
-The in-memory rate limiter is best-effort per Worker isolate. For stronger edge enforcement, add a Cloudflare WAF rate-limiting rule for POST /api/contact.
+Cloudflare returns a database UUID. Replace REPLACE_WITH_DATABASE_ID in wrangler.toml with that UUID, then commit the updated config. Apply the schema remotely:
 
-## 1. Configure Brevo
+    npx wrangler d1 migrations apply pradip-portfolio-contact --remote --config wrangler.toml
 
-1. Sign in to Brevo and open **Settings → Senders, Domains & Dedicated IPs**.
-2. Add and verify a sender address on your domain, such as contact@dhunganapradip.com.np. The sender used in wrangler.toml must be verified in Brevo.
-3. Authenticate dhunganapradip.com.np in Brevo. Add the SPF/DKIM records Brevo gives you to Cloudflare DNS exactly as provided. Add the recommended DMARC record if you do not already have one.
-4. Create a transactional API key in Brevo. Do not use a marketing API key or put this key in the website.
-5. Keep your Gmail address as the destination inbox. You do not need Gmail SMTP or a Google app password.
+## Configure Turnstile
 
-DNS records for mail authentication should be DNS-only, not proxied by Cloudflare. Do not replace existing SPF records blindly; merge the provider's include into the single SPF record for the domain.
+1. Cloudflare Dashboard → Turnstile → Add widget.
+2. Select Managed.
+3. Allow dhunganapradip.com.np and www.dhunganapradip.com.np.
+4. Use the action name contact.
+5. Copy the public site key and secret key.
 
-## 2. Configure Turnstile
+Set the secret in the Worker (never in GitHub variables or frontend code):
 
-1. In Cloudflare, open Turnstile and create a Managed widget.
-2. Add both dhunganapradip.com.np and www.dhunganapradip.com.np as allowed hostnames.
-3. Keep the widget action as contact.
-4. Copy the site key for the website and the secret key for the Worker.
+    npx wrangler secret put TURNSTILE_SECRET_KEY --config wrangler.toml
 
-## 3. Deploy from Arch Linux
+Paste the secret when prompted.
 
-From the repository root:
+## Deploy the Worker
 
-    wrangler login
-    wrangler whoami
-    wrangler secret put TURNSTILE_SECRET_KEY --config workers/contact/wrangler.toml
-    wrangler secret put BREVO_API_KEY --config workers/contact/wrangler.toml
-    wrangler deploy --config workers/contact/wrangler.toml
+From workers/contact:
 
-Wrangler prompts for each secret. Paste the Turnstile secret and Brevo transactional API key into the terminal. Do not put either in GitHub Actions variables, frontend source, wrangler.toml or chat.
+    npx wrangler deploy --config wrangler.toml
 
-Wrangler prints a URL similar to:
+Wrangler prints a workers.dev URL. The health endpoint is /healthz; the form endpoint is /api/contact.
 
-    https://pradip-portfolio-contact.<your-workers-subdomain>.workers.dev
+## Configure the static-site build
 
-The contact endpoint is that URL followed by /api/contact. The health endpoint is /healthz.
-
-## 4. Configure GitHub Actions
-
-In the portfolio repository, open **Settings → Secrets and variables → Actions → Variables** and add:
+GitHub repository → Settings → Secrets and variables → Actions → Variables. Add:
 
 - PUBLIC_TURNSTILE_SITE_KEY: the public Turnstile site key.
-- PUBLIC_CONTACT_API_URL: the full Worker URL ending in /api/contact.
+- PUBLIC_CONTACT_API_URL: the full Worker endpoint ending in /api/contact.
 
-These are public build-time values. Never create a PUBLIC_TURNSTILE_SECRET_KEY or PUBLIC_BREVO_API_KEY variable.
+These values are public and are compiled into the static site. Do not create PUBLIC_TURNSTILE_SECRET_KEY. Re-run the Pages workflow after adding them.
 
-After setting them, run the Pages workflow or push a commit to rebuild the site with the live widget and contact endpoint.
+## Verify stored messages
 
-## 5. Values you may need to change
+Submit a real test through the deployed form, then open Cloudflare Dashboard → Workers & Pages → D1 → pradip-portfolio-contact → Console:
 
-The non-secret values are in wrangler.toml:
+    SELECT id, topic, name, email, organisation, message, created_at
+    FROM contact_messages ORDER BY id DESC LIMIT 10;
 
-- CONTACT_TO: your Gmail inbox.
-- CONTACT_FROM: a sender address verified in Brevo.
-- CONTACT_FROM_NAME: the display name shown to recipients.
-- EXPECTED_HOSTNAME: your canonical website hostname.
+The D1 contact_messages table contains form submissions. Protect dashboard access and delete messages when no longer needed. Rate-limit entries contain hashed IPs and timestamps, not raw IP addresses.
 
-If you use a different verified Brevo sender, change CONTACT_FROM before deploying. The Worker sends plain-text email and does not store submissions or log message contents.
+## Notes
 
-## Local development
-
-Use wrangler dev to inspect the Worker and its health route. Production CORS intentionally accepts only the canonical website origins. Do not weaken that allowlist to test from an arbitrary local origin. Never commit a .dev.vars file.
+- This repository integration cannot create resources inside your Cloudflare account. You must create the D1 database and Turnstile widget once, then add the returned database UUID and keys as described above.
+- The Worker only accepts the canonical domain and its www alias. Keep ALLOWED_ORIGINS in index.ts and EXPECTED_HOSTNAME in wrangler.toml aligned with your production hostname.
+- The API does not log form bodies or Turnstile tokens.
