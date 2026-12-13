@@ -339,3 +339,45 @@ body.sidebar-collapsed .page-shell{width:min(1440px,calc(100% - 76px));margin-le
  body:has(.article-body) .prose{max-width:880px}
 }
 @media(prefers-reduced-motion:reduce){.orbit-track,.orbit-item{animation:none!important}.capability-card,.project-row,.writing-row,.timeline-item,.leadership-grid article{transition:none!important}}
+
+/* Orbital tool marks use compact round monograms, not rectangular labels. */
+.orbit-item{
+ width:40px;
+ min-width:40px;
+ height:40px;
+ padding:0;
+ border-radius:50%;
+ font-size:.55rem;
+ letter-spacing:-.02em;
+ background:radial-gradient(circle at 32% 25%,#3b3e46,#25282e 72%);
+ border-color:#ff9a7688;
+}
+.orbit-item:after{
+ content:"";
+ position:absolute;
+ right:3px;
+ bottom:3px;
+ width:4px;
+ height:4px;
+ border-radius:50%;
+ background:var(--accent);
+ box-shadow:0 0 5px #ff784f88;
+}
+
+
+/* Make the portrait a visible part of the hero, especially on mobile. */
+.hero-aside{opacity:1}
+@media(max-width:850px){.hero-aside{opacity:.92}}
+@media(max-width:600px){
+ .hero-aside{
+  position:relative;top:auto;right:auto;width:100%;height:158px;
+  margin:20px 0 8px;display:flex;justify-content:flex-end;align-items:flex-start;
+  opacity:1;transform:none;z-index:1;
+ }
+ .hero-aside .portrait-frame{
+  position:relative;top:auto;right:0;width:126px;height:150px;
+  margin-right:8px;transform:rotate(2deg);
+ }
+ .hero-aside .portrait-frame img{opacity:1;filter:saturate(1)}
+ .hero-aside .orbit,.hero-aside .hero-aside-note{display:none}
+}
