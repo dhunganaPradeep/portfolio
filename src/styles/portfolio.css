@@ -339,3 +339,27 @@ body.sidebar-collapsed .page-shell{width:min(1440px,calc(100% - 76px));margin-le
  body:has(.article-body) .prose{max-width:880px}
 }
 @media(prefers-reduced-motion:reduce){.orbit-track,.orbit-item{animation:none!important}.capability-card,.project-row,.writing-row,.timeline-item,.leadership-grid article{transition:none!important}}
+
+/* Orbital tool marks use compact round monograms, not rectangular labels. */
+.orbit-item{
+ width:40px;
+ min-width:40px;
+ height:40px;
+ padding:0;
+ border-radius:50%;
+ font-size:.55rem;
+ letter-spacing:-.02em;
+ background:radial-gradient(circle at 32% 25%,#3b3e46,#25282e 72%);
+ border-color:#ff9a7688;
+}
+.orbit-item:after{
+ content:"";
+ position:absolute;
+ right:3px;
+ bottom:3px;
+ width:4px;
+ height:4px;
+ border-radius:50%;
+ background:var(--accent);
+ box-shadow:0 0 5px #ff784f88;
+}
