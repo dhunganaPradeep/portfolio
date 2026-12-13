@@ -28,4 +28,26 @@ if(form){
  if(window.turnstile)render();else script?.addEventListener("load",render,{once:true});
  form.addEventListener("submit",async event=>{event.preventDefault();if(!token||!siteKey){status.textContent="Complete the Cloudflare security check before sending.";return}const data=new FormData(form),payload={topic:String(data.get("topic")||""),name:String(data.get("name")||""),email:String(data.get("email")||""),organisation:String(data.get("organisation")||""),message:String(data.get("message")||""),website:String(data.get("website")||""),turnstileToken:token};submit.disabled=true;status.textContent="Sending securely…";try{const response=await fetch(form.dataset.api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||"Message could not be saved. Please email me directly.");form.reset();status.textContent="Message received. Thank you — I’ll get back to you."}catch(error){status.textContent=error instanceof Error?error.message:"Something went wrong. Please email me directly."}finally{token="";if(window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);submit.disabled=true}});
 }
+
+const capabilityCards=[...document.querySelectorAll(".capability-card")];
+if(window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+ capabilityCards.forEach(card=>{
+  const orbit=card.querySelector(".tech-orbit");
+  if(!orbit)return;
+  card.addEventListener("pointermove",event=>{
+   const rect=card.getBoundingClientRect();
+   const radius=68;
+   const x=Math.max(radius,Math.min(rect.width-radius,event.clientX-rect.left));
+   const y=Math.max(radius,Math.min(rect.height-radius,event.clientY-rect.top));
+   card.style.setProperty("--cursor-x",x+"px");
+   card.style.setProperty("--cursor-y",y+"px");
+   card.classList.add("is-pointer-active");
+  },{passive:true});
+  card.addEventListener("pointerleave",()=>{
+   card.classList.remove("is-pointer-active");
+   card.style.removeProperty("--cursor-x");
+   card.style.removeProperty("--cursor-y");
+  });
+ });
+}
 })();
