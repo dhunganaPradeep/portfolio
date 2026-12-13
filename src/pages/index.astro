@@ -1,7 +1,8 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
-const apiUrl = import.meta.env.PUBLIC_CONTACT_API_URL || "https://pradip-portfolio-contact.pradip-dhungana.workers.dev/api/contact";
+const contactEndpoint = (import.meta.env.PUBLIC_CONTACT_API_URL || "https://pradip-portfolio-contact.pradip-dhungana.workers.dev").replace(/\/+$/, "");
+const apiUrl = contactEndpoint.endsWith("/api/contact") ? contactEndpoint : `${contactEndpoint}/api/contact`;
 const experience = [
 {dates:"NOV 2026 — PRESENT",role:"BCA Instructor",place:"Ritz College of Engineering and Management",location:"Lalitpur, Nepal",detail:"Teach Mathematical Foundations of Computer Applications to fifth-semester BCA students."},
 {dates:"JUL 2025 — MAR 2026",role:"Backend Developer",place:"Data Construct",location:"Kathmandu, Nepal · Hybrid",detail:"Developed backend applications using Java Spring Boot and Python Flask. Built a full-stack application with Flask, React and PostgreSQL."},
