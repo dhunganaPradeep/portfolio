@@ -5,15 +5,15 @@ const articleSchema = {
   "@type": "Article",
   headline: "Debugging an API integration by following the request, not the status code",
   description: "A systematic method for diagnosing API integration failures across DNS, TLS, HTTP semantics, authentication, payloads and dependencies.",
-  author: { "@type": "Person", name: "Pradip Dhungana", url: "https://dhunganapradip.com.np/about/" },
+  author: { "@type": "Person", name: "Pradip Dhungana", url: "https://dhunganapradip.com.np/" },
   publisher: { "@type": "Person", name: "Pradip Dhungana" },
   datePublished: "2026-12-12",
   dateModified: "2026-12-12",
   mainEntityOfPage: { "@type": "WebPage", "@id": "https://dhunganapradip.com.np/writing/debugging-api-integrations/" }
 };
 ---
-<SiteLayout structuredData={articleSchema} title="Debugging an API integration by following the request, not the status code | Pradip Dhungana" description="A systematic method for diagnosing API integration failures across DNS, TLS, HTTP semantics, authentication, payloads and dependencies.">
-<header class="article-hero wrap"><p class="kicker">API ENGINEERING · FIELD NOTE 04</p><h1>Debugging an API integration by following the request, not the status code</h1><p class="dek">A systematic method for diagnosing API integration failures across DNS, TLS, HTTP semantics, authentication, payloads and dependencies.</p><div class="article-meta"><span>Pradip Dhungana</span><span>Research and field notes</span><span>Kathmandu, Nepal</span></div></header>
+<SiteLayout image="/images/articles/debugging.svg" structuredData={articleSchema} title="Debugging an API integration by following the request, not the status code | Pradip Dhungana" description="A systematic method for diagnosing API integration failures across DNS, TLS, HTTP semantics, authentication, payloads and dependencies.">
+<header class="article-hero wrap"><a class="article-back" href="/#writing">← Back to writing</a><p class="kicker">API ENGINEERING · FIELD NOTE 04</p><h1>Debugging an API integration by following the request, not the status code</h1><p class="dek">A systematic method for diagnosing API integration failures across DNS, TLS, HTTP semantics, authentication, payloads and dependencies.</p><div class="article-meta"><span>Pradip Dhungana</span><span>Research and field notes</span><span>Kathmandu, Nepal</span></div><figure class="article-cover"><img src="/images/articles/debugging.svg" alt="A layered debugging diagram connecting DNS, TLS, HTTP and application services." width="1280" height="640" loading="eager" decoding="async"/></figure></header>
 <article class="article-body wrap"><div class="prose">
 <p>API integration failures often look deceptively simple. A request worked yesterday. A partner says their endpoint is healthy. The client reports a timeout. A retry sometimes succeeds. The temptation is to change the token, increase the timeout or retry more aggressively. Those actions can hide the symptom without locating the fault.</p>
 <h2>1. Preserve the failing request</h2><p>Start with the method, URL, query parameters, headers, body, timestamp, environment and correlation identifier. Redact credentials, cookies, personal data and secrets before storing or sharing the capture. A diagnostic record that leaks a bearer token creates a second incident.</p>
