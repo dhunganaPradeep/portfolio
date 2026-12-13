@@ -1,94 +1,37 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-
-const roles = [
-  { dates: "NOV 2026 — PRESENT", role: "BCA Instructor", place: "Ritz College of Engineering and Management", note: "Mathematical Foundations of Computer Applications." },
-  { dates: "JUL 2025 — MAR 2026", role: "Backend Developer", place: "Data Construct", note: "Java Spring Boot, Python Flask, React and PostgreSQL." },
-  { dates: "APR 2025 — AUG 2026", role: "Computer Science Instructor", place: "Pathshala Nepal Foundation", note: "Programming logic, algorithms and Python; built and deployed a school captain voting system." },
-  { dates: "JAN 2024 — FEB 2025", role: "Backend Developer", place: "SERA Digital Hub", note: "Astro and PHP websites, MySQL and REST APIs." }
-];
-
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+const apiUrl = import.meta.env.PUBLIC_CONTACT_API_URL ?? "";
+const experience = [
+{dates:"NOV 2026 — PRESENT",role:"BCA Instructor",place:"Ritz College of Engineering and Management",location:"Lalitpur, Nepal",detail:"Teach Mathematical Foundations of Computer Applications to fifth-semester BCA students."},
+{dates:"JUL 2025 — MAR 2026",role:"Backend Developer",place:"Data Construct",location:"Kathmandu, Nepal · Hybrid",detail:"Developed backend applications using Java Spring Boot and Python Flask. Built a full-stack application with Flask, React and PostgreSQL."},
+{dates:"APR 2025 — AUG 2026",role:"Computer Science Instructor",place:"Pathshala Nepal Foundation",location:"Bagdol, Lalitpur",detail:"Taught programming logic, algorithms and Python. Built and deployed an online school-captain voting system to replace paper ballots."},
+{dates:"JAN 2024 — FEB 2025",role:"Backend Developer",place:"SERA Digital Hub",location:"Kathmandu, Nepal",detail:"Built and maintained production websites using Astro, PHP and MySQL, and developed REST APIs and backend services."}];
 const projects = [
-  { name: "Nexus402", note: "My independent venture exploring accountable, pay-per-call access to tools.", stack: "MCP · APIs · metering", link: "https://nexus402.dev", label: "Live site ↗" },
-  { name: "School Captain Voting System", note: "A voting system I built and deployed while teaching at Pathshala Nepal Foundation.", stack: "Web application · deployment", link: "/about/", label: "Experience ↗" },
-  { name: "PulsePath", note: "A collaborative emergency-response project recognised as second runner-up at NCIT Hackfest.", stack: "PHP · MySQL · JavaScript · Leaflet", link: "/work/pulsepath/", label: "Project notes ↗" }
-];
-
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  name: "Pradip Dhungana",
-  url: "https://dhunganapradip.com.np/",
-  mainEntity: {
-    "@type": "Person",
-    name: "Pradip Dhungana",
-    alternateName: "प्रदिप ढुंगाना",
-    jobTitle: "Software Engineer and Computer Science Educator",
-    url: "https://dhunganapradip.com.np/about/",
-    sameAs: ["https://github.com/dhunganaPradeep", "https://linkedin.com/thatguypradip"]
-  }
-};
+{number:"01",kind:"INDEPENDENT VENTURE",name:"Nexus402",description:"A pay-per-call gateway for software agents and tool providers. Working on request identity, policy enforcement, prepaid usage, metering and settlement.",stack:"MCP · HTTP APIs · Request signing · Metering",link:"https://nexus402.dev",label:"Explore Nexus402"},
+{number:"02",kind:"NCIT HACKFEST · SECOND RUNNER-UP",name:"PulsePath",description:"A team-built emergency-response coordination app focused on ambulance access, location sharing and route coordination.",stack:"PHP · MySQL · JavaScript · Leaflet",link:"https://github.com/dhunganaPradeep/PulsePath",label:"View repository"},
+{number:"03",kind:"SYSTEMS PROJECT",name:"Multithreaded HTTP/1.1 server",description:"A concurrent HTTP server using a thread pool. The task queue is synchronized with mutexes and condition variables to prevent race conditions.",stack:"C++ · POSIX threads · Linux · HTTP/1.1",link:"https://github.com/dhunganaPradeep",label:"GitHub profile"},
+{number:"04",kind:"DATA ENGINEERING · PROTOTYPE",name:"MediFlow",description:"A hospital-capacity data project exploring data quality, dimensional modelling, forecasting and reporting using synthetic data.",stack:"Python · PostgreSQL · Airflow · dbt · Superset",link:"https://github.com/dhunganaPradeep/MediFlow",label:"View repository"},
+{number:"05",kind:"FULL-STACK MVP",name:"CarbonPulse",description:"An emissions-reporting MVP connecting Scope 1, 2 and 3 records with forecasts, scenario analysis and regulatory-risk views.",stack:"FastAPI · React · TypeScript · PostgreSQL · Redis",link:"https://github.com/dhunganaPradeep/carbonpulse",label:"View repository"},
+{number:"06",kind:"SYSTEMS · CLI CONCEPT",name:"NetDiag",description:"A diagnostic brief for tracing a connection across DNS, TCP, TLS and HTTP to distinguish common network failure modes.",stack:"Go · DNS · TCP · TLS · HTTP",link:"https://github.com/dhunganaPradeep",label:"GitHub profile"}];
+const writing = [
+{category:"API RELIABILITY",title:"Retries are part of API design: timeouts, backoff and idempotency",description:"A timeout does not prove the server failed to perform an operation. That distinction is where duplicate writes and retry storms begin.",href:"/writing/retries-timeouts-idempotency/"},
+{category:"API ENGINEERING",title:"Debugging an API integration by following the request, not the status code",description:"A systematic way to investigate DNS, TLS, HTTP semantics, authentication, payloads and dependencies.",href:"/writing/debugging-api-integrations/"},
+{category:"API DESIGN",title:"The API contract is part of the product",description:"Why error semantics, idempotency, pagination, versioning and observability determine whether integrations are dependable.",href:"/writing/api-contracts-are-product-design/"},
+{category:"COMPUTER SCIENCE EDUCATION",title:"A computer science lesson should not depend on every student owning a computer",description:"What a device-constrained classroom in Nepal can still teach, and how to design practical work around shared access.",href:"/writing/computer-science-without-a-computer-lab/"},
+{category:"CURRICULUM & ASSESSMENT",title:"Nepal’s school computer science curriculum already expects practical work. The challenge is delivery.",description:"How lab access, teacher capacity and assessment shape the delivery of practical computer science.",href:"/writing/nepal-computer-science-curriculum/"}];
+const schema={"@context":"https://schema.org","@type":"ProfilePage","name":"Pradip Dhungana — Software Engineer","url":"https://dhunganapradip.com.np/","mainEntity":{"@type":"Person","name":"Pradip Dhungana","alternateName":"प्रदिप ढुंगाना","jobTitle":"Software Engineer","sameAs":["https://github.com/dhunganaPradeep","https://linkedin.com/thatguypradip","https://nexus402.dev"]}};
 ---
-<SiteLayout structuredData={schema} title="Pradip Dhungana" description="Hello, I’m Pradip Dhungana, a software engineer and computer science educator from Kathmandu, Nepal. A little about my work, experience and interests.">
-  <div class="personal-home">
-    <section class="personal-hero" aria-labelledby="home-title">
-      <p class="personal-greeting">Namaste <span lang="ne">नमस्ते</span></p>
-      <h1 id="home-title">Hello, I’m<br class="hero-break" /> Pradip Dhungana<span class="hero-dot">.</span></h1>
-      <p class="personal-name-ne" lang="ne">प्रदिप ढुंगाना</p>
-      <div class="personal-intro">
-        <p>I’m a software engineer and computer science educator based in Kathmandu, Nepal. I’ve worked on backend applications, APIs and data-driven systems, and I’ve taught programming to students at school and college level.</p>
-        <p>I’m curious about how things work, I like solving problems carefully, and I enjoy helping other people understand technical ideas. This is my personal site: a place to keep a record of what I’ve done, what I’m learning and what I care about.</p>
-      </div>
-      <div class="personal-links">
-        <a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="mailto:dhungana.pradip188@gmail.com">Email ↗</a>
-        <span>Kathmandu, Nepal</span>
-      </div>
-      <figure class="personal-photo">
-        <img src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="Pradip Dhungana" width="480" height="480" fetchpriority="high" decoding="async" />
-      </figure>
-    </section>
-
-    <section class="personal-section" aria-labelledby="experience-title">
-      <div class="personal-section-title"><p>A little about my path</p><h2 id="experience-title">Where I’ve spent my time.</h2></div>
-      <div class="personal-experience">
-        {roles.map(item => (
-          <article class="personal-experience-row">
-            <time>{item.dates}</time>
-            <div><h3>{item.role}</h3><p class="experience-place">{item.place}</p><p>{item.note}</p></div>
-          </article>
-        ))}
-      </div>
-      <a class="quiet-link" href="/about/">More about my experience and education ↗</a>
-    </section>
-
-    <section class="personal-section personal-about" aria-labelledby="interests-title">
-      <div class="personal-section-title"><p>What I’m interested in</p><h2 id="interests-title">A few things that keep me curious.</h2></div>
-      <div class="interest-columns">
-        <article><h3>Building software</h3><p>Backend development, API design, databases, integrations and the details that make a system dependable.</p></article>
-        <article><h3>Understanding systems</h3><p>Linux, networking, protocols, processes and what happens between a request leaving a client and a response coming back.</p></article>
-        <article><h3>Teaching and learning</h3><p>Breaking a difficult idea into something understandable, and thinking about what students need to learn beyond passing an exam.</p></article>
-      </div>
-    </section>
-
-    <section class="personal-section" aria-labelledby="work-title">
-      <div class="personal-section-title"><p>Some things I’ve worked on</p><h2 id="work-title">A few pieces of work.</h2></div>
-      <div class="personal-project-list">
-        {projects.map(project => (
-          <article class="personal-project-row">
-            <div><h3>{project.name}</h3><p>{project.note}</p><small>{project.stack}</small></div>
-            <a href={project.link} target={project.link.startsWith("http") ? "_blank" : undefined} rel={project.link.startsWith("http") ? "noopener noreferrer" : undefined}>{project.label}</a>
-          </article>
-        ))}
-      </div>
-      <a class="quiet-link" href="/work/">More projects and notes ↗</a>
-    </section>
-
-    <section class="personal-section personal-writing" aria-labelledby="writing-title">
-      <div class="personal-section-title"><p>Notes from the things I do</p><h2 id="writing-title">Writing, when I have something to say.</h2></div>
-      <p>I write about software engineering, but also about the realities of teaching computer science in Nepal: what happens when students have little prior computer experience, when a whole class shares a handful of machines, and when teachers have more to teach than the timetable allows.</p>
-      <a class="quiet-link" href="/writing/">Read my writing ↗</a>
-    </section>
-  </div>
+<SiteLayout title="Pradip Dhungana — Software Engineer | Backend, APIs & Product Support" description="Pradip Dhungana is a Kathmandu-based software engineer focused on backend systems, API integrations, troubleshooting and product support engineering." structuredData={schema}>
+<div class="page-shell">
+<section class="hero section-anchor" id="top" aria-labelledby="hero-title"><div class="hero-meta"><span class="eyebrow"><i></i> SOFTWARE ENGINEER · KATHMANDU, NEPAL</span><span class="hero-time">UTC +05:45</span></div><p class="namaste">Namaste <span lang="ne">नमस्ते</span></p><h1 id="hero-title">Pradip<br/><em>Dhungana.</em></h1><p class="nepali-name" lang="ne">प्रदिप ढुंगाना</p><p class="hero-summary">I build and support backend systems, and I’m happiest when I can trace a customer’s problem back to its cause. APIs, integrations and data are where I do that best.</p><div class="focus-tags"><span>Backend engineering</span><span>API integrations</span><span>Product support</span><span>Troubleshooting</span><span>Research</span></div><div class="hero-actions"><a class="button-primary" href="#work">See selected work <span>↓</span></a><a class="text-link" href="#contact">Get in touch ↗</a></div><div class="hero-aside" aria-hidden="true"><div class="portrait-frame"><img src="https://avatars.githubusercontent.com/u/100480407?v=4" alt="" width="320" height="320" fetchpriority="high" decoding="async"/><span class="portrait-index">PD / 2026</span></div><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="hero-aside-note">Curious by default.<br/>Careful by design.</span></div><div class="hero-bottomline"><span>PERSONAL PORTFOLIO</span><span>SCROLL TO EXPLORE ↓</span></div></section>
+<section class="content-section section-anchor" id="profile"><div class="section-rail"><span class="section-kicker">PROFILE</span><span class="section-rule"></span></div><div class="section-content profile-grid"><div><p class="section-overline">A LITTLE CONTEXT</p><h2>I like finding the <em>why</em> behind the problem.</h2></div><div class="profile-copy"><p>I’m a software engineer who likes the moment a system stops behaving: a failed request, a confusing error, a customer who is stuck. I enjoy tracing it to the cause, fixing it properly and writing down what I learned.</p><p>My work has moved between backend development and computer science teaching. Both have shaped how I approach problems: understand the fundamentals, be patient with the details, and make the result useful to someone else.</p><div class="profile-facts"><div><span>FOCUS</span><strong>Backend systems, API integrations, troubleshooting and data pipelines</strong></div><div><span>GROWING TOWARD</span><strong>Product support engineering and research</strong></div><div><span>EDUCATION</span><strong>B.E. Software Engineering · NCIT, Pokhara University · Full scholarship</strong></div><div><span>ALSO</span><strong>Teaching Mathematical Foundations of Computer Applications at Ritz College</strong></div></div></div></div></section>
+<section class="content-section section-anchor" id="experience"><div class="section-rail"><span class="section-kicker">EXPERIENCE</span><span class="section-rule"></span></div><div class="section-content"><div class="section-heading"><div><p class="section-overline">THE PATH SO FAR</p><h2>Where I’ve worked <em>and led.</em></h2></div><span class="section-count">04 ROLES</span></div><div class="timeline">{experience.map(item=><article class="timeline-item"><div class="timeline-date">{item.dates}</div><div class="timeline-body"><h3>{item.role}</h3><p class="timeline-place">{item.place} <span>· {item.location}</span></p><p>{item.detail}</p></div><span class="timeline-marker" aria-hidden="true"></span></article>)}</div><div class="leadership"><p class="section-overline">LEADERSHIP & COMMUNITY</p><div class="leadership-grid"><article><span>VOLUNTEER</span><h3>Co-organizer · TEDx NCIT</h3><p>Co-organised the TEDx event at Nepal College of Information Technology.</p></article><article><span>VOLUNTEER</span><h3>Director of Marketing & Communications · TEDx Kamal Pokhari</h3><p>Led the marketing and communications team.</p></article><article><span>COMMUNITY</span><h3>Contributor & Instructor · Nepal Open Source Klub</h3><p>Open-source contributions, workshops and junior-member code reviews.</p></article></div></div></div></section>
+<section class="content-section section-anchor" id="work"><div class="section-rail"><span class="section-kicker">SELECTED WORK</span><span class="section-rule"></span></div><div class="section-content"><div class="section-heading"><div><p class="section-overline">THINGS I’VE BUILT & EXPLORED</p><h2>A few things <em>in motion.</em></h2></div><span class="section-count">06 PROJECTS</span></div><div class="project-list">{projects.map(project=><article class="project-row"><div class="project-number">{project.number}</div><div class="project-main"><p class="project-kind">{project.kind}</p><h3>{project.name}</h3><p class="project-description">{project.description}</p><p class="project-stack">{project.stack}</p></div><a class="project-link" href={project.link} target="_blank" rel="noopener noreferrer"><span>{project.label}</span>↗</a></article>)}</div></div></section>
+<section class="content-section section-anchor" id="capabilities"><div class="section-rail"><span class="section-kicker">CAPABILITIES</span><span class="section-rule"></span></div><div class="section-content"><div class="section-heading"><div><p class="section-overline">TOOLS I REACH FOR</p><h2>What I <em>work with.</em></h2></div></div><div class="capability-grid"><article><span>01</span><h3>Languages</h3><p>Go · Python · Java · TypeScript · SQL · Bash</p></article><article><span>02</span><h3>Backend & APIs</h3><p>Spring Boot · Flask · FastAPI · REST APIs · HTTP/HTTPS · MCP · API integrations</p></article><article><span>03</span><h3>Data</h3><p>PostgreSQL · MySQL · Airflow · dbt · DuckDB</p></article><article><span>04</span><h3>Web</h3><p>React · Astro · HTML · CSS</p></article><article><span>05</span><h3>Systems & tools</h3><p>Linux · Bash · TCP sockets · POSIX threads · concurrency · Git/GitHub · Postman</p></article></div><p class="growth-note"><span>GROWING INTO</span> Product support engineering · Troubleshooting & incident triage · Research methods</p></div></section>
+<section class="content-section section-anchor" id="recognition"><div class="section-rail"><span class="section-kicker">RECOGNITION</span><span class="section-rule"></span></div><div class="section-content"><div class="section-heading"><div><p class="section-overline">MILESTONES</p><h2>A few things <em>that matter.</em></h2></div></div><div class="recognition-list"><article><span>01</span><div><h3>Second runner-up · NCIT Hackfest</h3><p>PulsePath, a team emergency-response coordination project.</p></div></article><article><span>02</span><div><h3>Full scholarship</h3><p>Bachelor of Software Engineering, NCIT · Pokhara University.</p></div></article><article><span>03</span><div><h3>School voting system</h3><p>Built and deployed an online school-captain voting system, replacing paper ballots.</p></div></article></div></div></section>
+<section class="content-section section-anchor" id="writing"><div class="section-rail"><span class="section-kicker">WRITING</span><span class="section-rule"></span></div><div class="section-content"><div class="section-heading"><div><p class="section-overline">LONG-FORM NOTES, WITH SOURCES</p><h2>Thinking out <em>loud.</em></h2></div><span class="section-count">05 NOTES</span></div><div class="writing-list">{writing.map((item,index)=><a class="writing-row" href={item.href}><span class="writing-index">{String(index+1).padStart(2,"0")}</span><div><span class="writing-category">{item.category}</span><h3>{item.title}</h3><p>{item.description}</p></div><span>↗</span></a>)}</div></div></section>
+<section class="contact-section section-anchor" id="contact"><div class="section-rail"><span class="section-kicker">CONTACT</span><span class="section-rule"></span></div><div class="section-content contact-grid"><div><p class="section-overline">HAVE SOMETHING IN MIND?</p><h2>Let’s talk about <em>the work.</em></h2><p class="contact-intro">Hiring for a software or product support engineering role, supervising research, or curious about something I wrote? Send a message and I’ll reply personally.</p><div class="contact-socials"><a href="https://github.com/dhunganaPradeep" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/thatguypradip" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://nexus402.dev" target="_blank" rel="noopener noreferrer">Nexus402 ↗</a><a href="mailto:dhungana.pradip188@gmail.com">Email ↗</a></div></div><div class="contact-form-wrap">{apiUrl&&siteKey?<form class="contact-form" id="contact-form" data-api={apiUrl} data-sitekey={siteKey}><label><span>WHAT’S THIS ABOUT?</span><select name="topic" required><option value="">Choose a topic</option><option>Research</option><option>A role</option><option>A project</option><option>Something else</option></select></label><div class="form-two"><label><span>YOUR NAME</span><input name="name" autocomplete="name" maxlength="100" required placeholder="Name"/></label><label><span>EMAIL ADDRESS</span><input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"/></label></div><label><span>ORGANISATION / UNIVERSITY <small>OPTIONAL</small></span><input name="organisation" maxlength="120" placeholder="Where are you writing from?"/></label><label><span>MESSAGE</span><textarea name="message" minlength="20" maxlength="1500" required placeholder="A little context helps."></textarea></label><div class="honeypot" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"/></label></div><div class="form-bottom"><div id="turnstile-widget" class="turnstile-widget"></div><button class="button-primary send-button" type="submit" disabled>Send message ↗</button></div><p class="form-status" id="form-status" role="status" aria-live="polite">Complete the security check to send your message.</p><p class="form-note">Your message is stored securely in Cloudflare D1. Please don’t include passwords, access tokens or sensitive personal information.</p></form>:<div class="form-unavailable"><span class="section-overline">DIRECT EMAIL IS AVAILABLE</span><h3>The secure contact form is being connected.</h3><p>In the meantime, send me a note directly and I’ll get back to you.</p><a href="mailto:dhungana.pradip188@gmail.com" class="button-primary">Email Pradip ↗</a></div>}</div></div></section>
+<footer class="page-footer"><a class="footer-brand" href="#top">Pradip Dhungana<span>.</span></a><span>MADE WITH CARE IN KATHMANDU, NEPAL</span><a href="#top">BACK TO TOP ↑</a><span>© {new Date().getFullYear()}</span></footer>
+</div>
 </SiteLayout>

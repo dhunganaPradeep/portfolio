@@ -5,6 +5,9 @@ workers_dev = true
 
 [vars]
 EXPECTED_HOSTNAME = "dhunganapradip.com.np"
-CONTACT_TO = "dhungana.pradip188@gmail.com"
-CONTACT_FROM = "contact@dhunganapradip.com.np"
-CONTACT_FROM_NAME = "Pradip Dhungana"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pradip-portfolio-contact"
+database_id = "REPLACE_WITH_DATABASE_ID"
+migrations_dir = "migrations"
