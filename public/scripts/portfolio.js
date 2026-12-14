@@ -1,23 +1,51 @@
 (() => {
 "use strict";
 const sidebar=document.querySelector("#sidebar"),toggle=document.querySelector("#sidebar-toggle"),links=[...document.querySelectorAll(".side-link")],sections=[...document.querySelectorAll(".section-anchor")],reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let frame=0;
 if(sidebar&&toggle){
  let saved=false;try{saved=localStorage.getItem("portfolio-sidebar-collapsed")==="true"}catch{}
  if(saved&&innerWidth>600){sidebar.classList.add("is-collapsed");document.body.classList.add("sidebar-collapsed");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Expand sidebar");toggle.title="Expand sidebar"}
  toggle.addEventListener("click",()=>{const collapsed=sidebar.classList.toggle("is-collapsed");document.body.classList.toggle("sidebar-collapsed",collapsed);toggle.setAttribute("aria-expanded",String(!collapsed));toggle.setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar");toggle.title=collapsed?"Expand sidebar":"Collapse sidebar";try{localStorage.setItem("portfolio-sidebar-collapsed",String(collapsed))}catch{}});
 }
-const stopScroll=()=>{if(frame)cancelAnimationFrame(frame);frame=0};
-function scrollToTarget(target){
- if(reduced){target.scrollIntoView({behavior:"auto",block:"start"});return}
- stopScroll();const start=window.scrollY,dest=Math.max(0,target.getBoundingClientRect().top+start-16),distance=dest-start,duration=Math.min(1350,Math.max(650,Math.abs(distance)*.42));let began=0;
- const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
- const step=now=>{if(!began)began=now;const p=Math.min(1,(now-began)/duration);window.scrollTo(0,start+distance*ease(p));if(p<1)frame=requestAnimationFrame(step);else frame=0};
- frame=requestAnimationFrame(step);
- window.addEventListener("wheel",stopScroll,{passive:true,once:true});window.addEventListener("touchstart",stopScroll,{passive:true,once:true});
+const setActiveLink=hash=>{
+ links.forEach(link=>{
+  const active=link.hash===hash;
+  link.classList.toggle("is-active",active);
+  if(active)link.setAttribute("aria-current","location");
+  else link.removeAttribute("aria-current");
+ });
+};
+if(document.body.classList.contains("is-article")){
+ setActiveLink("#writing");
+}else if(sections.length){
+ let activeQueued=false;
+ const updateActiveLink=()=>{
+  let active=sections[0];
+  const marker=Math.min(260,Math.max(110,innerHeight*.32));
+  for(const section of sections){
+   if(section.getBoundingClientRect().top<=marker)active=section;
+   else break;
+  }
+  setActiveLink("#"+(active.id==="top"?"profile":active.id));
+  activeQueued=false;
+ };
+ const queueActiveUpdate=()=>{
+  if(activeQueued)return;
+  activeQueued=true;
+  requestAnimationFrame(updateActiveLink);
+ };
+ addEventListener("scroll",queueActiveUpdate,{passive:true});
+ addEventListener("resize",queueActiveUpdate,{passive:true});
+ updateActiveLink();
 }
-document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("click",event=>{const hash=link.getAttribute("href"),target=hash&&document.querySelector(hash);if(!target)return;event.preventDefault();scrollToTarget(target);if(target.id)history.replaceState(null,"","#"+target.id)}));
-if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>{const active=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!active)return;links.forEach(link=>{const current=link.hash==="#"+active.target.id;link.classList.toggle("is-active",current);if(current)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current")})},{rootMargin:"-18% 0px -62% 0px",threshold:[0,.15,.35,.6]});sections.forEach(s=>observer.observe(s))}
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("click",event=>{
+ const hash=link.getAttribute("href");
+ const target=hash&&hash!=="#"?document.getElementById(hash.slice(1)):null;
+ if(!target)return;
+ event.preventDefault();
+ target.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+ history.replaceState(null,"","#"+target.id);
+ if(sections.length)setActiveLink("#"+(target.id==="top"?"profile":target.id));
+}));
 const progress=document.querySelector("#reading-progress-bar");
 if(progress){let queued=false;const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform="scaleX("+ (max>0?Math.min(1,Math.max(0,scrollY/max)):0) +")";queued=false};const queue=()=>{if(queued)return;queued=true;requestAnimationFrame(update)};addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue,{passive:true});update()}
 const form=document.querySelector("#contact-form");
@@ -36,9 +64,9 @@ if(window.matchMedia("(hover: hover) and (pointer: fine)").matches){
   if(!orbit)return;
   card.addEventListener("pointermove",event=>{
    const rect=card.getBoundingClientRect();
-   const radius=68;
-   const x=Math.max(radius,Math.min(rect.width-radius,event.clientX-rect.left));
-   const y=Math.max(radius,Math.min(rect.height-radius,event.clientY-rect.top));
+   if(event.pointerType!=="mouse")return;
+   const x=event.clientX-rect.left;
+   const y=event.clientY-rect.top;
    card.style.setProperty("--cursor-x",x+"px");
    card.style.setProperty("--cursor-y",y+"px");
    card.classList.add("is-pointer-active");
