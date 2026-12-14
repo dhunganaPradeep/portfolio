@@ -664,7 +664,7 @@ body:has(.article-body) .article-cover img{border-radius:0;object-fit:contain}
 }
 .timeline-item:hover .timeline-popover,
 .timeline-item.is-open .timeline-popover,
-.timeline-item:focus-visible .timeline-popover{
+.timeline-item:focus-visible:not(:hover) .timeline-popover{
  opacity:1;visibility:visible;pointer-events:auto;transform:none;
 }
 .timeline-item:focus-within .timeline-popover{opacity:0;visibility:hidden;pointer-events:none}
@@ -788,3 +788,7 @@ main textarea{
   font-size:1rem!important;line-height:1.78
  }
 }
+
+/* Keyboard disclosure is driven by Enter/Space .is-open; focus alone must not keep old panels open. */
+.timeline-item:focus-visible{outline:2px solid #ff9a76;outline-offset:4px}
+.timeline-item:focus-visible:not(.is-open):not(:hover) .timeline-popover{opacity:0;visibility:hidden;pointer-events:none}
