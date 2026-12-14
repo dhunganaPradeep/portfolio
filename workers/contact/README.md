@@ -31,9 +31,12 @@ Paste the secret when prompted.
 
 ## Deploy the Worker and apply D1 migrations
 
-Run this from the repository root:
+First update your local checkout so it includes the current `deploy:contact` script, then run this from the repository root:
 
+    git pull origin master
     npm run deploy:contact
+
+The script explicitly runs two operations in order: `wrangler d1 migrations apply ... --remote` and then `wrangler deploy`. If your terminal output shows only `wrangler deploy`, your local `package.json` is out of date; do not treat that as a completed migration.
 
 This command first applies pending migrations to the remote `pradip-portfolio-contact` database, then deploys the Worker. It is safe to re-run: Wrangler applies only migrations that have not already been applied.
 
