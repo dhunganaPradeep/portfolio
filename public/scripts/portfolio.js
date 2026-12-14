@@ -177,8 +177,14 @@ if(window.matchMedia("(hover: hover) and (pointer: fine)").matches){
   const orbit=card.querySelector(".tech-orbit");
   if(!orbit)return;
   card.addEventListener("pointermove",event=>{
-   const rect=card.getBoundingClientRect();
    if(event.pointerType!=="mouse")return;
+   if(event.target.closest(".tool-logo-row,.tool-logo")){
+    card.classList.remove("is-pointer-active");
+    card.style.removeProperty("--cursor-x");
+    card.style.removeProperty("--cursor-y");
+    return;
+   }
+   const rect=card.getBoundingClientRect();
    const x=event.clientX-rect.left;
    const y=event.clientY-rect.top;
    card.style.setProperty("--cursor-x",x+"px");

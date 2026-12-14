@@ -822,3 +822,73 @@ body:has(.article-body) .article-hero h1{font-size:clamp(2.75rem,5.2vw,4.9rem)}
  body:has(.article-body) .prose p,
  body:has(.article-body) .prose li{font-size:1.08rem!important;line-height:1.88}
 }
+
+
+/* Sidebar collapse tab: its left edge touches the sidebar's right divider and the rest protrudes outside. */
+@media(min-width:601px){
+ .sidebar-toggle{
+  position:fixed!important;top:25px!important;left:calc(var(--sidebar) - 1px)!important;
+  right:auto!important;bottom:auto!important;z-index:110!important;
+  display:grid!important;place-items:center;width:34px!important;height:38px!important;
+  margin:0!important;padding:0!important;border:1px solid #ff9a7688!important;
+  border-left:0!important;border-radius:0 11px 11px 0!important;
+  background:#25282e!important;color:var(--warm)!important;box-shadow:6px 5px 16px #0007!important;
+  transform:none!important;
+ }
+ body.sidebar-collapsed .sidebar-toggle{left:75px!important}
+ .sidebar-toggle:hover{transform:translateX(2px)!important}
+}
+@media(max-width:600px){
+ /* The mobile sidebar is a top rail; the bump hangs from its bottom edge at the far right. */
+ .sidebar-toggle{
+  position:fixed!important;top:63px!important;right:16px!important;left:auto!important;
+  bottom:auto!important;z-index:110!important;display:grid!important;place-items:center;
+  width:36px!important;height:25px!important;margin:0!important;padding:0!important;
+  border:1px solid #ff9a7688!important;border-top:0!important;
+  border-radius:0 0 10px 10px!important;background:#25282e!important;
+  color:var(--warm)!important;box-shadow:0 5px 14px #0007!important;transform:none!important;
+ }
+ .sidebar-toggle .icon{transform:rotate(-90deg)!important}
+ body.sidebar-collapsed .sidebar-toggle .icon{transform:rotate(90deg)!important}
+}
+
+/* Keep the hero's small bottom rail compact; it should not read as a second content panel. */
+.hero-bottomline{min-height:24px!important;height:24px!important;padding:4px 0 0!important;line-height:1.15!important;font-size:.56rem!important}
+@media(min-width:851px){.hero{min-height:680px;padding-bottom:29px}}
+@media(max-width:850px) and (min-width:601px){.hero{min-height:650px;padding-bottom:29px}}
+@media(max-width:600px){
+ .hero{min-height:calc(100svh - 64px);padding-bottom:30px}
+ .hero-bottomline{min-height:22px!important;height:22px!important;padding-top:3px!important;font-size:.52rem!important}
+}
+
+/* Topic selector: custom field treatment and arrow, retaining native select semantics. */
+.contact-form label:has(select[name="topic"]){position:relative}
+.contact-form label:has(select[name="topic"])::after{
+ content:"⌄";position:absolute;right:15px;bottom:10px;color:var(--warm);
+ font-size:1.2rem;line-height:1;pointer-events:none;
+}
+.contact-form select[name="topic"]{
+ appearance:none;-webkit-appearance:none;min-height:50px;
+ padding:12px 46px 12px 14px!important;border:1px solid #555b65!important;
+ border-radius:9px!important;background:#242830!important;color:var(--ink)!important;
+ font-size:1rem!important;font-weight:600!important;letter-spacing:.01em;
+ box-shadow:inset 0 1px 0 #ffffff08;cursor:pointer;
+ transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.contact-form select[name="topic"]:hover{border-color:var(--accent)!important;background:#292d35!important}
+.contact-form select[name="topic"]:focus-visible{outline:3px solid #ff784f28;outline-offset:2px;border-color:var(--accent)!important;box-shadow:0 0 0 4px #ff784f12}
+.contact-form select[name="topic"] option{background:#202329;color:#f2eee8}
+
+/* Brand colours are baked into the SVG URLs. Hover animates the image, not its box. */
+.tool-logo img,.orbit-item img{
+ filter:grayscale(1) saturate(.1) brightness(1.35)!important;opacity:.8;transform:scale(1);
+ transition:filter .2s ease,opacity .2s ease,transform .2s ease;
+}
+.tool-logo:hover img,.tool-logo:focus-visible img,.orbit-item:hover img,.orbit-item:focus-visible img{
+ filter:none!important;opacity:1;transform:scale(1.17);
+}
+.tool-logo:hover,.tool-logo:focus-visible,.orbit-item:hover,.orbit-item:focus-visible{
+ background:#ffffff07!important;border-color:transparent!important;box-shadow:none!important;
+}
+.capability-card .tool-logo-row .tool-logo{transition:none!important}
+.capability-card .tool-logo-row .tool-logo:hover{transform:none!important}

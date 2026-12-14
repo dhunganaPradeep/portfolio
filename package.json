@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:worker": "tsc --noEmit -p tsconfig.worker.json",
-    "deploy:contact": "wrangler deploy --config workers/contact/wrangler.toml"
+    "deploy:contact": "npx wrangler d1 migrations apply pradip-portfolio-contact --remote --config workers/contact/wrangler.toml && npx wrangler deploy --config workers/contact/wrangler.toml"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.6",

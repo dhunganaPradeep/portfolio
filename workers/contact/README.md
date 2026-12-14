@@ -29,11 +29,20 @@ Set the secret in the Worker (never in GitHub variables or frontend code):
 
 Paste the secret when prompted.
 
-## Deploy the Worker
+## Deploy the Worker and apply D1 migrations
 
-From workers/contact:
+Run this from the repository root:
 
+    npm run deploy:contact
+
+This command first applies pending migrations to the remote `pradip-portfolio-contact` database, then deploys the Worker. It is safe to re-run: Wrangler applies only migrations that have not already been applied.
+
+Equivalent commands from `workers/contact`:
+
+    npx wrangler d1 migrations apply pradip-portfolio-contact --remote --config wrangler.toml
     npx wrangler deploy --config wrangler.toml
+
+The D1 binding shown in deploy output confirms only that the Worker is connected to the database; it does not confirm that the `contact_messages` and `contact_rate_limits` tables have been created. The migration step is required before a form submission can be stored.
 
 Wrangler prints a workers.dev URL. The health endpoint is /healthz; the form endpoint is /api/contact.
 
