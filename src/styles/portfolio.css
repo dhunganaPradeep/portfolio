@@ -655,3 +655,87 @@ body:has(.article-body) .article-cover img{border-radius:0;object-fit:contain}
  .tool-logo-row{max-width:70%;gap:8px}
  .tool-logo{width:34px;height:34px}
 }
+
+
+/* Fix experience disclosure: the previous focused row must not stay open. */
+.timeline-item{cursor:pointer}
+.timeline-item .timeline-popover{
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateY(7px);
+}
+.timeline-item:hover .timeline-popover,
+.timeline-item.is-open .timeline-popover,
+.timeline-item:focus-visible .timeline-popover{
+ opacity:1;visibility:visible;pointer-events:auto;transform:none;
+}
+.timeline-item:focus-within .timeline-popover{opacity:0;visibility:hidden;pointer-events:none}
+.timeline-item.is-open:focus-within .timeline-popover{opacity:1;visibility:visible;pointer-events:auto}
+.timeline-item.is-open{z-index:12;background:#ff784f0a;border-color:#ff784f55}
+@media(max-width:600px){
+ .timeline-item .timeline-popover{
+  position:static;display:block;max-width:none;margin:0;padding:0;
+  border:0;box-shadow:none;max-height:0;overflow:hidden;
+  opacity:0;visibility:hidden;transform:none;
+  transition:max-height .24s ease,opacity .2s ease,margin .2s ease,padding .2s ease;
+ }
+ .timeline-item:hover .timeline-popover{opacity:0;visibility:hidden;max-height:0;margin:0;padding:0}
+ .timeline-item.is-open .timeline-popover{
+  max-height:220px;margin:9px 0 0;padding:12px 14px;
+  border:1px solid #ff784f55;border-radius:8px;
+  opacity:1;visibility:visible;pointer-events:auto;
+ }
+}
+
+/* Put the cursor at the exact centre of the orbit; avoid the old fixed top offset. */
+.capability-card{overflow:visible!important}
+.capability-card .tech-orbit{
+ position:absolute!important;
+ left:var(--cursor-x,50%)!important;
+ top:var(--cursor-y,50%)!important;
+ right:auto!important;
+ transform:translate(-50%,-50%)!important;
+}
+.capability-card.is-pointer-active .tech-orbit{opacity:1;visibility:visible}
+.capability-card .orbit-item img,.capability-card .tool-logo img{
+ display:block;width:24px;height:24px;object-fit:contain;
+ filter:brightness(1.18) saturate(1.08);
+}
+.capability-card .orbit-item{display:grid;place-items:center;width:40px;height:40px;min-width:40px;padding:7px;border-radius:50%}
+.capability-card .tool-logo{display:grid;place-items:center;width:39px;height:39px;padding:7px}
+
+/* Keep the complete pointer-driven orbit visible when the cursor nears card edges. */
+.capability-card .tech-orbit,.capability-card .orbit-track{pointer-events:none}
+.capability-card .orbit-track{animation:orbitRotate 13s linear infinite}
+
+/* Increase the actual reading scale throughout the portfolio, not just the page root. */
+body{font-size:18px;line-height:1.78}
+.side-link{font-size:1rem}
+.brand-name{font-size:1rem}
+.hero-summary,.profile-copy p,.timeline-place,.timeline-popover p,
+.project-description,.project-stack,.recognition-list article p,
+.writing-row p,.contact-intro,.contact-form input,.contact-form select,
+.contact-form textarea,.form-status,.form-note{
+ font-size:1.02rem;line-height:1.8;
+}
+.timeline-body h3,.project-main h3,.recognition-list h3,.writing-row h3,
+.leadership-grid h3{font-size:1.35rem;line-height:1.35}
+.section-heading h2,.profile-grid h2,.contact-grid h2{font-size:clamp(2.5rem,4.2vw,3.4rem)}
+.section-overline,.section-kicker,.section-count,.timeline-date,.project-kind,.project-stack,
+.writing-index,.writing-category,.hero-bottomline,.page-footer{font-size:.7rem}
+@media(max-width:600px){
+ body{font-size:16.5px}
+ .hero-summary,.profile-copy p,.timeline-place,.timeline-popover p,
+ .project-description,.recognition-list article p,.writing-row p,
+ .contact-intro,.contact-form input,.contact-form select,.contact-form textarea,
+ .form-status,.form-note{font-size:.98rem;line-height:1.75}
+}
+
+/* A slightly larger portrait frame; the source image itself is unchanged. */
+@media(min-width:601px){
+ .hero-aside .portrait-frame{width:350px;height:390px}
+}
+@media(max-width:600px){
+ .hero-aside{height:184px!important}
+ .hero-aside .portrait-frame{width:148px!important;height:168px!important}
+}
+
+/* Version-pinned Simple Icons images load from jsDelivr. */
