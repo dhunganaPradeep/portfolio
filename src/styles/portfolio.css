@@ -1002,3 +1002,22 @@ body:has(.article-body) .article-hero h1{font-size:clamp(2.75rem,5.2vw,4.9rem)}
  .toolkit-skill{min-height:34px;padding:6px 9px;font-size:.75rem}
  .toolkit-skill img{width:16px;height:16px}
 }
+
+
+/* Smooth sidebar expansion/collapse and a vertically stacked contact action. */
+.sidebar{transition:width .52s cubic-bezier(.22,1,.36,1),padding .52s cubic-bezier(.22,1,.36,1)}
+.page-shell{transition:margin-left .52s cubic-bezier(.22,1,.36,1),padding .52s cubic-bezier(.22,1,.36,1)}
+.sidebar-toggle{transition:left .52s cubic-bezier(.22,1,.36,1),opacity .24s ease,visibility .24s,color .2s,border-color .2s,background .2s}
+.send-button{display:block;width:100%;min-width:0;min-height:48px;margin-top:2px}
+.form-bottom{display:flex;justify-content:flex-start;align-items:center;min-height:0;margin-top:10px}
+.turnstile-widget{width:100%;min-height:0;height:auto;max-width:100%;overflow:visible;transform-origin:left top}
+.turnstile-widget iframe{max-width:100%}
+@media(max-width:600px){
+ .sidebar,.sidebar-toggle{transition:none}
+ .send-button{width:100%;min-height:46px}
+ .form-bottom{margin-top:8px}
+ .turnstile-widget{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .sidebar,.page-shell,.sidebar-toggle{transition:none!important}
+}
