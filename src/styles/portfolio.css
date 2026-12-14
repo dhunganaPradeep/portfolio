@@ -739,3 +739,52 @@ body{font-size:18px;line-height:1.78}
 }
 
 /* Version-pinned Simple Icons images load from jsDelivr. */
+
+
+/* Final readability and technology-logo contrast pass. */
+body{font-size:18px!important;line-height:1.78}
+main{font-size:1rem}
+main p:not(.section-overline):not(.section-kicker):not(.timeline-date):not(.project-kind):not(.project-stack),
+main li,
+main label,
+main input,
+main select,
+main textarea{
+ font-size:1rem;
+}
+.hero-summary,.profile-copy p,.timeline-popover p,.project-description,
+.recognition-list article p,.writing-row p,.contact-intro,
+.contact-form input,.contact-form select,.contact-form textarea,
+.form-status,.form-note{font-size:1.04rem!important;line-height:1.82}
+.timeline-body h3,.leadership-grid h3,.project-main h3,
+.recognition-list h3,.writing-row h3{font-size:1.4rem}
+.side-link{font-size:1rem}
+.section-overline,.section-kicker,.section-count,.timeline-date,
+.project-kind,.writing-index,.writing-category,.hero-bottomline,.page-footer{
+ font-size:.72rem;
+}
+.orbit-item img,.tool-logo img{
+ filter:brightness(0) invert(1)!important;
+ opacity:.94;
+}
+.orbit-item,.tool-logo{background:#30343c!important;border-color:#ffffff24}
+.orbit-item img{width:25px!important;height:25px!important}
+.tool-logo img{width:25px!important;height:25px!important}
+.capability-card .tech-orbit{
+ width:148px;height:148px;
+ margin:0;
+ transition:opacity .14s ease,visibility .14s ease;
+}
+.capability-card .orbit-ring{inset:17px}
+.capability-card .orbit-item{width:41px;height:41px;min-width:41px}
+.capability-card.is-pointer-active .tech-orbit{opacity:1;visibility:visible}
+.capability-card .tool-logo-row{max-width:78%;gap:10px}
+@media(max-width:600px){
+ body{font-size:16.5px!important}
+ main p:not(.section-overline):not(.section-kicker):not(.timeline-date):not(.project-kind):not(.project-stack),
+ main li,main label{font-size:.98rem}
+ .hero-summary,.profile-copy p,.timeline-popover p,.project-description,
+ .recognition-list article p,.writing-row p,.contact-intro,.form-status,.form-note{
+  font-size:1rem!important;line-height:1.78
+ }
+}
