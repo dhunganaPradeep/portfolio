@@ -792,3 +792,33 @@ main textarea{
 /* Keyboard disclosure is driven by Enter/Space .is-open; focus alone must not keep old panels open. */
 .timeline-item:focus-visible{outline:2px solid #ff9a76;outline-offset:4px}
 .timeline-item:focus-visible:not(.is-open):not(:hover) .timeline-popover{opacity:0;visibility:hidden;pointer-events:none}
+
+
+/* Make body copy genuinely larger across homepage sections and long-form articles. */
+body{font-size:18.5px!important;line-height:1.8}
+main p:not(.section-overline):not(.section-kicker):not(.timeline-date):not(.project-kind):not(.project-stack):not(.article-meta),
+main li{font-size:1.1rem;line-height:1.82}
+.hero-summary,.profile-copy p,.timeline-popover p,.project-description,
+.recognition-list article p,.writing-row p,.contact-intro,
+.contact-form input,.contact-form select,.contact-form textarea,
+.form-status,.form-note{font-size:1.1rem!important;line-height:1.82}
+.timeline-body h3,.leadership-grid h3,.project-main h3,
+.recognition-list h3,.writing-row h3{font-size:1.45rem}
+.side-link{font-size:1.05rem}
+body:has(.article-body) .prose,
+body:has(.article-body) .prose p,
+body:has(.article-body) .prose li{font-size:1.2rem!important;line-height:1.95}
+body:has(.article-body) .prose h2{font-size:clamp(1.9rem,3vw,2.4rem)}
+body:has(.article-body) .article-hero h1{font-size:clamp(2.75rem,5.2vw,4.9rem)}
+@media(max-width:600px){
+ body{font-size:17px!important}
+ main p:not(.section-overline):not(.section-kicker):not(.timeline-date):not(.project-kind):not(.project-stack):not(.article-meta),
+ main li{font-size:1.03rem;line-height:1.78}
+ .hero-summary,.profile-copy p,.timeline-popover p,.project-description,
+ .recognition-list article p,.writing-row p,.contact-intro,.form-status,.form-note{
+  font-size:1.03rem!important;line-height:1.78
+ }
+ body:has(.article-body) .prose,
+ body:has(.article-body) .prose p,
+ body:has(.article-body) .prose li{font-size:1.08rem!important;line-height:1.88}
+}
