@@ -892,3 +892,80 @@ body:has(.article-body) .article-hero h1{font-size:clamp(2.75rem,5.2vw,4.9rem)}
 }
 .capability-card .tool-logo-row .tool-logo{transition:none!important}
 .capability-card .tool-logo-row .tool-logo:hover{transform:none!important}
+
+
+/* Mobile is a single-page portfolio: remove the desktop section rail entirely. */
+@media(max-width:600px){
+ .sidebar{display:none!important}
+ .sidebar-toggle{display:none!important}
+ body{--sidebar:0px!important}
+ main{margin-left:0!important;width:100%!important}
+ .mobile-footer{display:none!important}
+}
+
+/* Hero scroll cue replaces the old two-label footer rail and its divider. */
+.hero-bottomline{
+ position:absolute!important;left:50%!important;right:auto!important;bottom:20px!important;
+ width:auto!important;height:auto!important;min-height:0!important;padding:0!important;
+ transform:translateX(-50%);display:flex!important;align-items:center;justify-content:center;
+ border:0!important;background:transparent!important;
+}
+.hero-bottomline span:first-child{display:none!important}
+.hero-bottomline span:last-child{
+ display:flex;flex-direction:column;align-items:center;gap:7px;
+ color:var(--muted);font-size:.68rem!important;letter-spacing:.16em;
+}
+.hero-bottomline span:last-child::after{
+ content:"";display:block;width:17px;height:26px;border:1.5px solid currentColor;
+ border-radius:12px;position:relative;opacity:.85;
+ background:radial-gradient(circle at 50% 6px,var(--warm) 1.5px,transparent 2px);
+ animation:mouse-scroll 1.35s ease-in-out infinite;
+}
+@keyframes mouse-scroll{
+ 0%,100%{transform:translateY(0);background-position:0 0}
+ 55%{transform:translateY(4px);background-position:0 7px}
+}
+@media(prefers-reduced-motion:reduce){.hero-bottomline span:last-child::after{animation:none}}
+@media(max-width:600px){.hero-bottomline{bottom:15px!important}}
+
+/* Compact, balanced capability cards, especially on narrow screens. */
+.capability-grid{align-items:stretch}
+.capability-card{min-width:0;padding:clamp(16px,2vw,24px)!important}
+.capability-card h3{margin:12px 0 8px!important}
+.capability-card .tool-logo-row{max-width:100%!important;gap:8px!important;margin-top:10px!important}
+.capability-card .tool-logo{width:34px!important;height:34px!important;padding:6px!important}
+.capability-card .tool-logo img{width:21px!important;height:21px!important}
+@media(max-width:760px){
+ .capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .capability-card{padding:15px!important;min-height:160px}
+ .capability-card .capability-number{font-size:.65rem}
+ .capability-card .tech-orbit{width:94px!important;height:94px!important;opacity:.75}
+ .capability-card .orbit-item{width:30px!important;height:30px!important;min-width:30px!important;padding:5px!important}
+ .capability-card .orbit-item img{width:18px!important;height:18px!important}
+}
+@media(max-width:420px){
+ .capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .capability-card{padding:12px!important;min-height:148px}
+ .capability-card h3{font-size:1.02rem!important}
+ .capability-card .tool-logo-row{gap:6px!important}
+ .capability-card .tool-logo{width:30px!important;height:30px!important}
+}
+
+/* Center the topic-select chevron within the field's right-side inset. */
+.contact-form label:has(select[name="topic"])::after{
+ right:18px!important;bottom:0!important;top:auto!important;
+ transform:translateY(-50%);line-height:1!important;
+}
+.contact-form label:has(select[name="topic"]){display:block}
+.contact-form label:has(select[name="topic"])::after{bottom:15px!important}
+
+
+.article-home-link{
+ display:inline-flex;align-items:center;gap:9px;margin:0 clamp(30px,5vw,88px) 54px;
+ padding:10px 15px;border:1px solid var(--line);border-radius:8px;
+ color:var(--ink);background:var(--panel);font-size:.92rem;text-decoration:none;
+ transition:border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.article-home-link:hover{border-color:var(--accent);color:var(--warm);transform:translateX(-2px)}
+@media(max-width:760px){.article-home-link{margin:0 24px 38px}}
+@media(max-width:480px){.article-home-link{margin:0 18px 30px}}
