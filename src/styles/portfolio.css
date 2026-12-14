@@ -557,3 +557,101 @@ body:has(.article-body) .prose .article-photo-grid{max-width:100%}
  .article-photo-grid{grid-template-columns:1fr;gap:14px}
  .article-photo-card img{aspect-ratio:16/10}
 }
+
+
+/* 2026 final polish: readable type, external sidebar tab and logo-only technology marks. */
+body{font-size:17px;line-height:1.76}
+.section-overline{font-size:.72rem}
+.section-kicker{font-size:.68rem}
+.section-content h2{font-size:clamp(2rem,3.2vw,2.7rem);line-height:1.16}
+.profile-copy p,.timeline-item p,.project-description,.writing-row p,.contact-intro{font-size:1.02rem;line-height:1.82}
+.side-link{font-size:.94rem;min-height:46px}
+.brand-name{font-size:.94rem}
+.hero-summary{font-size:clamp(1.12rem,1.4vw,1.28rem);line-height:1.85}
+.capability-card p{font-size:.95rem!important}
+
+/* The toggle is a separate fixed control, protruding beside the PD brand mark. */
+.sidebar-toggle{
+ position:fixed!important;z-index:45!important;top:28px!important;left:calc(var(--sidebar) - 16px)!important;right:auto!important;bottom:auto!important;
+ width:34px;height:38px;border:1px solid #ff9a767d!important;border-left:0!important;border-radius:0 12px 12px 0!important;
+ background:#25282e!important;color:var(--warm)!important;box-shadow:5px 5px 18px #0007!important;
+}
+body.sidebar-collapsed .sidebar-toggle{left:60px!important}
+.sidebar-toggle:hover{transform:translateX(2px);color:#fff!important}
+.sidebar.is-collapsed .sidebar-toggle{order:initial!important}
+.sidebar.is-collapsed .sidebar-toggle .icon{transform:none!important}
+@media(max-width:600px){
+ .sidebar-toggle{top:18px!important;left:calc(100% - 48px)!important;right:auto!important;width:34px;height:34px;border-left:1px solid #ff9a767d!important;border-radius:10px!important}
+ body.sidebar-collapsed .sidebar-toggle{left:calc(100% - 48px)!important}
+}
+
+/* Technology cards use actual brand marks, not abbreviated tool names. */
+.tech-orbit{width:142px;height:142px;right:22px;top:20px}
+.orbit-item{width:42px;height:42px;min-width:42px;height:42px;padding:8px;border-radius:50%;background:#272b32;border-color:#ffffff24}
+.orbit-item img{display:block;width:24px;height:24px;object-fit:contain}
+.orbit-item[title="Go"] img,.orbit-item[title="Python"] img,.orbit-item[title="Java"] img,.orbit-item[title="Spring"] img,.orbit-item[title="Flask"] img,.orbit-item[title="FastAPI"] img,.orbit-item[title="Postgres"] img,.orbit-item[title="MySQL"] img,.orbit-item[title="dbt"] img,.orbit-item[title="React"] img,.orbit-item[title="Astro"] img,.orbit-item[title="CSS"] img,.orbit-item[title="Linux"] img,.orbit-item[title="Git"] img,.orbit-item[title="HTTP"] img{filter:brightness(1.15)}
+.tool-logo-row{position:relative;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:15px;max-width:75%}
+.tool-logo{display:grid;place-items:center;width:38px;height:38px;padding:7px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff07;transition:transform .2s ease,background .2s ease}
+.tool-logo img{display:block;width:24px;height:24px;object-fit:contain}
+.capability-card:hover .tool-logo,.capability-card:focus-visible .tool-logo{background:#ffffff0c}
+.capability-card:hover .tool-logo:hover{transform:translateY(-3px) scale(1.08)}
+.capability-card p{display:none!important}
+
+/* Wider, unboxed long-form articles. */
+body:has(.article-body) main{width:auto;max-width:none;padding-inline:clamp(30px,5vw,88px)}
+body:has(.article-body) .article-hero,body:has(.article-body) .article-body{width:min(1320px,100%);max-width:1320px;margin-inline:auto}
+body:has(.article-body) .article-hero h1{max-width:1180px;font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.08;letter-spacing:-.045em}
+body:has(.article-body) .article-hero .dek{max-width:1080px;font-size:clamp(1.12rem,1.7vw,1.3rem);line-height:1.75}
+body:has(.article-body) .article-body{margin-top:40px;margin-bottom:110px}
+body:has(.article-body) .prose{width:100%;max-width:1120px;margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:1.14rem;line-height:1.95}
+body:has(.article-body) .prose p,body:has(.article-body) .prose li{font-size:1.12rem;line-height:1.95}
+body:has(.article-body) .prose h2{margin-top:2.4em;font-size:clamp(1.7rem,2.7vw,2.25rem);line-height:1.25}
+body:has(.article-body) .prose h3{font-size:1.45rem;line-height:1.3}
+body:has(.article-body) .article-cover{border:0;border-radius:0;background:transparent;overflow:visible}
+body:has(.article-body) .article-cover img{border-radius:0;object-fit:contain}
+
+/* Nepal-specific photography: one wide image above two equal images, no cards or borders. */
+.article-photo-grid{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:22px 2%;width:100%;margin:46px 0 52px}
+.article-photo-card{flex:0 0 49%;width:49%;min-width:0;margin:0;padding:0;overflow:visible;border:0;border-radius:0;background:transparent}
+.article-photo-card:first-child{flex-basis:72%;width:72%;margin:0 auto 8px}
+.article-photo-card>a{display:block;overflow:hidden;background:transparent;cursor:zoom-in}
+.article-photo-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:0;border-radius:0;transition:transform .35s cubic-bezier(.2,.75,.25,1),filter .35s}
+.article-photo-card:first-child img{aspect-ratio:16/9}
+.article-photo-card>a:hover img,.article-photo-card>a:focus-visible img{transform:scale(1.035);filter:saturate(1.06)}
+.article-photo-card figcaption{padding:9px 0 0;color:var(--muted);font-size:.76rem;line-height:1.6}
+.article-photo-card figcaption a{color:var(--warm);text-decoration:underline;text-underline-offset:3px}
+.article-photo-note{flex:0 0 100%;margin:0;color:var(--subtle);font-size:.8rem;line-height:1.6}
+
+/* Accessible full-size photo viewer and brief success confirmation. */
+.photo-lightbox,.contact-success-dialog{position:fixed;max-width:min(94vw,1200px);max-height:92vh;padding:0;border:1px solid #ffffff24;border-radius:14px;background:#15171b;color:var(--ink);box-shadow:0 24px 90px #000b}
+.photo-lightbox::backdrop,.contact-success-dialog::backdrop{background:#08090bdc;backdrop-filter:blur(7px)}
+.photo-lightbox{width:min(94vw,1200px);overflow:visible}
+.photo-lightbox img{display:block;width:100%;max-height:82vh;object-fit:contain;border-radius:14px}
+.lightbox-close{position:absolute;top:-15px;right:-15px;width:40px;height:40px;border:1px solid #ffffff38;border-radius:50%;background:#25282e;color:white;font-size:1.6rem;cursor:pointer}
+.lightbox-caption{padding:10px 14px;margin:0;color:var(--muted);font-size:.8rem}
+.contact-success-dialog{width:min(92vw,440px);padding:36px 32px;text-align:center;overflow:hidden}
+.contact-success-dialog h3{margin:10px 0;font:700 1.6rem var(--display)}
+.contact-success-dialog p{margin:0;color:var(--soft);font-size:1rem;line-height:1.7}
+.success-sparkle{color:var(--accent);font-size:2.2rem;animation:success-pop .6s ease both}
+@keyframes success-pop{from{opacity:0;transform:scale(.4) rotate(-35deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.contact-form.is-sending{opacity:.78}
+.contact-form.is-sending .form-status{color:var(--warm)}
+.contact-form input:disabled,.contact-form select:disabled,.contact-form textarea:disabled{opacity:.6;cursor:wait}
+@media(max-width:760px){
+ body:has(.article-body) main{padding-inline:24px}
+ body:has(.article-body) .article-hero,body:has(.article-body) .article-body{width:100%}
+ body:has(.article-body) .prose{max-width:100%}
+ .article-photo-grid{gap:18px 3%}
+ .article-photo-card{flex-basis:48.5%;width:48.5%}
+ .article-photo-card:first-child{flex-basis:88%;width:88%}
+}
+@media(max-width:480px){
+ body{font-size:16px}
+ body:has(.article-body) main{padding-inline:18px}
+ body:has(.article-body) .article-hero h1{font-size:2.25rem}
+ body:has(.article-body) .prose,body:has(.article-body) .prose p,body:has(.article-body) .prose li{font-size:1.03rem}
+ .article-photo-card,.article-photo-card:first-child{flex-basis:100%;width:100%}
+ .article-photo-card:first-child img,.article-photo-card img{aspect-ratio:16/10}
+ .tool-logo-row{max-width:70%;gap:8px}
+ .tool-logo{width:34px;height:34px}
+}
