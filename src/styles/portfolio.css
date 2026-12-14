@@ -892,3 +892,23 @@ body:has(.article-body) .article-hero h1{font-size:clamp(2.75rem,5.2vw,4.9rem)}
 }
 .capability-card .tool-logo-row .tool-logo{transition:none!important}
 .capability-card .tool-logo-row .tool-logo:hover{transform:none!important}
+
+
+/* Show the external sidebar handle only while the sidebar area is being used. */
+@media (hover:hover) and (pointer:fine) and (min-width:601px){
+ .sidebar-toggle{opacity:0!important;pointer-events:none!important;transition:opacity .16s ease,transform .16s ease!important}
+ .sidebar:hover + .sidebar-toggle,
+ .sidebar:focus-within + .sidebar-toggle,
+ .sidebar-toggle:hover,
+ .sidebar-toggle:focus-visible{opacity:1!important;pointer-events:auto!important}
+}
+
+/* Centre both hero footer labels vertically and within their own half of the rail. */
+.hero-bottomline{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ min-height:32px!important;height:32px!important;padding:0!important;line-height:1.15!important;
+}
+.hero-bottomline span{display:flex;flex:1;align-items:center;justify-content:center;text-align:center}
+@media(max-width:600px){
+ .hero-bottomline{min-height:28px!important;height:28px!important}
+}
