@@ -438,3 +438,122 @@ body.sidebar-collapsed .page-shell{width:min(1440px,calc(100% - 76px));margin-le
 /* The orbital centre follows the real pointer; leave room for the full tool ring. */
 .capability-card{overflow:visible}
 .capability-card.is-pointer-active{z-index:4}
+
+
+/* Contact topic selector: native semantics, custom visual treatment. */
+.contact-form select{
+ appearance:none;
+ -webkit-appearance:none;
+ min-height:48px;
+ padding:12px 42px 12px 14px!important;
+ border:1px solid #4a4e57!important;
+ border-radius:9px!important;
+ color:var(--ink);
+ background-color:#202329!important;
+ background-image:
+  linear-gradient(45deg,transparent 50%,#ffb18f 50%),
+  linear-gradient(135deg,#ffb18f 50%,transparent 50%),
+  linear-gradient(to right,#454952,#454952);
+ background-position:
+  calc(100% - 18px) 20px,
+  calc(100% - 13px) 20px,
+  calc(100% - 38px) 9px;
+ background-size:5px 5px,5px 5px,1px 30px;
+ background-repeat:no-repeat;
+ cursor:pointer;
+ font-size:.88rem!important;
+ font-weight:600!important;
+ letter-spacing:.01em;
+ box-shadow:inset 0 1px 0 #ffffff08;
+ transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+.contact-form select:hover{border-color:#ff9a76!important;background-color:#25282e!important}
+.contact-form select:focus-visible{
+ border-color:var(--accent)!important;
+ outline:3px solid #ff784f24;
+ outline-offset:2px;
+ box-shadow:0 0 0 4px #ff784f14;
+}
+.contact-form select:invalid{color:#aaa39a}
+.contact-form select option{color:#f2eee8;background:#202329}
+.contact-form select option:disabled{color:#817b75}
+
+/* The collapse control protrudes from the sidebar edge like a small attached tab. */
+@media(min-width:601px){
+ .sidebar{overflow:visible}
+ .sidebar .sidebar-top{position:relative;overflow:visible}
+ .sidebar .sidebar-toggle{
+  position:absolute!important;
+  top:28px!important;right:-18px!important;left:auto!important;bottom:auto!important;
+  width:36px;height:42px;margin:0;
+  border:1px solid #ff784f78;border-left:0;
+  border-radius:0 13px 13px 0;
+  background:#282b31;
+  box-shadow:5px 5px 14px #0006;
+  z-index:70;
+ }
+ .sidebar.is-collapsed .sidebar-toggle{top:28px!important;right:-18px!important}
+}
+@media(max-width:600px){
+ .sidebar{overflow:visible}
+ .sidebar .sidebar-top{position:relative!important;overflow:visible;padding-right:58px!important}
+ .sidebar .sidebar-toggle{
+  position:absolute!important;
+  inset:auto 16px -25px auto!important;
+  transform:none!important;
+  width:44px;height:32px;margin:0;
+  border:1px solid #ff784f78;border-top:0;
+  border-radius:0 0 12px 12px;
+  background:#282b31;
+  box-shadow:0 5px 14px #0006;
+  z-index:70;
+ }
+ .sidebar .sidebar-toggle .icon{transform:rotate(-90deg)}
+ .sidebar.is-collapsed .sidebar-toggle .icon{transform:rotate(90deg)}
+}
+
+/* Real classroom photography, credited at the point of use. */
+.article-photo-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+ width:100%;
+ margin:30px 0 38px;
+}
+.article-photo-card{
+ min-width:0;
+ margin:0;
+ overflow:hidden;
+ border:1px solid #ffffff18;
+ border-radius:10px;
+ background:#202329;
+}
+.article-photo-card img{
+ display:block;
+ width:100%;
+ aspect-ratio:4/3;
+ object-fit:cover;
+}
+.article-photo-card figcaption{
+ padding:10px 11px 12px;
+ color:var(--muted);
+ font-size:.68rem;
+ line-height:1.55;
+}
+.article-photo-card figcaption strong{color:var(--soft);font-weight:600}
+.article-photo-card a{color:var(--warm);text-decoration:underline;text-decoration-color:#ffb18f66;text-underline-offset:2px}
+.article-photo-note{
+ grid-column:1/-1;
+ margin:0;
+ color:var(--subtle);
+ font-size:.65rem;
+ line-height:1.6;
+}
+.article-cover{aspect-ratio:2/1}
+.article-cover img{object-fit:contain}
+body:has(.article-body) .prose .article-photo-grid{max-width:100%}
+@media(max-width:760px){.article-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){
+ .article-photo-grid{grid-template-columns:1fr;gap:14px}
+ .article-photo-card img{aspect-ratio:16/10}
+}
