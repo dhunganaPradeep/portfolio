@@ -46,33 +46,106 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("c
  history.replaceState(null,"","#"+target.id);
  if(sections.length)setActiveLink("#"+(target.id==="top"?"profile":target.id));
 }));
+
+const experienceItems=[...document.querySelectorAll("[data-experience-item]")];
+const setExperienceOpen=(item,open)=>{
+ experienceItems.forEach(other=>{
+  const active=other===item&&open;
+  other.classList.toggle("is-open",active);
+  other.setAttribute("aria-expanded",String(active));
+  const detail=other.querySelector(".timeline-popover");
+  detail?.setAttribute("aria-hidden",String(!active&&!other.matches(":hover")&&!other.matches(":focus-visible")));
+ });
+};
+experienceItems.forEach(item=>{
+ item.addEventListener("click",event=>{
+  if(event.target.closest("a,button,input,textarea,select"))return;
+  const open=!item.classList.contains("is-open");
+  setExperienceOpen(item,open);
+ });
+ item.addEventListener("keydown",event=>{
+  if(event.key!=="Enter"&&event.key!==" ")return;
+  event.preventDefault();
+  setExperienceOpen(item,!item.classList.contains("is-open"));
+ });
+ item.addEventListener("pointerenter",event=>{
+  if(event.pointerType!=="mouse")return;
+  // Hovering a new role takes over the single disclosure; clear any prior click or keyboard focus.
+  experienceItems.forEach(other=>{
+   if(other===item)return;
+   other.classList.remove("is-open");
+   other.setAttribute("aria-expanded","false");
+   if(other===document.activeElement)other.blur();
+   other.querySelector(".timeline-popover")?.setAttribute("aria-hidden","true");
+  });
+ });
+});
+
 const progress=document.querySelector("#reading-progress-bar");
 if(progress){let queued=false;const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform="scaleX("+ (max>0?Math.min(1,Math.max(0,scrollY/max)):0) +")";queued=false};const queue=()=>{if(queued)return;queued=true;requestAnimationFrame(update)};addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue,{passive:true});update()}
 const form=document.querySelector("#contact-form");
 if(form){
  const submit=form.querySelector('button[type="submit"]'),status=document.querySelector("#form-status"),widget=document.querySelector("#turnstile-widget"),script=document.querySelector('script[src*="challenges.cloudflare.com"]'),siteKey=form.dataset.sitekey||"",successDialog=document.querySelector("#contact-success");
- let token="",widgetId=null,sending=false,successTimer=null;
- const fields=[...form.querySelectorAll("input,select,textarea")].filter(field=>field!==submit);
- const lock=locked=>{sending=locked;fields.forEach(field=>field.disabled=locked);if(widget)widget.style.pointerEvents=locked?"none":"";submit.disabled=locked||!token||!siteKey;submit.textContent=locked?"Sending…":"Send message ↗";form.classList.toggle("is-sending",locked)};
- if(!siteKey){status.textContent="Secure sending is not configured yet. The public Turnstile site key must be added to the site build settings.";submit.disabled=true}
- const resetChallenge=()=>{token="";if(window.turnstile&&widgetId!==null){try{window.turnstile.reset(widgetId)}catch{}}submit.disabled=true};
- const render=()=>{if(!siteKey||!window.turnstile||!widget||widgetId!==null)return;widgetId=window.turnstile.render(widget,{sitekey:siteKey,action:"contact",theme:"dark",callback:value=>{token=value;if(!sending){submit.disabled=false;status.textContent="Security check complete. Your message is ready to send."}},"expired-callback":()=>{resetChallenge();status.textContent="Security check expired. Please complete it again."},"error-callback":()=>{resetChallenge();status.textContent="Security verification is unavailable. Please try again."}})};
- if(window.turnstile)render();else script?.addEventListener("load",render,{once:true});
+ let token="",widgetId=null,sending=false,successTimer=null,lastError="";
+ const fields=[...form.querySelectorAll("input,select,textarea")];
+ const lock=locked=>{
+  sending=locked;fields.forEach(field=>field.disabled=locked);
+  if(widget)widget.style.pointerEvents=locked?"none":"";
+  submit.disabled=locked||!token||!siteKey;
+  submit.textContent=locked?"Sending securely…":"Send message ↗";
+  form.classList.toggle("is-sending",locked);
+ };
+ if(!siteKey){status.textContent="Secure sending is not configured. The public Turnstile site key is missing from this build.";submit.disabled=true}
+ const resetChallenge=()=>{
+  token="";
+  if(window.turnstile&&widgetId!==null){try{window.turnstile.reset(widgetId)}catch{}}
+  submit.disabled=true;
+ };
+ const render=()=>{
+  if(!siteKey||!window.turnstile||!widget||widgetId!==null)return;
+  widgetId=window.turnstile.render(widget,{
+   sitekey:siteKey,action:"contact",theme:"dark",
+   callback:value=>{
+    token=value;
+    if(!sending){submit.disabled=false;status.textContent=lastError?lastError+" A fresh security token is ready; click Send message to retry.":"Security check complete. Your message is ready to send."}
+   },
+   "expired-callback":()=>{resetChallenge();status.textContent="Security check expired. Please complete it again."},
+   "error-callback":()=>{resetChallenge();status.textContent="Cloudflare security verification could not load. Check the Turnstile widget and try again."}
+  });
+ };
+ if(window.turnstile)render();else if(script)script.addEventListener("load",render,{once:true});
  form.addEventListener("submit",async event=>{
   event.preventDefault();
   if(sending)return;
   if(!form.reportValidity())return;
-  if(!token||!siteKey){status.textContent="Please complete the security check before sending.";return}
-  const data=new FormData(form),payload={topic:String(data.get("topic")||""),name:String(data.get("name")||""),email:String(data.get("email")||""),organisation:String(data.get("organisation")||""),message:String(data.get("message")||""),website:String(data.get("website")||""),turnstileToken:token};
-  lock(true);status.textContent="Sending your message securely…";
+  if(!token||!siteKey){status.textContent="Please complete the Cloudflare security check before sending.";return}
+  const data=new FormData(form),payload={
+   topic:String(data.get("topic")||""),name:String(data.get("name")||""),
+   email:String(data.get("email")||""),organisation:String(data.get("organisation")||""),
+   message:String(data.get("message")||""),website:String(data.get("website")||""),
+   turnstileToken:token
+  };
+  lock(true);status.textContent="Sending your message securely…";lastError="";
   try{
    const response=await fetch(form.dataset.api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
    const result=await response.json().catch(()=>({}));
-   if(!response.ok||result.ok!==true)throw new Error(result.error||"Message could not be saved. Please try again or email me directly.");
-   form.reset();status.textContent="Message sent successfully.";resetChallenge();
-   if(successDialog){if(successTimer)clearTimeout(successTimer);if(!successDialog.open)successDialog.showModal();successTimer=setTimeout(()=>{if(successDialog.open)successDialog.close()},2600)}
-  }catch(error){status.textContent=error instanceof Error?error.message:"Something went wrong. Please email me directly.";resetChallenge()}
-  finally{lock(false);submit.disabled=!token||!siteKey}
+   if(!response.ok||result.ok!==true){
+    const code=result.code?(" ["+result.code+"]"):"";
+    throw new Error((result.error||"The message could not be saved. Please email me directly.")+code);
+   }
+   form.reset();status.textContent="Message sent successfully.";lastError="";resetChallenge();
+   if(successDialog){
+    if(successTimer)clearTimeout(successTimer);
+    if(!successDialog.open)successDialog.showModal();
+    successTimer=setTimeout(()=>{if(successDialog.open)successDialog.close()},2600);
+   }
+  }catch(error){
+   lastError=error instanceof Error?error.message:"Something went wrong while sending.";
+   status.textContent=lastError+" Complete the security check again before retrying.";
+   resetChallenge();
+  }finally{
+   lock(false);submit.disabled=!token||!siteKey;
+  }
  });
  successDialog?.querySelector(".success-close")?.addEventListener("click",()=>successDialog.close());
  successDialog?.addEventListener("click",event=>{if(event.target===successDialog)successDialog.close()});
@@ -88,6 +161,15 @@ if(lightbox){
  close?.addEventListener("click",()=>lightbox.close());
  lightbox.addEventListener("click",event=>{if(event.target===lightbox)lightbox.close()});
 }
+
+
+document.querySelectorAll(".tool-logo img,.orbit-item img").forEach(img=>{
+ img.addEventListener("error",()=>{
+  const fallback=img.dataset.fallback;
+  if(fallback&&!img.dataset.fallbackUsed){img.dataset.fallbackUsed="1";img.src=fallback}
+  else{img.closest(".tool-logo,.orbit-item")?.classList.add("logo-unavailable")}
+ },{once:true});
+});
 
 const capabilityCards=[...document.querySelectorAll(".capability-card")];
 if(window.matchMedia("(hover: hover) and (pointer: fine)").matches){
