@@ -381,3 +381,60 @@ body.sidebar-collapsed .page-shell{width:min(1440px,calc(100% - 76px));margin-le
  .hero-aside .portrait-frame img{opacity:1;filter:saturate(1)}
  .hero-aside .orbit,.hero-aside .hero-aside-note{display:none}
 }
+
+
+/* Keep the collapse control attached to the sidebar edge, clear of the brand. */
+@media(min-width:601px){
+ .sidebar{overflow:visible}
+ .sidebar-top{position:relative}
+ .sidebar .sidebar-toggle{
+  position:absolute;top:26px;right:-15px;z-index:36;
+  width:30px;height:34px;border-radius:0 10px 10px 0;
+  border-left:0;background:#282b31;box-shadow:5px 4px 14px #0005;
+ }
+ .sidebar.is-collapsed .sidebar-toggle{position:absolute;top:26px;right:-15px}
+}
+
+/* The mobile control is a small tab on the sidebar edge, not over the name. */
+@media(max-width:600px){
+ .sidebar{width:100%;overflow:visible}
+ .sidebar .sidebar-top{
+  position:relative!important;width:100%;min-width:0;
+  padding:0 54px 0 6px!important;
+ }
+ .sidebar .brand{max-width:100%;min-width:0;flex:1 1 auto}
+ .sidebar .brand-name{max-width:100%}
+ .sidebar .sidebar-toggle{
+  position:absolute!important;inset:50% 7px auto auto!important;
+  transform:translateY(-50%);display:grid;place-items:center;
+  width:36px;height:36px;margin:0;border-radius:12px 0 0 12px;
+  border-right:0;background:#282b31;box-shadow:0 4px 13px #0006;
+ }
+ .sidebar.is-collapsed .sidebar-toggle{transform:translateY(-50%)}
+ .sidebar .sidebar-toggle .icon{transform:none}
+ .sidebar.is-collapsed .sidebar-toggle .icon{transform:rotate(180deg)}
+ .hero{display:flex;flex-direction:column;align-items:stretch}
+ .hero-summary{width:100%;max-width:100%;flex:0 0 auto}
+ .hero-aside{
+  position:relative!important;inset:auto!important;display:flex;
+  width:100%!important;height:166px!important;flex:0 0 auto;
+  justify-content:flex-end;align-items:flex-start;
+  margin:24px 0 10px!important;padding:0;
+  opacity:1!important;transform:none!important;z-index:2;clear:both;
+ }
+ .hero-aside .portrait-frame{
+  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;
+  width:132px!important;height:150px!important;flex:0 0 auto;
+  margin:0 8px 0 0;transform:rotate(1.5deg);
+ }
+ .hero-aside .portrait-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:center 34%;
+  opacity:1;filter:saturate(1);
+ }
+ .hero-aside .orbit,.hero-aside .hero-aside-note{display:none}
+ .hero-bottomline{margin-top:auto;position:relative;inset:auto}
+}
+
+/* The orbital centre follows the real pointer; leave room for the full tool ring. */
+.capability-card{overflow:visible}
+.capability-card.is-pointer-active{z-index:4}
