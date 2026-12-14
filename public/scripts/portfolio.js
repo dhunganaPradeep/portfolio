@@ -70,7 +70,14 @@ experienceItems.forEach(item=>{
  });
  item.addEventListener("pointerenter",event=>{
   if(event.pointerType!=="mouse")return;
-  experienceItems.forEach(other=>{if(other!==item&&other.classList.contains("is-open"))setExperienceOpen(other,false)});
+  // Hovering a new role takes over the single disclosure; clear any prior click or keyboard focus.
+  experienceItems.forEach(other=>{
+   if(other===item)return;
+   other.classList.remove("is-open");
+   other.setAttribute("aria-expanded","false");
+   if(other===document.activeElement)other.blur();
+   other.querySelector(".timeline-popover")?.setAttribute("aria-hidden","true");
+  });
  });
 });
 
